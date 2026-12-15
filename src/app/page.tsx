@@ -11,7 +11,6 @@ import { Onboarding } from "@/components/sections/Onboarding";
 import { Proof } from "@/components/sections/Proof";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/sections/Footer";
-import { VariantSwitch } from "@/components/variant/VariantSwitch";
 
 export default function Home() {
   return (
@@ -31,7 +30,6 @@ export default function Home() {
         <FinalCta />
       </main>
       <Footer />
-      <VariantSwitch />
     </>
   );
 }

@@ -9,27 +9,13 @@ import { story, within } from "./storyState";
 import { smoothstep } from "../progressStore";
 import { C } from "./palette";
 
-const TUBE_SEGMENTS = 700;
-const RADIAL = 8;
 const DOTS = 520;
 const _m = new THREE.Matrix4();
 const _p = new THREE.Vector3();
 
-/**
- * The orange connector, revealed stage by stage and always drawn on top.
- *  - compact world: a solid tube with a soft halo (variant 01)
- *  - extended world: a narrow dotted line along orthogonal legs (variant 02)
- */
-export function Pathway({ world, dotted = false }: { world: WorldLayout; dotted?: boolean }) {
+/** The orange connector: a narrow dotted line, revealed stage by stage and drawn on top. */
+export function Pathway({ world }: { world: WorldLayout }) {
   const { curve, stageEnd } = useMemo(() => buildPath(world), [world]);
-  const litGeom = useMemo(
-    () => (dotted ? null : new THREE.TubeGeometry(curve, TUBE_SEGMENTS, 0.08, RADIAL, false)),
-    [curve, dotted],
-  );
-  const haloGeom = useMemo(
-    () => (dotted ? null : new THREE.TubeGeometry(curve, TUBE_SEGMENTS, 0.17, RADIAL, false)),
-    [curve, dotted],
-  );
   const dots = useRef<THREE.InstancedMesh>(null);
   const head = useRef<THREE.Mesh>(null);
   const headGlow = useRef<THREE.Mesh>(null);
@@ -70,11 +56,6 @@ export function Pathway({ world, dotted = false }: { world: WorldLayout; dotted?
       const prev = s > 0 ? stageEnd[s - 1] : 0;
       u = prev + (stageEnd[s] - prev) * smoothstep(0.04, 0.82, story.f);
     }
-    if (litGeom && haloGeom) {
-      const count = Math.floor(u * TUBE_SEGMENTS) * RADIAL * 6;
-      litGeom.setDrawRange(0, count);
-      haloGeom.setDrawRange(0, count);
-    }
     if (dots.current) dots.current.count = Math.floor(u * DOTS);
 
     const showHead = u > 0.002 && u < 0.998 ? 1 : 0;
@@ -89,13 +70,12 @@ export function Pathway({ world, dotted = false }: { world: WorldLayout; dotted?
       }
     }
 
-    // Running pulses: along the revealed line (flow) or once everything is connected
-    const eco = within(6, 0.6, 0.9);
+    // Running pulses travel along the revealed line
     pulses.current.forEach((m, i) => {
       if (!m) return;
       const cycle = story.reducedMotion ? i / 3 : (story.time * 0.07 + i / 3) % 1;
-      const k = story.flow ? cycle * Math.min(u, 0.999) : cycle;
-      const vis = story.flow ? (u > 0.05 ? 1 : 0) : eco;
+      const k = cycle * Math.min(u, 0.999);
+      const vis = u > 0.05 ? 1 : 0;
       m.position.copy(curve.getPointAt(k));
       m.scale.setScalar(Math.max(vis, 0.001));
     });
@@ -117,26 +97,14 @@ export function Pathway({ world, dotted = false }: { world: WorldLayout; dotted?
   });
 
   const dotR = 0.055;
-  const headR = dotted ? 0.11 : 0.16;
+  const headR = 0.11;
 
   return (
     <group>
-      {litGeom && haloGeom && (
-        <>
-          <mesh geometry={haloGeom} renderOrder={10}>
-            <meshBasicMaterial color={C.orange} transparent opacity={0.22} toneMapped={false} depthTest={false} depthWrite={false} />
-          </mesh>
-          <mesh geometry={litGeom} renderOrder={11}>
-            <meshBasicMaterial color={C.orange} toneMapped={false} depthTest={false} depthWrite={false} />
-          </mesh>
-        </>
-      )}
-      {dotted && (
-        <instancedMesh ref={dots} args={[undefined, undefined, DOTS]} renderOrder={11} frustumCulled={false}>
+      <instancedMesh ref={dots} args={[undefined, undefined, DOTS]} renderOrder={11} frustumCulled={false}>
           <sphereGeometry args={[dotR, 10, 8]} />
-          <meshBasicMaterial color={C.orange} toneMapped={false} depthTest={false} depthWrite={false} />
-        </instancedMesh>
-      )}
+        <meshBasicMaterial color={C.orange} toneMapped={false} depthTest={false} depthWrite={false} />
+      </instancedMesh>
       <mesh ref={head} renderOrder={13}>
         <sphereGeometry args={[headR, 16, 12]} />
         <meshBasicMaterial color="#ffffff" toneMapped={false} depthTest={false} />
@@ -153,7 +121,7 @@ export function Pathway({ world, dotted = false }: { world: WorldLayout; dotted?
           }}
           renderOrder={13}
         >
-          <sphereGeometry args={[dotted ? 0.09 : 0.15, 14, 10]} />
+          <sphereGeometry args={[0.09, 14, 10]} />
           <meshBasicMaterial color="#ffffff" toneMapped={false} depthTest={false} />
         </mesh>
       ))}
@@ -174,7 +142,7 @@ export function Pathway({ world, dotted = false }: { world: WorldLayout; dotted?
         {rayDefs.map((r, i) => (
           <group key={i} quaternion={r.q} scale={[1, 0.001, 1]}>
             <mesh position={[0, r.len / 2, 0]} renderOrder={9}>
-              <cylinderGeometry args={[dotted ? 0.018 : 0.03, dotted ? 0.018 : 0.03, r.len, 6]} />
+              <cylinderGeometry args={[0.018, 0.018, r.len, 6]} />
               <meshBasicMaterial color={C.orange} transparent opacity={0.7} toneMapped={false} depthTest={false} depthWrite={false} />
             </mesh>
           </group>

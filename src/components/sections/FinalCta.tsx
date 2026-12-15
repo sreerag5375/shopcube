@@ -1,12 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { IMG } from "@/lib/images";
 import { Reveal } from "@/components/ui/Reveal";
-import { useVariant } from "@/components/variant/variantStore";
 
-/** Variant 02: centred call to action over the café illustration, fading down into the black footer. */
-function FinalCtaB() {
+/** Centred call to action over the café illustration, fading down into the black footer. */
+export function FinalCta() {
   return (
     <section id="demo" className="relative overflow-hidden bg-canvas pt-24 lg:pt-32">
       <Reveal className="container-x relative z-10 text-center lg:-mb-44">
@@ -35,40 +33,4 @@ function FinalCtaB() {
       </div>
     </section>
   );
-}
-
-function FinalCtaA() {
-  return (
-    <section id="demo" className="pb-10 pt-10 lg:pb-16">
-      <div className="container-x">
-        <Reveal className="tile relative min-h-[560px] bg-ink">
-          <Image src={IMG.finalCta} alt="A warmly lit restaurant interior in the evening" fill sizes="100vw" className="object-cover opacity-60" priority={false} />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/50 to-ink/10" />
-          <span className="absolute left-0 top-10 h-[2px] w-24 bg-orange lg:top-14" />
-          <div className="relative flex min-h-[560px] flex-col justify-center p-8 sm:p-12 lg:p-20">
-            <p className="label-caps text-orange">Get started</p>
-            <h2 className="font-display display-tight mt-5 max-w-[640px] text-[40px] font-semibold text-white sm:text-[52px] lg:text-[64px]">
-              Ready to bring everything together?
-            </h2>
-            <p className="mt-6 max-w-[480px] text-[16px] leading-relaxed text-white/75 lg:text-[17px]">
-              Discover how ShopCube can simplify your operations and help your business work better.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a href="mailto:hello@shopcube.example" className="btn btn-orange">
-                Book a personalised demo
-              </a>
-              <a href="#story" className="btn border-[1.5px] border-white/30 text-white hover:border-white">
-                Watch the story again
-              </a>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-export function FinalCta() {
-  const isB = useVariant() === "b";
-  return isB ? <FinalCtaB /> : <FinalCtaA />;
 }

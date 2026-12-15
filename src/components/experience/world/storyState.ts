@@ -15,8 +15,6 @@ export const story = {
   w: new Array<number>(STAGES.length).fill(0),
   time: 0,
   reducedMotion: false,
-  /** Variant 02: pulses flow continuously along the revealed pathway. */
-  flow: false,
 };
 
 export function updateStory(t: number, time: number) {

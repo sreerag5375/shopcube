@@ -1,14 +1,5 @@
 "use client";
 
-import { Logo } from "@/components/nav/Navbar";
-import { useVariant } from "@/components/variant/variantStore";
-
-const COLS = [
-  { title: "Platform", links: ["Point of sale", "Online ordering", "Kitchen display", "Self-service kiosk", "Payments"] },
-  { title: "Solutions", links: ["Restaurants", "Takeaways", "Cafés", "Bars & pubs", "Multi-location"] },
-  { title: "Company", links: ["About", "Support", "Contact", "Privacy", "Terms"] },
-];
-
 const COMPANY_LINKS = ["About us", "Platform", "Hardware", "Privacy policy"];
 
 function XIcon() {
@@ -45,8 +36,8 @@ function PhoneIcon() {
   );
 }
 
-/** Variant 02: black footer with the mark, a two-tone tagline, a links column and a bottom bar. */
-function FooterB() {
+/** Black footer with the mark, a two-tone tagline, a links column and a bottom bar. */
+export function Footer() {
   return (
     <footer className="bg-black text-white">
       <div className="container-x grid gap-12 pb-14 pt-16 lg:grid-cols-[1fr_auto] lg:gap-20 lg:pb-16 lg:pt-20">
@@ -74,7 +65,7 @@ function FooterB() {
           </ul>
         </div>
       </div>
-      <div className="container-x pb-16 lg:pb-0">
+      <div className="container-x">
         <div className="flex flex-col gap-5 border-t border-white/12 py-8 text-[13.5px] text-white/55 sm:flex-row sm:items-center sm:justify-between lg:border-x lg:px-7 lg:py-10">
           <p>© {new Date().getFullYear()} ShopCube.</p>
           <div className="flex items-center gap-5">
@@ -99,42 +90,4 @@ function FooterB() {
       </div>
     </footer>
   );
-}
-
-function FooterA() {
-  return (
-    <footer className="border-t border-ink/8 py-14">
-      <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
-          <Logo />
-          <p className="mt-5 max-w-[320px] text-[14.5px] leading-relaxed text-muted">
-            Technology and tools that help hospitality businesses manage their daily operations, payments, teams, customers and performance.
-          </p>
-        </div>
-        {COLS.map((c) => (
-          <div key={c.title}>
-            <p className="label-caps text-ink/70">{c.title}</p>
-            <ul className="mt-4 space-y-2.5">
-              {c.links.map((l) => (
-                <li key={l}>
-                  <a href="#" className="text-[14.5px] text-ink/80 transition-colors hover:text-orange">
-                    {l}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <div className="container-x mt-12 flex flex-col gap-3 border-t border-ink/8 pt-6 text-[12.5px] text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} ShopCube. All rights reserved.</p>
-        <p>Placeholder photography is for layout only and will be replaced.</p>
-      </div>
-    </footer>
-  );
-}
-
-export function Footer() {
-  const isB = useVariant() === "b";
-  return isB ? <FooterB /> : <FooterA />;
 }

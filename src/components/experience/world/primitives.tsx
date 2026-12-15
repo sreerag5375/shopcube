@@ -1,9 +1,7 @@
 "use client";
 
 import * as THREE from "three";
-import { useContext } from "react";
 import { C } from "./palette";
-import { DetailContext } from "./detail";
 import { LeafyPlant, LeafyTree } from "./Foliage";
 
 type V3 = [number, number, number];
@@ -297,49 +295,12 @@ export function Chair({
   );
 }
 
-export function Plant({
-  position,
-  scale = 1,
-  pot = C.terracotta,
-  leaf = C.green,
-}: {
-  position: V3;
-  scale?: number;
-  pot?: string;
-  leaf?: string;
-}) {
-  const detailed = useContext(DetailContext);
-  if (detailed) return <LeafyPlant position={position} scale={scale} pot={pot} leaf={leaf} />;
-  return (
-    <group position={position} scale={scale}>
-      <Cyl r={0.2} rTop={0.24} h={0.34} position={[0, 0.17, 0]} color={pot} />
-      <Ball r={0.3} position={[0, 0.55, 0]} color={leaf} />
-      <Ball r={0.22} position={[0.18, 0.72, 0.1]} color={C.greenDark} />
-      <Ball r={0.2} position={[-0.16, 0.7, -0.08]} color={leaf} />
-    </group>
-  );
+export function Plant(props: { position: V3; scale?: number; pot?: string; leaf?: string }) {
+  return <LeafyPlant {...props} />;
 }
 
-export function Tree({
-  position,
-  scale = 1,
-  leaf = C.green,
-}: {
-  position: V3;
-  scale?: number;
-  leaf?: string;
-}) {
-  const detailed = useContext(DetailContext);
-  if (detailed) return <LeafyTree position={position} scale={scale} leaf={leaf} />;
-  return (
-    <group position={position} scale={scale}>
-      <Cyl r={0.14} rTop={0.11} h={1.4} position={[0, 0.7, 0]} color={C.woodDark} />
-      <Ball r={0.85} position={[0, 1.85, 0]} color={leaf} />
-      <Ball r={0.6} position={[0.5, 2.25, 0.2]} color={C.greenDark} />
-      <Ball r={0.55} position={[-0.5, 2.15, -0.2]} color={leaf} />
-      <Ball r={0.5} position={[0.1, 2.6, -0.3]} color={C.olive} />
-    </group>
-  );
+export function Tree(props: { position: V3; scale?: number; leaf?: string }) {
+  return <LeafyTree {...props} />;
 }
 
 export function Umbrella({ position, color = C.yellow }: { position: V3; color?: string }) {

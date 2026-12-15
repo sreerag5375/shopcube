@@ -5,14 +5,8 @@ export type V3 = [number, number, number];
 export type Zone = { center: V3; r: number };
 export type CameraKey = { pos: V3; target: V3; fov: number };
 
-/**
- * Two world layouts share the same café:
- *  - compact  (variant 01): the owner's office is a room inside the café.
- *  - extended (variant 02): the owner works from a separate office across the
- *    street, so the story travels out of the café and the final view shows both.
- */
+/** The world: a café, a street, and the owner's office across the road. */
 export type WorldLayout = {
-  extended: boolean;
   zones: Record<"entrance" | "counter" | "dining" | "kitchen" | "payments" | "manager" | "office", Zone>;
   hub: V3;
   /** Pathway corner points in story order, tagged by the stage that reveals them. */
@@ -41,52 +35,10 @@ const STAGE_CAMERAS: CameraKey[] = [
   { pos: [15.8, 13.7, 19.6], target: [-1, 0.6, 1.6], fov: 32 }, // 05 team
 ];
 
-export const COMPACT: WorldLayout = {
-  extended: false,
-  zones: { ...SHARED_ZONES, office: { center: [7.4, 0, -4.6], r: 2.6 } },
-  hub: [0.5, 6.2, -1],
-  path: [
-    { p: [-6.2, 0.35, 11.5], stage: 0 },
-    { p: [-6.2, 0.35, 8.6], stage: 0 },
-    { p: [-6.5, 0.35, 6.3], stage: 0 },
-    { p: [-7.0, 0.35, 4.8], stage: 0 },
-    { p: [-5.0, 0.35, 3.2], stage: 0 },
-    { p: [-3.2, 0.35, 2.4], stage: 0 },
-    { p: [-3.0, 1.45, 1.0], stage: 1 },
-    { p: [-2.7, 1.4, -0.4], stage: 1 },
-    { p: [-1.8, 1.4, -1.6], stage: 1 },
-    { p: [-3.2, 1.6, -2.5], stage: 2 },
-    { p: [-4.6, 1.9, -2.7], stage: 2 },
-    { p: [-6.4, 1.6, -4.6], stage: 2 },
-    { p: [-4.0, 1.6, -5.0], stage: 2 },
-    { p: [-1.4, 1.5, -2.6], stage: 2 },
-    { p: [-0.8, 1.5, -0.6], stage: 3 },
-    { p: [-1.4, 1.45, 1.2], stage: 3 },
-    { p: [0.8, 1.45, 3.4], stage: 3 },
-    { p: [3.0, 1.45, 3.6], stage: 3 },
-    { p: [3.6, 1.45, 0.6], stage: 4 },
-    { p: [2.8, 1.6, -3.2], stage: 4 },
-    { p: [5.2, 1.6, -4.2], stage: 5 },
-    { p: [7.4, 1.6, -4.6], stage: 5 },
-    { p: [7.6, 2.2, -6.3], stage: 5 },
-    { p: [6.2, 3.8, -5.2], stage: 6 },
-    { p: [3.0, 5.6, -3.0], stage: 6 },
-    { p: [0.5, 6.2, -1], stage: 6 },
-  ],
-  cameras: [
-    ...STAGE_CAMERAS,
-    { pos: [16.4, 12.7, 11.8], target: [4.8, 0.9, -2.6], fov: 30 }, // 06 owner (in-café office)
-    { pos: [23, 18.5, 26.5], target: [0.5, 1.6, 0], fov: 30 }, // 07 ecosystem
-    { pos: [25, 20.5, 29], target: [0.5, 2, 0], fov: 30 }, // final hold
-  ],
-  owner: { seat: [7.4, 0.22, -4.0], desk: [7.4, 0.78, -4.8], laptop: [7.4, 1.02, -5.0], dashboard: [7.4, 2.05, -6.95] },
-};
-
-/** Owner's office across the street (extended world). */
+/** Owner's office across the street. */
 export const OFFICE = { x: 27, z: 0 };
 
-export const EXTENDED: WorldLayout = {
-  extended: true,
+export const WORLD: WorldLayout = {
   zones: { ...SHARED_ZONES, office: { center: [OFFICE.x, 0, OFFICE.z], r: 3.4 } },
   hub: [13, 7.4, -1],
   path: [
@@ -144,16 +96,7 @@ export const EXTENDED: WorldLayout = {
   },
 };
 
-export function getWorld(extended: boolean) {
-  return extended ? EXTENDED : COMPACT;
-}
-
-/** Smooth catmull-rom path (compact world, variant 01). */
-function smoothCurve(points: THREE.Vector3[]) {
-  return new THREE.CatmullRomCurve3(points, false, "centripetal", 0.6);
-}
-
-/** Straight legs with rounded corners (extended world, variant 02). */
+/** Straight legs with rounded corners. */
 function orthoCurve(points: THREE.Vector3[], radius = 0.7) {
   const path = new THREE.CurvePath<THREE.Vector3>();
   let cursor = points[0].clone();
@@ -176,36 +119,21 @@ function orthoCurve(points: THREE.Vector3[], radius = 0.7) {
 
 export function buildPath(world: WorldLayout) {
   const pts = world.path.map(({ p }) => new THREE.Vector3(...p));
-  const curve: THREE.Curve<THREE.Vector3> = world.extended ? orthoCurve(pts) : smoothCurve(pts);
-  const total = curve.getLength();
-  // Arc-length fraction at the last corner of each stage (straight-leg estimate for
-  // the orthogonal path, sampled lengths for the smooth one).
+  const curve: THREE.Curve<THREE.Vector3> = orthoCurve(pts);
+  // Arc-length fraction at the last corner of each stage (straight-leg estimate).
+  let acc = 0;
+  const cum: number[] = [0];
+  for (let i = 1; i < pts.length; i++) {
+    acc += pts[i].distanceTo(pts[i - 1]);
+    cum.push(acc);
+  }
   const stageEnd: number[] = [];
-  if (world.extended) {
-    let acc = 0;
-    const cum: number[] = [0];
-    for (let i = 1; i < pts.length; i++) {
-      acc += pts[i].distanceTo(pts[i - 1]);
-      cum.push(acc);
-    }
-    for (let s = 0; s < 7; s++) {
-      let last = 0;
-      world.path.forEach((w, i) => {
-        if (w.stage === s) last = i;
-      });
-      stageEnd[s] = cum[last] / acc;
-    }
-  } else {
-    const divisions = 800;
-    const lengths = curve.getLengths(divisions);
-    const n = pts.length - 1;
-    for (let s = 0; s < 7; s++) {
-      let last = 0;
-      world.path.forEach((w, i) => {
-        if (w.stage === s) last = i;
-      });
-      stageEnd[s] = lengths[Math.round((last / n) * divisions)] / total;
-    }
+  for (let s = 0; s < 7; s++) {
+    let last = 0;
+    world.path.forEach((w, i) => {
+      if (w.stage === s) last = i;
+    });
+    stageEnd[s] = cum[last] / acc;
   }
   stageEnd[6] = 1;
   return { curve, stageEnd };

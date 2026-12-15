@@ -3,7 +3,7 @@
 import { STAGES } from "./stages";
 
 /**
- * Variant 02: the active stage as a compact white card (number, title, short description).
+ * The active stage as a compact white card (number, title, short description).
  * When the story is complete it turns into the closing message with the CTA.
  */
 export function StageCard({ active, final = false }: { active: number; final?: boolean }) {

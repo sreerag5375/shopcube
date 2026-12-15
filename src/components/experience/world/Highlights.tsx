@@ -5,7 +5,6 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { WorldLayout } from "./layout";
 import { weightOf, within } from "./storyState";
-import { C } from "./palette";
 
 type ZoneKey = keyof WorldLayout["zones"];
 
@@ -19,45 +18,24 @@ const ACTIVITY: Record<ZoneKey, () => number> = {
   office: () => Math.max(weightOf(5), weightOf(6)),
 };
 
-function ZoneHighlight({ zone, world, rings }: { zone: ZoneKey; world: WorldLayout; rings: boolean }) {
-  const { center, r } = world.zones[zone];
-  const ring = useRef<THREE.MeshBasicMaterial>(null);
-  const fill = useRef<THREE.MeshBasicMaterial>(null);
+function ZoneHighlight({ zone, world }: { zone: ZoneKey; world: WorldLayout }) {
+  const { center } = world.zones[zone];
   const light = useRef<THREE.PointLight>(null);
   const getActivity = ACTIVITY[zone];
 
   useFrame(() => {
-    const a = getActivity();
-    if (ring.current) ring.current.opacity = a * 0.5;
-    if (fill.current) fill.current.opacity = a * 0.05;
-    if (light.current) light.current.intensity = a * 9;
+    if (light.current) light.current.intensity = getActivity() * 9;
   });
 
-  return (
-    <group position={[center[0], 0.03, center[2]]}>
-      {rings && (
-        <>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={1}>
-            <ringGeometry args={[r - 0.1, r, 64]} />
-            <meshBasicMaterial ref={ring} color={C.orange} transparent opacity={0} toneMapped={false} depthWrite={false} />
-          </mesh>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={1}>
-            <circleGeometry args={[r - 0.1, 48]} />
-            <meshBasicMaterial ref={fill} color={C.orange} transparent opacity={0} toneMapped={false} depthWrite={false} />
-          </mesh>
-        </>
-      )}
-      <pointLight ref={light} position={[0, 3.6, 0]} color="#ffb98a" intensity={0} distance={9} decay={2} />
-    </group>
-  );
+  return <pointLight ref={light} position={[center[0], 3.63, center[2]]} color="#ffb98a" intensity={0} distance={9} decay={2} />;
 }
 
-/** Warm light (and, in the compact world, an orange floor ring) over whichever zone the story is on. */
-export function Highlights({ world, rings = true }: { world: WorldLayout; rings?: boolean }) {
+/** A warm light over whichever zone the story is on. */
+export function Highlights({ world }: { world: WorldLayout }) {
   return (
     <group>
       {(Object.keys(world.zones) as ZoneKey[]).map((z) => (
-        <ZoneHighlight key={z} zone={z} world={world} rings={rings} />
+        <ZoneHighlight key={z} zone={z} world={world} />
       ))}
     </group>
   );

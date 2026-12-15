@@ -7,8 +7,7 @@ import { Building } from "./Building";
 import { Actors } from "./Actors";
 import { Pathway } from "./Pathway";
 import { Highlights } from "./Highlights";
-import { DetailContext } from "./detail";
-import { getWorld, type CameraKey, type V3 } from "./layout";
+import { WORLD, type CameraKey, type V3 } from "./layout";
 import { story, updateStory } from "./storyState";
 import { progressStore, smoothstep } from "../progressStore";
 import { TOTAL_UNITS } from "../stages";
@@ -16,14 +15,6 @@ import { TOTAL_UNITS } from "../stages";
 export type Mood = "day" | "dusk";
 
 export type SceneConfig = {
-  /** Larger world: street, parked cars and the owner's office across the road. */
-  extended?: boolean;
-  /** Narrow dotted connector instead of the solid tube. */
-  dotted?: boolean;
-  /** Orange floor rings under the active zone. */
-  rings?: boolean;
-  /** Pulses travel along the revealed path while the story plays. */
-  flow?: boolean;
   mood?: Mood;
 };
 
@@ -31,15 +22,7 @@ const _pos = new THREE.Vector3();
 const _target = new THREE.Vector3();
 const _look = new THREE.Vector3();
 
-function CameraRig({
-  reducedMotion,
-  flow,
-  cameras,
-}: {
-  reducedMotion: boolean;
-  flow: boolean;
-  cameras: CameraKey[];
-}) {
+function CameraRig({ reducedMotion, cameras }: { reducedMotion: boolean; cameras: CameraKey[] }) {
   const size = useThree((s) => s.size);
   const look = useRef(new THREE.Vector3(...cameras[0].target));
   const initialised = useRef(false);
@@ -49,7 +32,6 @@ function CameraRig({
     const dt = Math.min(delta, 0.05);
     const t = progressStore.get().t;
     story.reducedMotion = reducedMotion;
-    story.flow = flow;
     updateStory(t, state.clock.elapsedTime);
 
     // Unit k (hero = 0, stage i = i + 1) opens by travelling from key k-1 to key k,
@@ -117,9 +99,9 @@ function CameraRig({
   return null;
 }
 
-function Lights({ mood, wide }: { mood: Mood; wide: boolean }) {
+function Lights({ mood }: { mood: Mood }) {
   const dusk = mood === "dusk";
-  const ext = wide ? 44 : 26;
+  const ext = 44;
   return (
     <>
       <ambientLight intensity={dusk ? 0.42 : 0.5} color={dusk ? "#e4e6ff" : "#fff3e2"} />
@@ -151,17 +133,13 @@ function Lights({ mood, wide }: { mood: Mood; wide: boolean }) {
 export function Scene({
   active,
   reducedMotion,
-  extended = false,
-  dotted = false,
-  rings = true,
-  flow = false,
   mood = "day",
 }: {
   active: boolean;
   reducedMotion: boolean;
 } & SceneConfig) {
   const dusk = mood === "dusk";
-  const world = getWorld(extended);
+  const world = WORLD;
   const cameras = world.cameras;
   return (
     <Canvas
@@ -169,7 +147,7 @@ export function Scene({
       dpr={[1, 1.6]}
       frameloop={active ? "always" : "never"}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      camera={{ fov: 30, near: 1, far: extended ? 260 : 220, position: cameras[0].pos }}
+      camera={{ fov: 30, near: 1, far: 260, position: cameras[0].pos }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.08;
@@ -177,15 +155,13 @@ export function Scene({
       style={{ position: "absolute", inset: 0 }}
       aria-hidden
     >
-      <fog attach="fog" args={[dusk ? "#efe3d8" : "#f4f1ec", extended ? 60 : 44, extended ? 125 : 92]} />
-      <CameraRig reducedMotion={reducedMotion} flow={flow} cameras={cameras} />
-      <Lights mood={mood} wide={extended} />
-      <DetailContext.Provider value={extended}>
-        <Building extended={extended} />
-      <Highlights world={world} rings={rings} />
-        <Actors world={world} />
-      </DetailContext.Provider>
-      <Pathway world={world} dotted={dotted} />
+      <fog attach="fog" args={[dusk ? "#efe3d8" : "#f4f1ec", 60, 125]} />
+      <CameraRig reducedMotion={reducedMotion} cameras={cameras} />
+      <Lights mood={mood} />
+      <Building />
+      <Highlights world={world} />
+      <Actors world={world} />
+      <Pathway world={world} />
     </Canvas>
   );
 }

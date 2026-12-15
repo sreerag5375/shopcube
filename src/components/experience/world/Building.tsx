@@ -6,7 +6,7 @@ import { Box, Cyl, Ball, Table, Chair, Plant, Tree, Umbrella, Person } from "./p
 import { ExtendedWorld, Lounge } from "./Extended";
 
 /** Static environment: ground, building shell, furniture and seated guests. */
-export function Building({ extended = false }: { extended?: boolean }) {
+export function Building() {
   return (
     <group>
       {/* ---------- Ground ---------- */}
@@ -46,14 +46,6 @@ export function Building({ extended = false }: { extended?: boolean }) {
         <planeGeometry args={[9, 4.6]} />
         <meshStandardMaterial color="#d9d6cf" roughness={0.9} />
       </mesh>
-      {/* office rug (compact world) */}
-      {!extended && (
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[7.5, 0.012, -4.7]} receiveShadow>
-          <planeGeometry args={[4.4, 4.2]} />
-          <meshStandardMaterial color={C.tealDark} roughness={0.95} />
-        </mesh>
-      )}
-
       {/* ---------- Shell ---------- */}
       {/* back wall */}
       <Box size={[20.6, 3.2, 0.3]} position={[0, 1.6, -7.15]} color={C.cream} />
@@ -117,17 +109,8 @@ export function Building({ extended = false }: { extended?: boolean }) {
       <Cyl r={0.18} h={3.2} position={[0, 1.6, -2.2]} color={C.cream} />
       <Cyl r={0.18} h={3.2} position={[0, 1.6, 3.6]} color={C.cream} />
 
-      {/* kitchen half wall (east side) and office glass partitions */}
+      {/* kitchen half wall (east side) */}
       <Box size={[0.2, 2.1, 4.4]} position={[-1, 1.05, -4.9]} color={C.cream} />
-      {!extended && (
-        <>
-          <Box size={[0.08, 1.7, 4.4]} position={[5, 1.0, -4.9]} color={C.glass} opacity={0.3} castShadow={false} />
-          <Box size={[0.14, 0.5, 4.4]} position={[5, 0.25, -4.9]} color={C.navy} />
-          <Box size={[5.2, 1.7, 0.08]} position={[7.6, 1.0, -2.7]} color={C.glass} opacity={0.3} castShadow={false} />
-          <Box size={[5.2, 0.5, 0.14]} position={[7.6, 0.25, -2.7]} color={C.navy} />
-        </>
-      )}
-
       {/* ---------- Counter & ordering ---------- */}
       <Box size={[7, 1.02, 0.9]} position={[-4.5, 0.51, 1.2]} color={C.navy} />
       <Box size={[7.2, 0.08, 1.05]} position={[-4.5, 1.06, 1.2]} color={C.woodLight} />
@@ -268,44 +251,13 @@ export function Building({ extended = false }: { extended?: boolean }) {
       <Cyl r={0.08} h={1.9} position={[3.5, 0.95, -5.2]} color={C.ink} />
       <Plant position={[1.4, 0, -6.3]} scale={1.2} />
 
-      {/* ---------- Owner office (compact) or lounge (extended) ---------- */}
-      {extended ? (
-        <Lounge />
-      ) : (
-        <>
-      <Box size={[2.0, 0.08, 0.95]} position={[7.4, 0.78, -4.8]} color={C.woodLight} />
-      <Box size={[0.08, 0.76, 0.85]} position={[6.5, 0.38, -4.8]} color={C.ink} />
-      <Box size={[0.08, 0.76, 0.85]} position={[8.3, 0.38, -4.8]} color={C.ink} />
-      <Chair position={[7.4, 0, -4.0]} rotation={Math.PI} color={C.ink} />
-      {/* bookshelf */}
-      <Box size={[0.4, 2.0, 1.6]} position={[9.7, 1.0, -5.6]} color={C.woodDark} />
-      {[0.5, 1.0, 1.5].map((y) => (
-        <Box key={y} size={[0.36, 0.04, 1.5]} position={[9.7, y, -5.6]} color={C.woodLight} />
-      ))}
-      {[[-0.4, 0.75, C.blue], [-0.1, 0.75, C.terracotta], [0.3, 1.25, C.green], [0.0, 1.25, C.yellow], [-0.5, 1.72, C.navy]].map(
-        ([dz, y, col], i) => (
-          <Box key={i} size={[0.3, 0.3, 0.18]} position={[9.7, y as number, -5.6 + (dz as number)]} color={col as string} />
-        ),
-      )}
-      <Plant position={[5.7, 0, -6.4]} scale={1.1} pot={C.navy} />
-      {/* tea mug on the desk */}
-      <Cyl r={0.06} h={0.12} position={[8.1, 0.88, -4.6]} color={C.terracotta} />
-
-        </>
-      )}
+      {/* ---------- Lounge ---------- */}
+      <Lounge />
 
       {/* ---------- Surroundings ---------- */}
       <Tree position={[-14.5, 0, 3.5]} scale={1.2} />
       <Tree position={[-13.5, 0, -4]} scale={0.9} leaf={C.olive} />
       <Tree position={[-15.5, 0, 10.5]} scale={1.0} />
-      {/* these three stand where the street runs in the extended world */}
-      {!extended && (
-        <>
-          <Tree position={[14.5, 0, 5.5]} scale={1.1} leaf={C.olive} />
-          <Tree position={[15.5, 0, -3.5]} scale={1.3} />
-          <Tree position={[13.5, 0, -9.5]} scale={0.9} />
-        </>
-      )}
       <Tree position={[-6, 0, -11.5]} scale={1.1} leaf={C.olive} />
       <Tree position={[4, 0, -12]} scale={1.2} />
       <Tree position={[11, 0, 13.5]} scale={1.0} />
@@ -316,7 +268,7 @@ export function Building({ extended = false }: { extended?: boolean }) {
       {[11.4, 12.0, 12.6].map((x) => (
         <Box key={x} size={[0.06, 0.7, 0.5]} position={[x, 0.35, 10]} color={C.steelDark} />
       ))}
-      {extended && <ExtendedWorld />}
+      <ExtendedWorld />
     </group>
   );
 }
