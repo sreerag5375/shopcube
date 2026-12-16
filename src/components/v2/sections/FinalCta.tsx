@@ -6,17 +6,21 @@ import { Reveal } from "@/components/ui/Reveal";
 /** Centred call to action over the café illustration, fading down into the black footer. */
 export function FinalCta() {
   return (
-    <section id="demo" className="relative overflow-hidden bg-canvas pt-24 lg:pt-32">
-      <Reveal className="container-x relative z-10 text-center lg:-mb-44">
+    <section id="demo" className="relative overflow-hidden bg-canvas scroll-mt-28">
+      <Reveal group className="container-x relative z-10 text-center lg:-mb-[72px]">
         <h2 className="font-display heading-tight mx-auto max-w-[760px] text-[38px] font-semibold text-ink sm:text-[46px] lg:text-[54px]">
           Ready to bring everything together?
         </h2>
-        <a href="mailto:hello@shopcube.example" className="btn btn-primary mt-8">
+        <p className="mx-auto mt-6 max-w-[520px] text-[16px] leading-relaxed text-muted lg:text-[17px]">
+          See how ShopCube can simplify your orders, payments, kitchen operations and everyday
+          management.
+        </p>
+        <a href="https://www.shopcube.co.uk/contact" className="btn btn-primary mt-8">
           Book a personalised demo
         </a>
       </Reveal>
 
-      <div className="relative mt-10 w-full lg:mt-0">
+      <div className="relative mt-18 w-full lg:mt-0">
         <Image
           src="/images/cafe-exterior.png"
           alt="The Corner Café, a modern café with glass front and warm interior lighting, set against green hills"

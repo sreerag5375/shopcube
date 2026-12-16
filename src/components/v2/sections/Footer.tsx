@@ -1,6 +1,59 @@
 "use client";
 
-const COMPANY_LINKS = ["About us", "Platform", "Hardware", "Privacy policy"];
+import Image from "next/image";
+
+const SC = "https://www.shopcube.co.uk";
+
+const GROUPS: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: "Platform",
+    links: [
+      { label: "POS", href: `${SC}/products/pos` },
+      { label: "Online ordering", href: `${SC}/products/website` },
+      { label: "Payments", href: `${SC}/products/payments` },
+      { label: "Kitchen management", href: "#products" },
+      { label: "Hardware", href: `${SC}/hardware` },
+    ],
+  },
+  {
+    title: "Solutions",
+    links: [
+      { label: "Restaurants", href: "#business-types" },
+      { label: "Takeaways", href: "#business-types" },
+      { label: "Caf\u00e9s", href: "#business-types" },
+      { label: "Bars and pubs", href: "#business-types" },
+      { label: "Multi-location", href: "#business-types" },
+    ],
+  },
+  {
+    title: "Products",
+    links: [
+      { label: "Customer directory", href: `${SC}/products/customer-directory` },
+      { label: "Loyalty", href: `${SC}/products/loyalty` },
+      { label: "Marketing", href: `${SC}/products/marketing` },
+      { label: "Gift cards", href: "#features" },
+      { label: "Food & Safety", href: `${SC}/tempcheck` },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "FAQs", href: "#faq" },
+      { label: "How-to guides", href: `${SC}/how-to` },
+      { label: "Pricing", href: "#pricing" },
+      { label: "Contact", href: `${SC}/contact` },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About us", href: `${SC}/story` },
+      { label: "Partner network", href: `${SC}/partners` },
+      { label: "Services", href: `${SC}/services` },
+      { label: "Contact us", href: `${SC}/contact` },
+    ],
+  },
+];
 
 function XIcon() {
   return (
@@ -36,33 +89,34 @@ function PhoneIcon() {
   );
 }
 
-/** Black footer with the mark, a two-tone tagline, a links column and a bottom bar. */
+/** Black footer: full logo, five link groups and a bottom bar. */
 export function Footer() {
   return (
     <footer className="bg-black text-white">
-      <div className="container-x grid gap-12 pb-14 pt-16 lg:grid-cols-[1fr_auto] lg:gap-20 lg:pb-16 lg:pt-20">
-        <div>
-          <span className="relative grid h-10 w-10 place-items-center rounded-[11px] bg-orange">
-            <span className="h-3.5 w-3.5 rounded-[3px] bg-white" />
-          </span>
-          <p className="font-display heading-tight mt-9 text-[32px] font-semibold sm:text-[40px] lg:text-[44px]">
-            Everything your business needs,
-            <br />
-            <span className="text-white/45">All working together</span>
-            <span className="text-orange">.</span>
-          </p>
-        </div>
-        <div className="lg:pt-2">
-          <p className="text-[14px] font-medium text-white">Company</p>
-          <ul className="mt-4 space-y-3">
-            {COMPANY_LINKS.map((l) => (
-              <li key={l}>
-                <a href="#" className="text-[14px] text-white/60 transition-colors hover:text-white">
-                  {l}
-                </a>
-              </li>
-            ))}
-          </ul>
+      <div className="container-x pb-14 pt-[51px] lg:pb-16 lg:pt-16">
+        <Image
+          src="/images/shopcube-logo.png"
+          alt="ShopCube"
+          width={1100}
+          height={250}
+          className="h-[51px] w-auto"
+        />
+
+        <div className="reveal-group mt-14 grid gap-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-5 lg:gap-8">
+          {GROUPS.map((g) => (
+            <div key={g.title}>
+              <p className="text-[14px] font-medium text-white">{g.title}</p>
+              <ul className="mt-4 space-y-3">
+                {g.links.map((l) => (
+                  <li key={`${g.title}-${l.label}`}>
+                    <a href={l.href} className="text-[14px] text-white/60 transition-colors hover:text-white">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
       <div className="container-x">
@@ -78,13 +132,17 @@ export function Footer() {
             <a href="#" aria-label="ShopCube on Instagram" className="text-white/80 transition-colors hover:text-orange">
               <InstagramIcon />
             </a>
-            <a href="tel:+440000000000" aria-label="Call ShopCube" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-2 text-[13px] text-white/80 transition-colors hover:border-orange hover:text-orange">
+            <a href="https://www.shopcube.co.uk/contact" aria-label="Talk to ShopCube" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-2 text-[13px] text-white/80 transition-colors hover:border-orange hover:text-orange">
               <PhoneIcon />
-              Call us
+              Talk to us
             </a>
-            <span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 font-display text-[9px] font-semibold leading-none text-white/80">
-              SC
-            </span>
+            <Image
+              src="/images/shopcube-mark.png"
+              alt=""
+              width={256}
+              height={256}
+              className="h-7 w-7"
+            />
           </div>
         </div>
       </div>

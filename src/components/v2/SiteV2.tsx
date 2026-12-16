@@ -1,14 +1,18 @@
 import { Navbar } from "@/components/v2/nav/Navbar";
 import { Experience } from "@/components/v2/experience/Experience";
-import { Challenges } from "@/components/v2/sections/Challenges";
+import { OrderFlow } from "@/components/v2/sections/OrderFlow";
 import { Ecosystem } from "@/components/v2/sections/Ecosystem";
 import { Products } from "@/components/v2/sections/Products";
 import { Payments } from "@/components/v2/sections/Payments";
-import { Growth } from "@/components/v2/sections/Growth";
+import { Loyalty } from "@/components/v2/sections/Loyalty";
 import { Management } from "@/components/v2/sections/Management";
+import { FoodSafety } from "@/components/v2/sections/FoodSafety";
+import { Roles } from "@/components/v2/sections/Roles";
+import { Standard } from "@/components/v2/sections/Standard";
 import { BusinessTypes } from "@/components/v2/sections/BusinessTypes";
-import { Onboarding } from "@/components/v2/sections/Onboarding";
-import { Proof } from "@/components/v2/sections/Proof";
+import { Partners } from "@/components/v2/sections/Partners";
+import { Pricing } from "@/components/v2/sections/Pricing";
+import { Faq } from "@/components/v2/sections/Faq";
 import { FinalCta } from "@/components/v2/sections/FinalCta";
 import { Footer } from "@/components/v2/sections/Footer";
 
@@ -19,15 +23,19 @@ export function SiteV2() {
       <Navbar />
       <main>
         <Experience />
-        <Challenges />
+        <OrderFlow />
         <Ecosystem />
         <Products />
         <Payments />
-        <Growth />
+        <Loyalty />
         <Management />
+        <FoodSafety />
+        <Roles />
+        <Standard />
         <BusinessTypes />
-        <Onboarding />
-        <Proof />
+        <Partners />
+        <Pricing />
+        <Faq />
         <FinalCta />
       </main>
       <Footer />

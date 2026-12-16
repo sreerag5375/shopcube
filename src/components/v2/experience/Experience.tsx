@@ -21,6 +21,7 @@ export function Experience() {
   const mobileRef = useRef<HTMLDivElement>(null);
   const mobileFillRef = useRef<HTMLDivElement>(null);
   const heroScrimRef = useRef<HTMLDivElement>(null);
+  const calloutRef = useRef<HTMLDivElement>(null);
   const stageScrimRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
   const reduced = useReducedMotion();
@@ -58,6 +59,7 @@ export function Experience() {
         heroRef.current.style.pointerEvents = heroO > 0.3 ? "auto" : "none";
       }
       if (heroScrimRef.current) heroScrimRef.current.style.opacity = String(heroO);
+      if (calloutRef.current) calloutRef.current.style.opacity = String(heroO);
       const stagesO = smoothstep(0.5, 0.95, t);
       if (stagesRef.current) {
         stagesRef.current.style.opacity = String(stagesO);
@@ -139,6 +141,13 @@ export function Experience() {
         {/* Mobile scrim for readability */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-[#fafafa] via-[#fafafa]/80 to-transparent lg:hidden" />
 
+        {/* ---------- Hero callouts: what you are looking at ---------- */}
+        <div ref={calloutRef} className="pointer-events-none absolute inset-0 z-20 hidden xl:block">
+          {HERO_CALLOUTS.map((c, i) => (
+            <Callout key={c.label} {...c} delay={700 + i * 260} />
+          ))}
+        </div>
+
         {/* ---------- Hero overlay ---------- */}
         <div
           ref={heroRef}
@@ -147,16 +156,16 @@ export function Experience() {
           <div className="container-x">
             <div className="max-w-[620px]">
               <h1 className="font-display display-tight text-[44px] font-semibold text-ink sm:text-[56px] lg:text-[72px]">
-                Everything your business needs.{" "}
-                <span className="text-ink/60">All working together.</span>
+                Run your restaurant.{" "}
+                <span className="text-ink/60">Everything else works together.</span>
               </h1>
               <p className="mt-6 max-w-[480px] text-[16px] leading-relaxed text-muted lg:text-[17px]">
-                Connect your operations, people, payments and customers with one
-                platform designed to make managing your business simpler.
+                Manage orders, payments, kitchen operations, customers and your
+                business from one connected platform.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <button type="button" className="btn btn-primary" onClick={scrollToStory}>
-                  Explore how it works
+                  Explore the platform
                   <ArrowDown />
                 </button>
                 <a href="#demo" className="btn btn-secondary">
@@ -192,7 +201,7 @@ export function Experience() {
                   ShopCube
                 </p>
                 <h2 className="font-display heading-tight mt-3 text-[26px] font-semibold">
-                  Everything connected. <span className="text-white/60">Business moving forward.</span>
+                  One connected restaurant. <span className="text-white/60">First order to final report.</span>
                 </h2>
                 <a href="#platform" className="btn btn-orange btn-sm mt-5">
                   Explore the platform
@@ -236,5 +245,43 @@ function ArrowDown() {
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden>
       <path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+/**
+ * Small pins over the hero scene that name the ShopCube product doing the work.
+ * Percentages are tuned to the fixed hero camera and only shown from xl up.
+ */
+type CalloutSpec = { x: number; y: number; label: string; side?: "left" | "right" };
+
+const HERO_CALLOUTS: CalloutSpec[] = [
+  { x: 71.3, y: 34.6, label: "Kitchen tickets" },
+  { x: 69.1, y: 43.7, label: "POS till", side: "left" },
+  { x: 75.6, y: 44.8, label: "Card payments" },
+  { x: 78.4, y: 55.6, label: "QR table ordering" },
+];
+
+function Callout({ x, y, label, side = "right", delay }: CalloutSpec & { delay: number }) {
+  const left = side === "left";
+  return (
+    <div
+      className="fade-in absolute flex items-center"
+      style={{
+        top: `${y}%`,
+        ...(left ? { right: `${100 - x}%` } : { left: `${x}%` }),
+        transform: "translateY(-50%)",
+        flexDirection: left ? "row-reverse" : "row",
+        animationDelay: `${delay}ms`,
+      }}
+    >
+      <span className="relative grid h-2.5 w-2.5 shrink-0 place-items-center" style={{ marginLeft: left ? 0 : -5, marginRight: left ? -5 : 0 }}>
+        <span className="soft-pulse absolute h-2.5 w-2.5 rounded-full bg-orange" />
+        <span className="relative h-2.5 w-2.5 rounded-full bg-orange ring-2 ring-white/70" />
+      </span>
+      <span className="h-px w-[22px] shrink-0 bg-ink/25" />
+      <span className="whitespace-nowrap rounded-full bg-white/85 px-3 py-1.5 text-[11.5px] font-medium text-ink/80 shadow-[0_6px_18px_-10px_rgba(0,0,0,.5)] backdrop-blur-sm">
+        {label}
+      </span>
+    </div>
   );
 }

@@ -18,9 +18,9 @@ export function StageCard({ active, final = false }: { active: number; final?: b
           ShopCube
         </p>
         <h2 className="font-display heading-tight mt-4 text-[30px] font-semibold">
-          Everything connected.
+          One connected restaurant.
           <br />
-          <span className="text-white/60">Business moving forward.</span>
+          <span className="text-white/60">First order to final report.</span>
         </h2>
         <a href="#platform" className="btn btn-orange btn-sm mt-6">
           Explore the platform
@@ -37,7 +37,8 @@ export function StageCard({ active, final = false }: { active: number; final?: b
           {s.number}
         </div>
         <div className="min-w-0">
-          <h2 className="font-display heading-tight text-[24px] font-semibold text-ink">{s.title}</h2>
+          <p className="label-caps text-orange">{s.tag}</p>
+          <h2 className="font-display heading-tight mt-1.5 text-[24px] font-semibold text-ink">{s.title}</h2>
           <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{s.description}</p>
         </div>
       </div>

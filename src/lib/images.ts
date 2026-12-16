@@ -12,6 +12,13 @@ export const IMG = {
   teamCoordination: u("photo-1544148103-0773bf10d330"),
   visibility: u("photo-1460925895917-afdab827c52f"),
   // Products
+  productPos: "/images/product-pos.jpg",
+  productWebsite: "/images/product-website.jpg",
+  productKds: "/images/product-kds.jpg",
+  productPrinter: "/images/product-printer.jpg",
+  productQr: "/images/product-qr.jpg",
+  productKiosk: "/images/product-kiosk.jpg",
+  productHardware: "/images/product-hardware.jpg",
   posTerminal: u("photo-1556742111-a301076d9d18"),
   handheld: u("photo-1556740772-1a741367b93e"),
   kitchenDisplay: u("photo-1556910103-1c02745aae4d"),
@@ -26,6 +33,7 @@ export const IMG = {
   cafeRegular: u("photo-1554118811-1e0d58224f24"),
   // Management
   ownerLaptop: u("photo-1556761175-5973dc0f32e7"),
+  supplierProduce: u("photo-1542838132-92c53300491e"),
   // Business types
   restaurant: u("photo-1517248135467-4c7edcad34c4"),
   takeaway: u("photo-1595475207225-428b62bda831"),

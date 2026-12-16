@@ -7,11 +7,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { useCycle } from "./useCycle";
 
 const TYPES = [
-  { title: "Restaurants", text: "Table service, kitchen coordination and payments at the table.", img: IMG.restaurant },
-  { title: "Takeaways", text: "Counter, phone and online orders in one queue.", img: IMG.takeaway },
-  { title: "Cafés", text: "Fast counter service and loyal regulars.", img: IMG.cafe },
-  { title: "Bars & pubs", text: "Tabs, quick payments and busy evenings.", img: IMG.bar },
-  { title: "Multi-location", text: "Consistent operations and one view across sites.", img: IMG.multiLocation },
+  { title: "Restaurants", text: "Table service, kitchen tickets by station and payment taken at the table.", img: IMG.restaurant, tag: "" },
+  { title: "Takeaways", text: "Counter, phone and online orders arriving in one queue the kitchen can work through.", img: IMG.takeaway, tag: "" },
+  { title: "Cafés", text: "Fast counter service, QR ordering at busy times and regulars who come back.", img: IMG.cafe, tag: "" },
+  { title: "Bars & pubs", text: "Tabs, split bills and quick card payments through a packed evening.", img: IMG.bar, tag: "" },
+  { title: "Multi-location", text: "One menu, one login and one view across every site, with permissions set per venue.", img: IMG.multiLocation, tag: "Multi-site" },
 ];
 
 /** Expanding panels that cycle on their own and open on hover. */
@@ -20,9 +20,19 @@ export function BusinessTypes() {
   return (
     <section id="business-types" className="py-28 lg:py-36">
       <div className="container-x">
-        <SectionHeading eyebrow="Business types" title="One platform. Different ways of doing business." align="center" />
+        <SectionHeading
+          eyebrow="Business types"
+          title={
+            <>
+              One platform. <span className="text-ink/45">Different ways of doing business.</span>
+            </>
+          }
+          lede="The same system, shaped around how your venue actually serves people."
+          align="center"
+          className="mx-auto text-center"
+        />
         <Reveal className="mt-16">
-          <ul className="flex h-[640px] flex-col gap-3 lg:h-[520px] lg:flex-row">
+          <ul className="reveal-group flex h-[640px] flex-col gap-3 lg:h-[520px] lg:flex-row">
             {TYPES.map((t, i) => {
               const on = i === active;
               return (
@@ -34,6 +44,11 @@ export function BusinessTypes() {
                   style={{ flex: on ? 3.4 : 1, transition: "flex 0.9s cubic-bezier(.2,.8,.2,1)" }}
                 >
                   <Image src={t.img} alt={t.title} fill sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" />
+                  {t.tag && (
+                    <span className="absolute left-5 top-5 z-10 rounded-full bg-orange px-3 py-1.5 text-[11.5px] font-medium text-white">
+                      {t.tag}
+                    </span>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" style={{ opacity: on ? 1 : 0.85 }} />
                   {/* collapsed: number + vertical title (desktop) */}
                   <div

@@ -19,7 +19,7 @@ export function SectionHeading({
 }) {
   const dark = tone === "dark";
   return (
-    <Reveal className={`${align === "center" ? "mx-auto text-center" : ""} max-w-[760px] ${className}`}>
+    <Reveal group className={`${align === "center" ? "mx-auto text-center" : ""} max-w-[760px] ${className}`}>
       {eyebrow && (
         <p
           className={`label-caps mb-5 flex items-center gap-3 ${dark ? "text-white/70" : "text-ink/70"} ${align === "center" ? "justify-center" : ""}`}

@@ -1,25 +1,28 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const LINKS = [
   { href: "#platform", label: "Platform" },
-  { href: "#solutions", label: "Solutions" },
-  { href: "#hardware", label: "Hardware" },
-  { href: "#support", label: "Resources" },
-  { href: "#about", label: "About" },
+  { href: "#products", label: "Products" },
+  { href: "#food-safety", label: "Food & Safety" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <span className="relative grid h-7 w-7 place-items-center rounded-[8px] bg-orange">
-        <span className="h-2.5 w-2.5 rounded-[2px] bg-white" />
-      </span>
-      <span className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink">
-        ShopCube
-      </span>
+    <span className={`inline-flex items-center ${className}`}>
+      <Image
+        src="/images/shopcube-logo.png"
+        alt="ShopCube"
+        width={1100}
+        height={250}
+        priority
+        className="h-[34px] w-auto"
+      />
     </span>
   );
 }
@@ -57,7 +60,7 @@ export function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="container-x flex h-[72px] items-center justify-between">
+      <nav className="reveal-group stagger-slow container-x flex h-[72px] items-center justify-between">
         <Link href="#" aria-label="ShopCube home" onClick={() => setOpen(false)}>
           <Logo />
         </Link>

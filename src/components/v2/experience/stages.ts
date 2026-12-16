@@ -1,6 +1,8 @@
 export type Stage = {
   id: string;
   number: string;
+  /** The ShopCube product doing the work at this point in the story. */
+  tag: string;
   title: string;
   description: string;
 };
@@ -9,51 +11,58 @@ export const STAGES: Stage[] = [
   {
     id: "customer",
     number: "01",
-    title: "It starts with the customer.",
+    tag: "QR & online ordering",
+    title: "An order comes in.",
     description:
-      "Give customers convenient ways to discover your menu, place orders and enjoy your service.",
+      "At the table by QR code, at the counter, or from your own ordering website.",
   },
   {
     id: "front-of-house",
     number: "02",
-    title: "Every order finds its place.",
+    tag: "POS & order management",
+    title: "The till picks it up.",
     description:
-      "Help your front-of-house team manage orders and serve customers with greater coordination.",
+      "Dine-in, takeaway and delivery land in one queue, with tables and bills on the same screen.",
   },
   {
     id: "kitchen",
     number: "03",
-    title: "The kitchen stays in sync.",
+    tag: "Kitchen display & tickets",
+    title: "The kitchen gets the ticket.",
     description:
-      "Keep your kitchen team informed with organised orders and a clearer view of preparation.",
+      "Orders reach the right station on a kitchen screen or a printed ticket, split by section.",
   },
   {
     id: "payments",
     number: "04",
-    title: "Payments become part of the experience.",
+    tag: "Payments",
+    title: "Payment is taken.",
     description:
-      "Support convenient online and in-person payments for customers.",
+      "By card online through Stripe, or on a ShopCube card machine at the counter or the table.",
   },
   {
     id: "team",
     number: "05",
-    title: "Everyone has a role. Everything stays connected.",
+    tag: "Staff & roles",
+    title: "Every role sees its own work.",
     description:
-      "Help managers and staff coordinate their responsibilities and keep daily work organised.",
+      "Permissions decide who can open the till, change a menu or pull a report.",
   },
   {
     id: "owner",
     number: "06",
-    title: "See your business from a bigger picture.",
+    tag: "Reporting",
+    title: "The owner sees the whole business.",
     description:
-      "Understand business activity, monitor performance and make informed decisions.",
+      "Takings, orders and channel performance — for one venue or for every site you run.",
   },
   {
     id: "ecosystem",
     number: "07",
-    title: "One connected business. Everything in sync.",
+    tag: "One platform",
+    title: "One connected operation.",
     description:
-      "From the first customer interaction to the final business report, bring the essential parts of your operation together.",
+      "From the customer’s first tap to the report at the end of the day, nothing gets retyped.",
   },
 ];
 

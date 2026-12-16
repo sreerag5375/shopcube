@@ -5,11 +5,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { useCycle } from "./useCycle";
 
 const AREAS = [
-  { n: "01", short: "Operations", title: "Run daily operations", text: "POS, online ordering, kitchen display and self-service kiosk, all taking orders into the same queue." },
+  { n: "01", short: "Operations", title: "Run daily operations", text: "POS, online ordering, self-service kiosk and kitchen management, all feeding the same queue of orders." },
   { n: "02", short: "Payments", title: "Manage payments", text: "Online payments through Stripe and card terminals supplied by ShopCube, every transaction tied to its order." },
   { n: "03", short: "Customers", title: "Build customer relationships", text: "Customer directory, loyalty, marketing and gift cards working from one record of who your customers are." },
-  { n: "04", short: "Team", title: "Manage your team", text: "Staff, roles, permissions and workforce tools so every role sees what it needs and nothing more." },
-  { n: "05", short: "Control", title: "Stay in control", text: "Business reports and operational visibility, from today's takings to the trends behind them." },
+  { n: "04", short: "Team", title: "Manage your team", text: "Staff accounts, roles, permissions and payroll-related tools, so every role sees what it needs and nothing more." },
+  { n: "05", short: "Control", title: "Stay in control", text: "Business reporting, operational visibility and food safety compliance, from today's takings to the trends behind them." },
 ];
 
 const CX = 300;
@@ -83,38 +83,65 @@ function Diagram({ active, onPick }: { active: number; onPick: (i: number) => vo
 /** The diagram rotates and cycles through the five areas; the copy follows the active node. */
 export function Ecosystem() {
   const [active, setActive] = useCycle(AREAS.length, 3000);
-  const a = AREAS[active];
   return (
     <section id="platform" className="bg-ink py-28 text-white lg:py-36">
       <div className="container-x">
         <SectionHeading
           eyebrow="The platform"
           title="Everything your business needs, working together."
-          lede="Five outcome-based areas, connected by one system of record for orders, payments, customers, people and performance."
+          lede="Five areas of a hospitality business, running on one shared record of orders, payments, customers, people and performance."
           tone="dark"
         />
         <div className="mt-16 grid items-center gap-14 lg:grid-cols-2 lg:gap-10">
           <Reveal className="order-2 lg:order-1">
-            <div className="flex flex-wrap gap-2">
-              {AREAS.map((ar, i) => (
-                <button
-                  key={ar.n}
-                  type="button"
-                  onClick={() => setActive(i)}
-                  className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${i === active ? "bg-orange text-white" : "bg-white/8 text-white/70 hover:bg-white/14"}`}
-                >
-                  {ar.short}
-                </button>
-              ))}
-            </div>
-            <div key={a.n} className="stage-swap mt-10">
-              <p className="font-display text-[13px] font-semibold text-orange">{a.n}</p>
-              <h3 className="font-display heading-tight mt-3 text-[32px] font-semibold lg:text-[40px]">{a.title}</h3>
-              <p className="mt-4 max-w-[460px] text-[16px] leading-relaxed text-white/65">{a.text}</p>
-            </div>
-            <div className="mt-8 h-[2px] w-full max-w-[460px] overflow-hidden rounded-full bg-white/10">
-              <div key={active} className="cycle-bar h-full bg-orange" style={{ "--cycle-dur": "3s" } as React.CSSProperties} />
-            </div>
+            <ul className="reveal-group border-t border-white/12">
+              {AREAS.map((ar, i) => {
+                const on = i === active;
+                return (
+                  <li key={ar.n}>
+                    <button
+                      type="button"
+                      onClick={() => setActive(i)}
+                      aria-expanded={on}
+                      className="flex w-full items-baseline gap-4 py-5 text-left"
+                    >
+                      <span
+                        className="font-display shrink-0 text-[12px] font-semibold transition-colors duration-500"
+                        style={{ color: on ? "var(--orange)" : "rgba(255,255,255,.3)" }}
+                      >
+                        {ar.n}
+                      </span>
+                      <span
+                        className="font-display heading-tight text-[22px] font-semibold tracking-[-0.02em] transition-colors duration-500 lg:text-[27px]"
+                        style={{ color: on ? "#fff" : "rgba(255,255,255,.45)" }}
+                      >
+                        {ar.title}
+                      </span>
+                    </button>
+                    <div
+                      className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.2,.8,.2,1)]"
+                      style={{ gridTemplateRows: on ? "1fr" : "0fr" }}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="max-w-[440px] pb-6 pl-8 text-[15px] leading-relaxed text-white/60">
+                          {ar.text}
+                        </p>
+                      </div>
+                    </div>
+                    {/* the divider doubles as the timer for the open area */}
+                    <div className="relative h-px w-full bg-white/12">
+                      {on && (
+                        <span
+                          key={active}
+                          className="cycle-bar absolute left-0 top-[-0.5px] h-[2px] w-full bg-orange"
+                          style={{ "--cycle-dur": "3s" } as React.CSSProperties}
+                        />
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </Reveal>
           <Reveal className="order-1 flex justify-center lg:order-2" delay={120}>
             <Diagram active={active} onPick={setActive} />

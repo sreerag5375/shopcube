@@ -1,38 +1,28 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-
-/** Adds `is-visible` once the element enters the viewport (CSS does the motion). */
+/**
+ * Marks a block for the page's motion system.
+ *
+ * `reveal` arrives as one piece; `group` instead cascades the element's
+ * direct children. MotionRoot watches for both, so this stays a plain
+ * wrapper with no observer of its own.
+ */
 export function Reveal({
   children,
   className = "",
   delay = 0,
+  group = false,
+  stagger,
   as: Tag = "div",
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
-  as?: "div" | "section" | "li" | "article" | "figure";
+  group?: boolean;
+  stagger?: "fast" | "slow";
+  as?: "div" | "section" | "li" | "article" | "figure" | "ul";
 }) {
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-visible");
-          io.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  const base = group ? `reveal-group${stagger ? ` stagger-${stagger}` : ""}` : "reveal";
   return (
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Tag ref={ref as any} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+    <Tag className={`${base} ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
       {children}
     </Tag>
   );
