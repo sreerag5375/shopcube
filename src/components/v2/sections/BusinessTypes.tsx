@@ -4,7 +4,7 @@ import Image from "next/image";
 import { IMG } from "@/lib/images";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { useCycle } from "./useCycle";
+import { useCycle } from "@/components/shared/useCycle";
 
 const TYPES = [
   { title: "Restaurants", text: "Table service, kitchen tickets by station and payment taken at the table.", img: IMG.restaurant, tag: "" },

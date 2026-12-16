@@ -5,7 +5,7 @@ import { Ecosystem } from "@/components/v1/sections/Ecosystem";
 import { Products } from "@/components/shared/Products";
 import { Loyalty } from "@/components/v1/sections/Loyalty";
 import { Management } from "@/components/v1/sections/Management";
-import { FoodSafety } from "@/components/v1/sections/FoodSafety";
+import { FoodSafety } from "@/components/shared/FoodSafety";
 import { BusinessTypes } from "@/components/v1/sections/BusinessTypes";
 import { Partners } from "@/components/v1/sections/Partners";
 import { Pricing } from "@/components/v1/sections/Pricing";

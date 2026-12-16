@@ -1,109 +1,92 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
+import { IMG } from "@/lib/images";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 
 const PARTNERS = [
   {
-    kicker: "Programme 01",
     title: "Consultants",
-    text: "For food safety, hospitality and retail specialists advising operators on compliance, launches and day-to-day operations.",
+    text: "You advise operators on food safety, launches or day-to-day running. Bring ShopCube with you.",
     cta: "Join as a consultant",
     href: "https://www.shopcube.co.uk/partners/consultants",
+    img: "/images/cafe-counter.jpg",
+    focus: "82% 50%",
   },
   {
-    kicker: "Programme 02",
     title: "Vendors & suppliers",
-    text: "For wholesale grocery and food suppliers — rice companies, dry-goods merchants and produce wholesalers — selling directly to hospitality businesses.",
+    text: "You supply food and groceries. Sell directly to the hospitality businesses that need them.",
     cta: "Join as a vendor",
     href: "https://www.shopcube.co.uk/partners/vendors",
+    img: IMG.marketStall,
+    focus: "50% 60%",
   },
 ];
 
-function Connector({ flip = false }: { flip?: boolean }) {
-  return (
-    <span className="relative hidden h-px flex-1 lg:block" aria-hidden>
-      <span className="absolute inset-0 border-t border-dashed border-white/20" />
-      <span
-        className="flow-dot absolute -top-[3px] h-[7px] w-[7px] rounded-full bg-orange"
-        style={{ animationDelay: flip ? "0.8s" : "0s" }}
-      />
-    </span>
-  );
-}
-
-function Hub() {
-  return (
-    <div className="relative grid place-items-center">
-      <span className="absolute h-[150px] w-[150px] rounded-full border border-white/10 orbit" style={{ borderStyle: "dashed", "--orbit-dur": "60s" } as React.CSSProperties} />
-      <span className="absolute h-[190px] w-[190px] rounded-full border border-white/[0.06]" />
-      <span className="relative grid h-[108px] w-[108px] place-items-center rounded-full bg-white">
-        <Image src="/images/shopcube-mark.png" alt="" width={256} height={256} className="h-10 w-10" />
-        <span className="font-display mt-1.5 text-[12px] font-semibold text-ink">ShopCube</span>
-      </span>
-    </div>
-  );
-}
-
-/** The partner programmes ShopCube actually runs, with the platform at the centre. */
+/** The two partner programmes as photo panels; the one you point at opens up. */
 export function Partners() {
+  const [active, setActive] = useState(0);
+
   return (
     <section id="partners" className="bg-ink py-28 text-white lg:py-36">
       <div className="container-x">
-        <SectionHeading
-          title={
-            <>
-              Better hospitality technology,{" "}
-              <span className="text-white/45">together.</span>
-            </>
-          }
-          lede="ShopCube works with the people already in the room when a venue opens, changes hands or gets its compliance in order."
-          tone="dark"
-          align="center"
-          className="mx-auto text-center"
-        />
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            tone="dark"
+            title={
+              <>
+                Partner with us.{" "}
+                <span className="text-white/45">Help hospitality run better.</span>
+              </>
+            }
+          />
+          <Reveal className="shrink-0" delay={120}>
+            <a href="https://www.shopcube.co.uk/partners" className="btn btn-orange">
+              Become a partner
+            </a>
+          </Reveal>
+        </div>
 
-        <Reveal className="mt-16">
-          <div className="reveal-group flex flex-col items-center gap-8 lg:flex-row lg:gap-0">
-            <div className="w-full rounded-[26px] border border-white/12 bg-white/[0.03] p-7 lg:max-w-[340px]">
-              <p className="label-caps text-orange">{PARTNERS[0].kicker}</p>
-              <h3 className="font-display mt-3 text-[24px] font-semibold tracking-[-0.02em]">{PARTNERS[0].title}</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-white/60">{PARTNERS[0].text}</p>
-              <a href={PARTNERS[0].href} className="mt-6 inline-flex items-center gap-2 text-[14px] font-medium text-white transition-colors hover:text-orange">
-                {PARTNERS[0].cta}
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
-            </div>
+        <Reveal className="mt-14 lg:mt-16">
+          <div className="flex flex-col gap-4 lg:h-[500px] lg:flex-row lg:gap-5">
+            {PARTNERS.map((p, i) => {
+              const on = i === active;
+              return (
+                <a
+                  key={p.title}
+                  href={p.href}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  className={`group tile relative flex min-h-[400px] basis-0 flex-col justify-end transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none lg:min-h-0 ${
+                    on ? "lg:grow-[1.9]" : "lg:grow"
+                  }`}
+                >
+                  <Image src={p.img} alt="" fill sizes="(min-width:1024px) 780px, 100vw" className="object-cover" style={{ objectPosition: p.focus }} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
-            <Connector />
-            <div className="shrink-0 px-6">
-              <Hub />
-            </div>
-            <Connector flip />
-
-            <div className="w-full rounded-[26px] border border-white/12 bg-white/[0.03] p-7 lg:max-w-[340px]">
-              <p className="label-caps text-orange">{PARTNERS[1].kicker}</p>
-              <h3 className="font-display mt-3 text-[24px] font-semibold tracking-[-0.02em]">{PARTNERS[1].title}</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-white/60">{PARTNERS[1].text}</p>
-              <a href={PARTNERS[1].href} className="mt-6 inline-flex items-center gap-2 text-[14px] font-medium text-white transition-colors hover:text-orange">
-                {PARTNERS[1].cta}
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
-            </div>
+                  <div className="relative flex items-end justify-between gap-6 p-6 sm:p-8">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-[26px] font-semibold tracking-[-0.02em] lg:whitespace-nowrap lg:text-[32px]">{p.title}</h3>
+                      {/* fixed width so the copy never re-wraps while the panel opens */}
+                      <div className={`grid transition-[grid-template-rows,opacity] duration-500 ${on ? "lg:grid-rows-[1fr] lg:opacity-100" : "lg:grid-rows-[0fr] lg:opacity-0"}`}>
+                        <div className="overflow-hidden">
+                          <p className="mt-3 text-[15px] leading-relaxed text-white/75 lg:w-[400px]">{p.text}</p>
+                          <p className="mt-4 text-[15px] font-medium">{p.cta}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full transition-colors duration-500 ${on ? "bg-orange text-white" : "bg-orange text-white lg:bg-white/20"}`}>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M7 17 17 7M8.500 7H17v8.500" />
+                      </svg>
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
-        </Reveal>
-
-        <Reveal className="mt-14 text-center" delay={120}>
-          <a href="https://www.shopcube.co.uk/partners" className="btn btn-orange">
-            Become a ShopCube partner
-          </a>
-          <p className="mx-auto mt-6 max-w-[520px] text-[13.5px] leading-relaxed text-white/45">
-            These are the partner programmes ShopCube runs today. Anything beyond them is a conversation
-            rather than a published partnership.
-          </p>
         </Reveal>
       </div>
     </section>

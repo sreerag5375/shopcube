@@ -98,8 +98,8 @@ function Plus({ open }: { open: boolean }) {
 const VISIBLE = 4;
 
 /** One dark card, one open question at a time, the rest behind a see-all. */
-export function Faq({ label = true }: { label?: boolean }) {
-  const [open, setOpen] = useState<number | null>(null);
+export function Faq({ label = true, firstOpen = false }: { label?: boolean; firstOpen?: boolean }) {
+  const [open, setOpen] = useState<number | null>(firstOpen ? 0 : null);
   const [all, setAll] = useState(false);
   const shown = all ? QA : QA.slice(0, VISIBLE);
 

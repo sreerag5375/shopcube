@@ -4,7 +4,7 @@ import Image from "next/image";
 import { IMG } from "@/lib/images";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { useCycle } from "./useCycle";
+import { useCycle } from "@/components/shared/useCycle";
 
 const GAUGES = [
   { label: "Fridge 1", value: "3°C", range: "≤ 5°C", f: 0.62 },
@@ -52,7 +52,7 @@ function Gauge({ g, on }: { g: (typeof GAUGES)[number]; on: boolean }) {
 }
 
 /** Dark kitchen, live temperatures. The checks you used to write down. */
-export function FoodSafety() {
+export function FoodSafety({ label = true }: { label?: boolean }) {
   const [active, setActive] = useCycle(GAUGES.length, 2200);
 
   return (
@@ -61,7 +61,7 @@ export function FoodSafety() {
         <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <SectionHeading
-              eyebrow="Food & Safety"
+              eyebrow={label ? "Food & Safety" : undefined}
               title={
                 <>
                   Food safety compliance,{" "}

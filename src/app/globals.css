@@ -564,3 +564,121 @@ h3 {
     stroke-dashoffset: 0;
   }
 }
+
+/* ---------- Customer story phone (Variant 02) ----------
+   Every keyframe only describes the start, so with motion off each screen
+   simply rests in its finished state. */
+@keyframes ph-screen {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes ph-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+@keyframes ph-rise {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+}
+@keyframes ph-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes ph-ring {
+  from {
+    opacity: 0.7;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes ph-burst {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0) scale(0.3);
+  }
+}
+@keyframes ph-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  60% {
+    transform: rotate(-5deg);
+  }
+  40%,
+  80% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes ph-lid {
+  from {
+    transform: none;
+  }
+}
+@keyframes ph-out {
+  from {
+    opacity: 0;
+    transform: translateY(110px) scale(0.4);
+  }
+}
+@keyframes ph-press {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale(0.93);
+  }
+}
+@keyframes ph-tap {
+  0% {
+    opacity: 0;
+    transform: translate(40px, 50px);
+  }
+  55%,
+  75% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes ph-show {
+  from {
+    opacity: 0;
+  }
+}
+.ph {
+  animation: var(--ph) var(--t, 0.7s) var(--e, cubic-bezier(0.2, 0.8, 0.2, 1)) var(--d, 0s) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph {
+    animation: none;
+  }
+  .ph-only-motion {
+    display: none;
+  }
+}
+/* a covered screen keeps its finished state instead of replaying */
+.ph-still .ph {
+  animation: none;
+}
+.ph-still .ph-only-motion {
+  display: none;
+}

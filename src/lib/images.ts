@@ -26,6 +26,10 @@ export const IMG = {
   kiosk: u("photo-1555992336-03a23c7b20ee"),
   cardTerminal: u("photo-1556742502-ec7c0e9f34b1"),
   dashboard: u("photo-1551836022-d5d88e9218df"),
+  // Customers
+  customerAvatar: u("photo-1494790108377-be9c29b29330", 600),
+  latte: u("photo-1541167760496-1628856ab772", 800),
+  croissant: u("photo-1555507036-ab1f4038808a", 400),
   // Food & Safety
   kitchenCompliance: "/images/kitchen-compliance.jpg",
   // Payments
@@ -35,6 +39,7 @@ export const IMG = {
   cafeRegular: u("photo-1554118811-1e0d58224f24"),
   // Management
   ownerLaptop: u("photo-1556761175-5973dc0f32e7"),
+  marketStall: u("photo-1488459716781-31db52582fe9"),
   supplierProduce: u("photo-1542838132-92c53300491e"),
   // Business types
   restaurant: u("photo-1517248135467-4c7edcad34c4"),

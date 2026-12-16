@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { useCycle } from "./useCycle";
+import { useCycle } from "@/components/shared/useCycle";
 
 /* Illustrative sample figures for the dashboard mock, not real ShopCube data. */
 const KPIS = [

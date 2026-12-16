@@ -2,7 +2,7 @@
 
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { useCycle } from "./useCycle";
+import { useCycle } from "@/components/shared/useCycle";
 
 const AREAS = [
   { n: "01", short: "Operations", title: "Run daily operations", text: "POS, online ordering, self-service kiosk and kitchen management, all feeding the same queue of orders." },

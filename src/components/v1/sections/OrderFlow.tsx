@@ -1,6 +1,6 @@
 "use client";
 
-import { SectionVariants } from "@/components/v1/variants/SectionVariants";
+import { SectionVariants } from "@/components/shared/variants/SectionVariants";
 import { OrderFlow as A } from "./how-it-works/A";
 import { OrderFlowB as B } from "./how-it-works/B";
 import { OrderFlowC as C } from "./how-it-works/C";

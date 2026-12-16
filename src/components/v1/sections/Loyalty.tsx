@@ -2,7 +2,7 @@
 
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { useCycle } from "./useCycle";
+import { useCycle } from "@/components/shared/useCycle";
 
 type Stop = {
   label: string;
