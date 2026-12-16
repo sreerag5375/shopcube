@@ -18,11 +18,11 @@ const GROUPS: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Solutions",
     links: [
-      { label: "Restaurants", href: "#business-types" },
-      { label: "Takeaways", href: "#business-types" },
-      { label: "Caf\u00e9s", href: "#business-types" },
-      { label: "Bars and pubs", href: "#business-types" },
-      { label: "Multi-location", href: "#business-types" },
+      { label: "Restaurants", href: "#platform" },
+      { label: "Takeaways", href: "#platform" },
+      { label: "Caf\u00e9s", href: "#platform" },
+      { label: "Bars and pubs", href: "#platform" },
+      { label: "Multi-location", href: "#platform" },
     ],
   },
   {

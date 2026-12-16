@@ -49,7 +49,7 @@ export function Pricing() {
         <SectionHeading
           title={
             <>
-              Straightforward pricing. <span className="whitespace-nowrap text-ink/45">No per-order commission.</span>
+              Straightforward pricing. <span className="text-ink/45 sm:whitespace-nowrap">No per-order commission.</span>
             </>
           }
           lede="Choose the plan that fits your business today, with room to grow. Priced per site."

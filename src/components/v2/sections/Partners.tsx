@@ -68,7 +68,7 @@ export function Partners() {
 
                   <div className="relative flex items-end justify-between gap-6 p-6 sm:p-8">
                     <div className="min-w-0">
-                      <h3 className="font-display text-[26px] font-semibold tracking-[-0.02em] lg:whitespace-nowrap lg:text-[32px]">{p.title}</h3>
+                      <h3 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.02em] lg:whitespace-nowrap lg:text-[32px]">{p.title}</h3>
                       {/* fixed width so the copy never re-wraps while the panel opens */}
                       <div className={`grid transition-[grid-template-rows,opacity] duration-500 ${on ? "lg:grid-rows-[1fr] lg:opacity-100" : "lg:grid-rows-[0fr] lg:opacity-0"}`}>
                         <div className="overflow-hidden">

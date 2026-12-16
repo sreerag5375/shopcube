@@ -79,9 +79,10 @@ function Arrow({ dir }: { dir: "l" | "r" }) {
 /**
  * The strip of what the team touches during service. On desktop the section
  * pins and scrolling down walks the cards sideways; on touch it is a plain
- * swipeable row.
+ * swipeable row. With `overlay` the copy moves onto a white fade at the foot of
+ * each photo, and the photo takes the height the copy used to need.
  */
-export function Products({ label = true }: { label?: boolean }) {
+export function Products({ label = true, overlay = false }: { label?: boolean; overlay?: boolean }) {
   const track = useRef<HTMLElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLUListElement>(null);
@@ -185,30 +186,54 @@ export function Products({ label = true }: { label?: boolean }) {
             >
               {ITEMS.map((it, i) => (
                 <li key={it.title} className="w-[min(90vw,441px)] shrink-0 snap-start sm:w-[529px]">
-                  <div className="tile relative h-[449px] sm:h-[516px] lg:h-[clamp(291px,44.9svh,516px)]">
-                    <Image
-                      src={it.img}
-                      alt=""
-                      fill
-                      sizes="900px"
-                      className="object-cover [object-position:var(--focus-mobile)] sm:[object-position:var(--focus)]"
-                      style={
-                        {
-                          "--focus": it.focus ?? "50% 50%",
-                          "--focus-mobile": it.focusMobile ?? it.focus ?? "50% 50%",
-                        } as React.CSSProperties
+                  <div className={`tile relative ${
+                      overlay
+                        ? "border border-ink/10 bg-white h-[540px] sm:h-[600px] lg:h-[clamp(392px,calc(44.9svh+76px),610px)]"
+                        : "h-[449px] sm:h-[516px] lg:h-[clamp(291px,44.9svh,516px)]"
+                    }`}>
+                    {/* with the copy inside, the photo stops short of the foot so its subject stays clear */}
+                    <div className={`absolute inset-x-0 top-0 ${overlay ? "bottom-[21%]" : "bottom-0"}`}>
+                      <Image
+                        src={it.img}
+                        alt=""
+                        fill
+                        sizes="900px"
+                        className="object-cover [object-position:var(--focus-mobile)] sm:[object-position:var(--focus)]"
+                        style={
+                          {
+                            "--focus": it.focus ?? "50% 50%",
+                            "--focus-mobile": it.focusMobile ?? it.focus ?? "50% 50%",
+                          } as React.CSSProperties
+                        }
+                      />
+                    </div>
+                    <div
+                      className={
+                        overlay
+                          ? "absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-white from-48% via-white/80 via-70% to-transparent"
+                          : "absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
                       }
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                     <span className="absolute left-5 top-5 rounded-full bg-white/92 px-3.5 py-1.5 text-[12px] font-medium text-ink backdrop-blur">
                       {it.tag}
                     </span>
-                    <span className="font-display absolute bottom-5 right-5 text-[13px] font-semibold text-white/80">
-                      0{i + 1}
-                    </span>
+                    {overlay ? (
+                      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                        <h3 className="font-display text-[23px] font-semibold tracking-[-0.02em] text-ink lg:text-[25px]">{it.title}</h3>
+                        <p className="mt-2 max-w-[460px] text-[15px] leading-relaxed text-ink/75">{it.text}</p>
+                      </div>
+                    ) : (
+                      <span className="font-display absolute bottom-5 right-5 text-[13px] font-semibold text-white/80">
+                        0{i + 1}
+                      </span>
+                    )}
                   </div>
-                  <h3 className="font-display mt-6 lg:mt-5 text-[22px] font-semibold tracking-[-0.02em] text-ink">{it.title}</h3>
-                  <p className="mt-2.5 max-w-[510px] text-[15px] leading-relaxed text-muted">{it.text}</p>
+                  {!overlay && (
+                    <>
+                      <h3 className="font-display mt-6 lg:mt-5 text-[22px] font-semibold tracking-[-0.02em] text-ink">{it.title}</h3>
+                      <p className="mt-2.5 max-w-[510px] text-[15px] leading-relaxed text-muted">{it.text}</p>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>

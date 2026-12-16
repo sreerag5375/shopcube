@@ -5,16 +5,16 @@ import { IMG } from "@/lib/images";
 const ph = (name: string, d = 0, t = 0.7, extra: React.CSSProperties = {}) =>
   ({ "--ph": `ph-${name}`, "--d": `${d}s`, "--t": `${t}s`, ...extra }) as React.CSSProperties;
 
-const PURPLE = "#6d28d9";
-const YELLOW = "#ffc533";
-const CONFETTI = ["#ffc533", "#ffffff", "#14b8a6", "#ff4000", "#f472b6", "#a78bfa"];
+/** Quiet paper tones; orange is the only strong colour on any screen. */
+const SAND = "#e9e4dc";
+const CONFETTI = ["#ff4000", "#1c1c1c", "#c9c1b4", "#ffffff", "#c9c1b4"];
 
-/** A burst of paper in brand and accent colours, thrown out from the centre. */
-function Confetti({ delay, colours = CONFETTI }: { delay: number; colours?: string[] }) {
+/** A burst of paper in the site's own tones, thrown out from the centre. */
+function Confetti({ delay }: { delay: number }) {
   return (
     <div className="pointer-events-none absolute left-1/2 top-1/2" aria-hidden>
-      {Array.from({ length: 22 }).map((_, i) => {
-        const a = (i / 22) * Math.PI * 2 + (i % 3) * 0.2;
+      {Array.from({ length: 16 }).map((_, i) => {
+        const a = (i / 16) * Math.PI * 2 + (i % 3) * 0.2;
         const r = 92 + ((i * 37) % 58);
         return (
           <span
@@ -24,7 +24,7 @@ function Confetti({ delay, colours = CONFETTI }: { delay: number; colours?: stri
               width: i % 3 === 0 ? 8 : 6,
               height: i % 3 === 0 ? 8 : 13,
               borderRadius: i % 3 === 0 ? 99 : 2,
-              background: colours[i % colours.length],
+              background: CONFETTI[i % CONFETTI.length],
               transform: `translate(${(Math.cos(a) * r * 0.95).toFixed(1)}px, ${(Math.sin(a) * r * (a > Math.PI ? 1 : 0.6)).toFixed(1)}px) rotate(${(i * 47) % 180}deg)`,
             })}
           />
@@ -98,20 +98,20 @@ function OrderScreen() {
 /** 02: the customer becomes a member. */
 function JoinScreen() {
   return (
-    <div className="h-full bg-orange px-4 pt-[82px] text-center text-white">
+    <div className="h-full bg-surface-warm px-4 pt-[82px] text-center text-ink">
       <div className="relative mx-auto h-[148px] w-[148px]">
         {[0, 1].map((i) => (
           <span
             key={i}
-            className="ph ph-only-motion absolute inset-0 rounded-full border-2 border-white"
+            className="ph ph-only-motion absolute inset-0 rounded-full border-2 border-orange/50"
             style={ph("ring", 0.6 + i * 0.8, 1.6, { animationIterationCount: "infinite" })}
           />
         ))}
-        <Confetti delay={0.75} colours={["#ffc533", "#ffffff", "#6d28d9", "#1c1c1c"]} />
+        <Confetti delay={0.75} />
         <span className="ph absolute inset-0 overflow-hidden rounded-full border-[5px] border-white" style={ph("pop", 0.25)}>
           <Image src={IMG.customerAvatar} alt="" fill sizes="300px" className="object-cover object-[50%_20%]" />
         </span>
-        <span className="ph absolute -bottom-1 right-1 grid h-12 w-12 place-items-center rounded-full border-4 border-orange bg-white text-orange" style={ph("pop", 0.85, 0.6)}>
+        <span className="ph absolute -bottom-1 right-1 grid h-12 w-12 place-items-center rounded-full border-4 border-surface-warm bg-orange text-white" style={ph("pop", 0.85, 0.6)}>
           <Tick />
         </span>
       </div>
@@ -119,7 +119,7 @@ function JoinScreen() {
         Priya’s in
       </p>
 
-      <div className="ph mt-6 rounded-[24px] bg-white p-5 text-left text-ink shadow-[0_24px_40px_-20px_rgba(90,20,0,.6)]" style={ph("rise", 1)}>
+      <div className="ph mt-6 rounded-[24px] bg-white p-5 text-left text-ink shadow-[0_24px_40px_-24px_rgba(0,0,0,.35)]" style={ph("rise", 1)}>
         <div className="flex items-center justify-between">
           <p className="font-display text-[14px] font-semibold">Loyalty member</p>
           <p className="ph font-display text-[22px] font-semibold text-orange tabular-nums" style={ph("pop", 1.9, 0.5)}>
@@ -147,26 +147,25 @@ function JoinScreen() {
 /** 03: a present opens. */
 function TreatScreen() {
   return (
-    <div className="h-full px-4 pt-[74px] text-white" style={{ background: PURPLE }}>
+    <div className="h-full bg-canvas px-4 pt-[74px] text-ink">
       <div className="relative mx-auto h-[236px] w-[230px]">
         <div className="absolute inset-x-0 top-[96px]">
           <Confetti delay={1.05} />
         </div>
         {/* what was inside */}
-        <div className="ph absolute left-1/2 top-1 z-10 -ml-[50px] grid h-[100px] w-[100px] place-items-center rounded-full bg-white text-orange shadow-[0_18px_40px_-14px_rgba(0,0,0,.5)]" style={ph("out", 1.05, 0.8)}>
+        <div className="ph absolute left-1/2 top-1 z-10 -ml-[50px] grid h-[100px] w-[100px] place-items-center rounded-full bg-white text-orange shadow-[0_18px_36px_-16px_rgba(0,0,0,.35)]" style={ph("out", 1.05, 0.8)}>
           <Cup size={50} />
         </div>
         <div className="ph absolute inset-x-0 bottom-0" style={ph("shake", 0.45, 0.6, { transformOrigin: "50% 100%" })}>
           <svg viewBox="0 0 230 150" className="relative w-full overflow-visible" aria-hidden>
-            <rect x="35" y="52" width="160" height="98" rx="12" fill={YELLOW} />
-            <rect x="35" y="52" width="160" height="16" fill="#000" opacity=".12" />
+            <rect x="35" y="52" width="160" height="98" rx="12" fill="#2a2a2a" />
             <rect x="101" y="52" width="28" height="98" fill="#ff4000" />
             {/* lid, tipped off to the side once the box is open */}
             <g
               className="ph"
               style={ph("lid", 1, 0.6, { transform: "translate(40px, 2px) rotate(32deg)", transformOrigin: "190px 50px" })}
             >
-              <rect x="24" y="26" width="182" height="32" rx="9" fill="#ffd564" />
+              <rect x="24" y="26" width="182" height="32" rx="9" fill="#3a3a3a" />
               <rect x="101" y="26" width="28" height="32" fill="#ff4000" />
               <path d="M115 26c-30 0-36-26-18-26 12 0 18 14 18 26Zm0 0c30 0 36-26 18-26-12 0-18 14-18 26Z" fill="none" stroke="#ff4000" strokeWidth="8" strokeLinejoin="round" />
             </g>
@@ -175,16 +174,16 @@ function TreatScreen() {
       </div>
 
       <div className="mt-6 space-y-3">
-        <div className="ph flex items-center gap-3.5 rounded-[20px] bg-white p-3.5 text-ink" style={ph("rise", 1.45)}>
+        <div className="ph flex items-center gap-3.5 rounded-[20px] border border-ink/8 bg-white p-3.5" style={ph("rise", 1.45)}>
           <span className="grid h-12 w-12 place-items-center rounded-[14px] bg-orange text-white">
             <Cup size={24} />
           </span>
           <span className="font-display flex-1 text-[17px] font-semibold">Free coffee</span>
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#14b8a6] text-white">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-white">
             <Tick size={14} />
           </span>
         </div>
-        <div className="ph flex items-center gap-3.5 rounded-[20px] p-3.5 text-ink" style={ph("rise", 1.65, 0.7, { background: YELLOW })}>
+        <div className="ph flex items-center gap-3.5 rounded-[20px] p-3.5" style={ph("rise", 1.65, 0.7, { background: SAND })}>
           <span className="grid h-12 w-12 place-items-center rounded-[14px] bg-ink text-white">
             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinejoin="round" aria-hidden>
               <rect x="2.500" y="5.500" width="19" height="13" rx="2.500" />
@@ -202,7 +201,7 @@ function TreatScreen() {
 /** 04: the same customer taps the same order again. */
 function ReturnScreen() {
   return (
-    <div className="h-full px-4 pt-[62px] text-ink" style={{ background: YELLOW }}>
+    <div className="h-full bg-surface-warm px-4 pt-[62px] text-ink">
       <div className="ph flex items-center gap-3" style={ph("rise", 0.25)}>
         <span className="relative h-12 w-12 overflow-hidden rounded-full border-[3px] border-white">
           <Image src={IMG.customerAvatar} alt="" fill sizes="80px" className="object-cover object-[50%_20%]" />
@@ -210,7 +209,7 @@ function ReturnScreen() {
         <p className="font-display text-[19px] font-semibold leading-tight tracking-[-0.01em]">Hello again, Priya</p>
       </div>
 
-      <div className="ph mt-4 overflow-hidden rounded-[26px] bg-white shadow-[0_26px_44px_-24px_rgba(120,80,0,.7)]" style={ph("rise", 0.45)}>
+      <div className="ph mt-4 overflow-hidden rounded-[26px] bg-white shadow-[0_26px_44px_-28px_rgba(0,0,0,.4)]" style={ph("rise", 0.45)}>
         <div className="relative h-[176px]">
           <Image src={IMG.latte} alt="" fill sizes="400px" className="object-cover" />
         </div>
@@ -233,9 +232,9 @@ function ReturnScreen() {
         </div>
       </div>
 
-      <div className="ph mt-4 flex justify-between rounded-[22px] bg-white/55 px-4 py-3.5" style={ph("rise", 0.65)}>
+      <div className="ph mt-4 flex justify-between rounded-[22px] bg-white px-4 py-3.5" style={ph("rise", 0.65)}>
         {[0, 1, 2, 3, 4].map((i) => (
-          <span key={i} className={`relative grid h-[38px] w-[38px] place-items-center rounded-full ${i < 2 ? "bg-orange text-white" : "bg-white text-ink/25"}`}>
+          <span key={i} className={`relative grid h-[38px] w-[38px] place-items-center rounded-full ${i < 2 ? "bg-orange text-white" : "bg-ink/6 text-ink/25"}`}>
             <Cup size={18} />
             {i === 2 && (
               <span className="ph absolute inset-0 grid place-items-center rounded-full bg-orange text-white" style={ph("pop", 2.3, 0.5)}>
@@ -269,10 +268,10 @@ export function CustomerPhone({ active }: { active: number }) {
     >
       <div className="relative h-full overflow-hidden rounded-[37px] bg-canvas">
         {/* the screen being covered, already in its finished state */}
-        <div key={`last-${active}`} className="ph-still absolute inset-0" aria-hidden>
+        <div key={`last-${active}`} className="ph-still absolute inset-0 isolate" aria-hidden>
           <Last />
         </div>
-        <div key={active} className="ph absolute inset-0" style={ph("screen", 0, 0.65)}>
+        <div key={active} className="ph absolute inset-0 isolate" style={ph("screen", 0, 0.65)}>
           <Screen />
         </div>
         <div className="absolute left-1/2 top-4 h-[22px] w-[84px] -translate-x-1/2 rounded-full bg-[#0d0d0d]" />

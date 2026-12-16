@@ -111,7 +111,6 @@ export function Standard() {
               Everything you need. <span className="text-ink/45">No hidden add-on fees.</span>
             </>
           }
-          lede="Practical tools for managing orders, payments, customers and the everyday running of a hospitality business."
         />
 
         <div className="mt-14 space-y-12">
@@ -136,14 +135,6 @@ export function Standard() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="mt-12" delay={120}>
-          <p className="max-w-[720px] text-[13.5px] leading-relaxed text-muted">
-            These come with ShopCube plans — the pricing below sets out what each plan includes.
-            Food &amp; Safety is a separate ShopCube product with its own pricing, and card processing
-            fees are set by Stripe rather than by ShopCube.
-          </p>
-        </Reveal>
       </div>
     </section>
   );

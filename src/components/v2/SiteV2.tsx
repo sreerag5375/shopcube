@@ -7,7 +7,6 @@ import { Loyalty } from "@/components/v2/sections/Loyalty";
 import { Management } from "@/components/v2/sections/Management";
 import { FoodSafety } from "@/components/shared/FoodSafety";
 import { Standard } from "@/components/v2/sections/Standard";
-import { BusinessTypes } from "@/components/v2/sections/BusinessTypes";
 import { Partners } from "@/components/v2/sections/Partners";
 import { Pricing } from "@/components/v2/sections/Pricing";
 import { Faq } from "@/components/shared/Faq";
@@ -23,12 +22,11 @@ export function SiteV2() {
         <Experience />
         <OrderFlow />
         <Ecosystem />
-        <Products label={false} />
+        <Products label={false} overlay />
         <Loyalty />
         <Management />
         <FoodSafety label={false} />
         <Standard />
-        <BusinessTypes />
         <Partners />
         <Pricing />
         <Faq label={false} firstOpen />
