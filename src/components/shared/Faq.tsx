@@ -95,19 +95,19 @@ function Plus({ open }: { open: boolean }) {
 }
 
 /** How many questions show before the reader asks for the rest. */
-const VISIBLE = 6;
+const VISIBLE = 4;
 
-/** One dark card, one open question at a time, the rest behind a view-all. */
-export function Faq() {
-  const [open, setOpen] = useState<number | null>(0);
+/** One dark card, one open question at a time, the rest behind a see-all. */
+export function Faq({ label = true }: { label?: boolean }) {
+  const [open, setOpen] = useState<number | null>(null);
   const [all, setAll] = useState(false);
   const shown = all ? QA : QA.slice(0, VISIBLE);
 
   return (
-    <section id="faq" className="py-28 lg:py-36">
+    <section id="faq" className="py-20 md:py-28 lg:py-36">
       <div className="container-x">
         <SectionHeading
-          eyebrow="FAQ"
+          eyebrow={label ? "FAQ" : undefined}
           title={
             <>
               Everything you <span className="text-ink/45">need to know.</span>
@@ -117,7 +117,7 @@ export function Faq() {
           className="mx-auto text-center"
         />
 
-        <Reveal className="mx-auto mt-14 max-w-[920px]" delay={100}>
+        <Reveal className="mx-auto mt-14 max-w-[920px] lg:mt-16" delay={100}>
           <div className="rounded-[34px] bg-ink p-2.5 shadow-[0_44px_90px_-44px_rgba(0,0,0,.5)] lg:p-3">
             <ul className="reveal-group stagger-fast space-y-2">
               {shown.map((item) => {
@@ -163,9 +163,9 @@ export function Faq() {
                 if (all) setOpen((o) => (o !== null && o >= VISIBLE ? null : o));
               }}
               aria-expanded={all}
-              className="group flex w-full items-center justify-center gap-2.5 py-5 text-[14px] font-medium text-white/55 transition-colors duration-300 hover:text-white"
+              className="group flex w-full items-center justify-center gap-2.5 py-5 text-[14px] font-medium text-white/80 transition-colors duration-300 hover:text-white"
             >
-              {all ? "Show fewer" : `View all ${QA.length} questions`}
+              {all ? "Show fewer" : `See all ${QA.length} questions`}
               <svg
                 width="15"
                 height="15"

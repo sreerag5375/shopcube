@@ -2,23 +2,82 @@
 
 import { STAGES } from "./stages";
 
+/** Where a card sits, given how many cards have landed on top of it. */
+function place(depth: number): React.CSSProperties {
+  // still to come: parked below the edge of the screen
+  if (depth < 0) return { transform: "translateY(calc(100% + 140px)) rotate(2.5deg)", opacity: 1 };
+  if (depth === 0) return { transform: "none", opacity: 1 };
+  // already read: two edges stay visible behind the current card
+  if (depth <= 2) return { transform: `translateY(${depth * -14}px) scale(${1 - depth * 0.05})`, opacity: 1 };
+  return { transform: "translateY(-28px) scale(.88)", opacity: 0 };
+}
+
+const MOVE =
+  "origin-top transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none";
+
 /**
- * The active stage as a compact white card (number, title, short description).
- * When the story is complete it turns into the closing message with the CTA.
+ * The story as a deck: every stage is its own card that slides up and lands on
+ * the one before, so a change of stage is something you see happen. The closing
+ * message is the last card. `--stage-f` (0 to 1, set by the scroll handler on a
+ * parent) fills the current step of the progress line.
  */
 export function StageCard({ active, final = false }: { active: number; final?: boolean }) {
-  const idx = Math.max(0, active);
-  const s = STAGES[idx];
+  return (
+    <div className="relative w-full max-w-[460px]">
+      <div className="grid">
+        {STAGES.map((s, i) => {
+          const depth = (final ? STAGES.length : active) - i;
+          const on = depth === 0;
+          return (
+            <div
+              key={s.id}
+              inert={!on}
+              className={`${MOVE} flex flex-col justify-between rounded-[26px] border p-5 [grid-area:1/1] sm:p-7 ${
+                on
+                  ? "border-transparent bg-white shadow-[0_34px_80px_-28px_rgba(0,0,0,.45)]"
+                  : "border-ink/10 bg-surface-warm"
+              }`}
+              style={{ zIndex: i, ...place(depth) }}
+            >
+              <div className="flex items-start gap-4 sm:gap-5">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-orange font-display text-[16px] font-semibold text-white sm:h-[52px] sm:w-[52px] sm:text-[18px]">
+                  {s.number}
+                </div>
+                <div className="min-w-0">
+                  <p className="label-caps text-orange">{s.tag}</p>
+                  <h2 className="font-display heading-tight mt-1.5 text-[23px] font-semibold text-ink sm:text-[27px]">
+                    {s.title}
+                  </h2>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-muted sm:text-[15px]">{s.description}</p>
+                </div>
+              </div>
 
-  if (final) {
-    return (
-      <div key="final" className="stage-swap w-[420px] max-w-[40vw] rounded-[24px] bg-ink p-7 text-white shadow-[0_30px_80px_-30px_rgba(0,0,0,.5)]">
+              <div className="mt-5 flex gap-1.5 sm:mt-6" aria-hidden>
+                {STAGES.map((step, j) => (
+                  <span key={step.id} className="h-[3px] flex-1 overflow-hidden rounded-full bg-ink/10">
+                    <span
+                      className="block h-full origin-left bg-orange"
+                      style={{ transform: j < i ? "none" : j === i && on ? "scaleX(var(--stage-f, 0))" : "scaleX(0)" }}
+                    />
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div
+        inert={!final}
+        className={`${MOVE} absolute inset-x-0 bottom-0 rounded-[26px] bg-ink p-6 text-white shadow-[0_34px_80px_-28px_rgba(0,0,0,.55)] sm:p-7`}
+        style={{ zIndex: STAGES.length, ...place(final ? 0 : -1) }}
+      >
         <p className="label-caps flex items-center gap-2.5 text-orange">
           <span className="inline-block h-2 w-2 rounded-full bg-orange" />
           ShopCube
         </p>
-        <h2 className="font-display heading-tight mt-4 text-[30px] font-semibold">
-          One connected restaurant.
+        <h2 className="font-display heading-tight mt-4 text-[26px] font-semibold sm:text-[30px]">
+          One connected business.
           <br />
           <span className="text-white/60">First order to final report.</span>
         </h2>
@@ -26,21 +85,6 @@ export function StageCard({ active, final = false }: { active: number; final?: b
           Explore the platform
           <ArrowDown />
         </a>
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-[420px] max-w-[40vw] rounded-[24px] bg-white p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,.35)]">
-      <div key={s.id} className="stage-swap flex items-start gap-4">
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-orange font-display text-[14px] font-semibold text-white">
-          {s.number}
-        </div>
-        <div className="min-w-0">
-          <p className="label-caps text-orange">{s.tag}</p>
-          <h2 className="font-display heading-tight mt-1.5 text-[24px] font-semibold text-ink">{s.title}</h2>
-          <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{s.description}</p>
-        </div>
       </div>
     </div>
   );

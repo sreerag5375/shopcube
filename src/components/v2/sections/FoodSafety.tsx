@@ -101,7 +101,6 @@ export function FoodSafety() {
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           <div>
             <SectionHeading
-              eyebrow="Food & Safety"
               title={
                 <>
                   Food safety compliance,{" "}

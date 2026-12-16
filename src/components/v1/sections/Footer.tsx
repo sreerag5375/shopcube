@@ -31,7 +31,7 @@ const GROUPS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Customer directory", href: `${SC}/products/customer-directory` },
       { label: "Loyalty", href: `${SC}/products/loyalty` },
       { label: "Marketing", href: `${SC}/products/marketing` },
-      { label: "Gift cards", href: "#features" },
+      { label: "Gift cards", href: "#customers" },
       { label: "Food & Safety", href: `${SC}/tempcheck` },
     ],
   },

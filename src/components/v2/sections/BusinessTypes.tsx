@@ -21,7 +21,6 @@ export function BusinessTypes() {
     <section id="business-types" className="py-28 lg:py-36">
       <div className="container-x">
         <SectionHeading
-          eyebrow="Business types"
           title={
             <>
               One platform. <span className="text-ink/45">Different ways of doing business.</span>

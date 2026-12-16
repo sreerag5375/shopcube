@@ -300,7 +300,6 @@ export function Management() {
     <section id="management" className="bg-canvas py-28 lg:py-36">
       <div className="container-x">
         <SectionHeading
-          eyebrow="Business management"
           title={
             <>
               Understand your business. <span className="text-ink/45">Stay in control.</span>

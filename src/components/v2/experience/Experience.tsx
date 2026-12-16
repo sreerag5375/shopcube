@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { STAGES, TOTAL_UNITS, stageFromT, HERO_UNITS } from "./stages";
+import { TOTAL_UNITS, stageFromT, HERO_UNITS } from "./stages";
 import { progressStore, clamp01, smoothstep, useDerivedProgress } from "./progressStore";
 import { useReducedMotion } from "./useReducedMotion";
 import { StageCard } from "./StageCard";
@@ -18,8 +18,6 @@ export function Experience() {
   const trackRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const stagesRef = useRef<HTMLDivElement>(null);
-  const mobileRef = useRef<HTMLDivElement>(null);
-  const mobileFillRef = useRef<HTMLDivElement>(null);
   const heroScrimRef = useRef<HTMLDivElement>(null);
   const calloutRef = useRef<HTMLDivElement>(null);
   const stageScrimRef = useRef<HTMLDivElement>(null);
@@ -63,18 +61,12 @@ export function Experience() {
       const stagesO = smoothstep(0.5, 0.95, t);
       if (stagesRef.current) {
         stagesRef.current.style.opacity = String(stagesO);
-        stagesRef.current.style.transform = `translate3d(0, ${(1 - stagesO) * 24}px, 0)`;
-        stagesRef.current.style.pointerEvents = stagesO > 0.5 ? "auto" : "none";
+                stagesRef.current.style.pointerEvents = stagesO > 0.5 ? "auto" : "none";
       }
       if (stageScrimRef.current) stageScrimRef.current.style.opacity = String(stagesO);
-      if (mobileRef.current) {
-        mobileRef.current.style.opacity = String(stagesO);
-        mobileRef.current.style.transform = `translate3d(0, ${(1 - stagesO) * 16}px, 0)`;
-        mobileRef.current.style.pointerEvents = stagesO > 0.5 ? "auto" : "none";
-      }
       const stage = stageFromT(t);
       const f = stage < 0 ? 0 : clamp01(t - HERO_UNITS - stage);
-      if (mobileFillRef.current) mobileFillRef.current.style.transform = `scaleX(${f})`;
+      stagesRef.current?.style.setProperty("--stage-f", String(f));
     };
 
     const onScroll = () => {
@@ -97,8 +89,6 @@ export function Experience() {
       io.disconnect();
     };
   }, []);
-
-  const current = STAGES[Math.max(0, active)];
 
   return (
     <section
@@ -151,13 +141,15 @@ export function Experience() {
         {/* ---------- Hero overlay ---------- */}
         <div
           ref={heroRef}
-          className="absolute inset-x-0 top-0 z-20 pt-[18svh] will-change-transform lg:pt-[20vh]"
+          className="absolute inset-x-0 top-0 z-20 pt-[14svh] will-change-transform lg:bottom-0 lg:flex lg:items-center lg:pt-[72px]"
         >
-          <div className="container-x">
-            <div className="max-w-[620px]">
+          {/* on a phone the copy sits over the café, so it gets its own light fade */}
+          <div className="pointer-events-none absolute inset-x-0 -bottom-16 top-0 bg-gradient-to-b from-[#fafafa] via-[#fafafa]/90 via-80% to-transparent lg:hidden" />
+          <div className="container-x relative w-full">
+            <div className="max-w-[700px]">
               <h1 className="font-display display-tight text-[44px] font-semibold text-ink sm:text-[56px] lg:text-[72px]">
-                Run your restaurant.{" "}
-                <span className="text-ink/60">Everything else works together.</span>
+                Bring your business together{" "}
+                <span className="text-ink/60">with one platform.</span>
               </h1>
               <p className="mt-6 max-w-[480px] text-[16px] leading-relaxed text-muted lg:text-[17px]">
                 Manage orders, payments, kitchen operations, customers and your
@@ -176,63 +168,14 @@ export function Experience() {
           </div>
         </div>
 
-        {/* ---------- Desktop stage card ---------- */}
+        {/* ---------- Stage cards ---------- */}
         <div
           ref={stagesRef}
-          className="absolute bottom-16 left-0 z-20 hidden w-full will-change-transform lg:block"
+          className="absolute bottom-20 left-0 z-20 w-full will-change-transform lg:bottom-24"
           style={{ opacity: 0 }}
         >
           <div className="container-x">
             <StageCard active={active} final={final} />
-          </div>
-        </div>
-
-        {/* ---------- Mobile stage card ---------- */}
-        <div
-          ref={mobileRef}
-          className="absolute inset-x-0 bottom-0 z-20 pb-10 lg:hidden"
-          style={{ opacity: 0 }}
-        >
-          <div className="container-x">
-            {final ? (
-              <div className="stage-swap rounded-[22px] bg-ink p-6 text-white">
-                <p className="label-caps flex items-center gap-2.5 text-orange">
-                  <span className="inline-block h-2 w-2 rounded-full bg-orange" />
-                  ShopCube
-                </p>
-                <h2 className="font-display heading-tight mt-3 text-[26px] font-semibold">
-                  One connected restaurant. <span className="text-white/60">First order to final report.</span>
-                </h2>
-                <a href="#platform" className="btn btn-orange btn-sm mt-5">
-                  Explore the platform
-                </a>
-              </div>
-            ) : (
-              <>
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-white font-display text-[15px] font-semibold text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,.35)]">
-                    {current.number}
-                  </div>
-                  <div className="flex gap-1.5">
-                    {STAGES.map((s, i) => (
-                      <span
-                        key={s.id}
-                        className="h-1.5 rounded-full transition-all duration-500"
-                        style={{
-                          width: i === active ? 22 : 6,
-                          background: i === active ? "#ff4000" : i < active ? "#1c1c1c" : "rgba(28,28,28,.2)",
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <h2 className="font-display heading-tight mt-4 text-[27px] font-semibold text-ink">{current.title}</h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{current.description}</p>
-                <div className="mt-4 h-[2px] w-full overflow-hidden rounded-full bg-ink/10">
-                  <div ref={mobileFillRef} className="h-full origin-left bg-orange" style={{ transform: "scaleX(0)" }} />
-                </div>
-              </>
-            )}
           </div>
         </div>
       </div>

@@ -26,6 +26,8 @@ export const IMG = {
   kiosk: u("photo-1555992336-03a23c7b20ee"),
   cardTerminal: u("photo-1556742502-ec7c0e9f34b1"),
   dashboard: u("photo-1551836022-d5d88e9218df"),
+  // Food & Safety
+  kitchenCompliance: "/images/kitchen-compliance.jpg",
   // Payments
   cardTap: u("photo-1556742049-0cfed4f6a45d"),
   onlineCheckout: u("photo-1512428559087-560fa5ceab42"),

@@ -7,8 +7,8 @@ import { SiteV1 } from "@/components/v1/SiteV1";
 import { SiteV2 } from "@/components/v2/SiteV2";
 
 /**
- * Renders whichever design variant is selected. The two trees are complete,
- * independent copies, so a change to one never touches the other.
+ * Renders whichever design variant is selected. The two trees are independent,
+ * except for components/shared, where a change shows up in both.
  */
 export function Site() {
   const v2 = useVariant() === "b";

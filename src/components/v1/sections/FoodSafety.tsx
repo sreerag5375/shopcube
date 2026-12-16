@@ -86,7 +86,7 @@ export function FoodSafety() {
           <Reveal delay={120}>
             <div className="relative">
               <div className="tile relative h-[260px] sm:h-[320px]">
-                <Image src={IMG.kitchenDisplay} alt="A kitchen team mid-service" fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+                <Image src={IMG.kitchenCompliance} alt="Two chefs in a commercial kitchen going through checks on a tablet" fill sizes="(min-width:1024px) 55vw, 130vw" className="object-cover object-[70%_50%]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <span className="absolute left-5 top-5 rounded-full bg-white/15 px-3 py-1.5 text-[11.5px] font-medium text-white backdrop-blur">Kitchen · 07:58</span>
                 <span className="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[12px] font-medium text-ink">

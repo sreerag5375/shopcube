@@ -87,7 +87,6 @@ export function Ecosystem() {
     <section id="platform" className="bg-ink py-28 text-white lg:py-36">
       <div className="container-x">
         <SectionHeading
-          eyebrow="The platform"
           title="Everything your business needs, working together."
           lede="Five areas of a hospitality business, running on one shared record of orders, payments, customers, people and performance."
           tone="dark"

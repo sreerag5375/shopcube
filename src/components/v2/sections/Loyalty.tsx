@@ -201,7 +201,6 @@ export function Loyalty() {
     <section id="customers" className="bg-surface py-28 lg:py-36">
       <div className="container-x">
         <SectionHeading
-          eyebrow="Customers"
           title={
             <>
               Turn great experiences{" "}

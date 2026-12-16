@@ -103,10 +103,9 @@ const GROUPS = [
 /** The everyday tools, grouped so the list never reads like a spec sheet. */
 export function Standard() {
   return (
-    <section id="features" className="py-28 lg:py-36">
+    <section id="features" className="bg-surface py-28 lg:py-36">
       <div className="container-x">
         <SectionHeading
-          eyebrow="Standard features"
           title={
             <>
               Everything you need. <span className="text-ink/45">No hidden add-on fees.</span>

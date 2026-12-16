@@ -7,7 +7,6 @@ import { useCycle } from "./useCycle";
 type Step = {
   lane: string;
   title: string;
-  text: string;
   icon: React.ReactNode;
 };
 
@@ -23,7 +22,6 @@ const STEPS: Step[] = [
   {
     lane: "Customer",
     title: "An order is placed",
-    text: "At the table by QR code, at the counter, or on your own ordering website.",
     icon: (
       <svg viewBox="0 0 24 24" width="22" height="22" {...S} aria-hidden>
         <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
@@ -35,7 +33,6 @@ const STEPS: Step[] = [
   {
     lane: "Front of house",
     title: "The till picks it up",
-    text: "Dine-in, takeaway and delivery land in the same queue on one POS screen.",
     icon: (
       <svg viewBox="0 0 24 24" width="22" height="22" {...S} aria-hidden>
         <rect x="2.5" y="4" width="19" height="12" rx="2" />
@@ -47,7 +44,6 @@ const STEPS: Step[] = [
   {
     lane: "Kitchen",
     title: "The ticket reaches the right station",
-    text: "Orders split by station onto a kitchen screen or a printed kitchen ticket.",
     icon: (
       <svg viewBox="0 0 24 24" width="22" height="22" {...S} aria-hidden>
         <path d="M5 3.5h14v17l-2.3-1.6-2.4 1.6-2.3-1.6L9.7 20.5 7.3 18.9 5 20.5Z" />
@@ -58,7 +54,6 @@ const STEPS: Step[] = [
   {
     lane: "Kitchen & floor",
     title: "The team prepares and serves",
-    text: "Cooking status travels with the order, so nothing is forgotten in the rush.",
     icon: (
       <svg viewBox="0 0 24 24" width="22" height="22" {...S} aria-hidden>
         <path d="M3.5 14.5h17a8.5 8.5 0 0 0-17 0Z" />
@@ -70,7 +65,6 @@ const STEPS: Step[] = [
   {
     lane: "Front of house",
     title: "Payment is recorded",
-    text: "Card, cash or online — always taken against the order it belongs to.",
     icon: (
       <svg viewBox="0 0 24 24" width="22" height="22" {...S} aria-hidden>
         <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
@@ -82,7 +76,6 @@ const STEPS: Step[] = [
   {
     lane: "Owner",
     title: "Your numbers update",
-    text: "Sales, orders and reports move on their own. Nobody retypes anything.",
     icon: (
       <svg viewBox="0 0 24 24" width="22" height="22" {...S} aria-hidden>
         <path d="M3.5 20.5h17" />
@@ -129,12 +122,6 @@ function Node({ step, i, on, onPick }: { step: Step; i: number; on: boolean; onP
       >
         {step.title}
       </span>
-      <span
-        className="mt-2 block max-w-[180px] text-[13.5px] leading-relaxed text-muted transition-opacity duration-500"
-        style={{ opacity: on ? 1 : 0.45 }}
-      >
-        {step.text}
-      </span>
       <span className="sr-only">Step {i + 1}</span>
     </button>
   );
@@ -148,7 +135,6 @@ export function OrderFlow() {
     <section id="how-it-works" className="py-28 lg:py-36">
       <div className="container-x">
         <SectionHeading
-          eyebrow="How it works"
           title={
             <>
               From the first order to the final report.{" "}
@@ -214,7 +200,6 @@ export function OrderFlow() {
                       {s.lane}
                     </p>
                     <h3 className="font-display mt-1.5 text-[17px] font-semibold text-ink">{s.title}</h3>
-                    <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{s.text}</p>
                   </div>
                 </li>
               );

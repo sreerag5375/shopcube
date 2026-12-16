@@ -47,7 +47,6 @@ export function Pricing() {
     <section id="pricing" className="bg-surface py-28 lg:py-36">
       <div className="container-x">
         <SectionHeading
-          eyebrow="Pricing"
           title={
             <>
               Straightforward pricing. <span className="whitespace-nowrap text-ink/45">No per-order commission.</span>

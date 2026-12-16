@@ -50,7 +50,6 @@ export function Partners() {
     <section id="partners" className="bg-ink py-28 text-white lg:py-36">
       <div className="container-x">
         <SectionHeading
-          eyebrow="Partner network"
           title={
             <>
               Better hospitality technology,{" "}

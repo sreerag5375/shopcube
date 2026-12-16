@@ -81,7 +81,7 @@ function Arrow({ dir }: { dir: "l" | "r" }) {
  * pins and scrolling down walks the cards sideways; on touch it is a plain
  * swipeable row.
  */
-export function Products() {
+export function Products({ label = true }: { label?: boolean }) {
   const track = useRef<HTMLElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLUListElement>(null);
@@ -151,7 +151,7 @@ export function Products() {
         <div className="container-x">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
-              eyebrow="The products"
+              eyebrow={label ? "The products" : undefined}
               title={
                 <>
                   Everything your team needs{" "}
