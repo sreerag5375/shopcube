@@ -7,6 +7,7 @@ import { TOTAL_UNITS, stageFromT, HERO_UNITS } from "./stages";
 import { progressStore, clamp01, smoothstep, useDerivedProgress } from "./progressStore";
 import { useReducedMotion } from "./useReducedMotion";
 import { StageCard } from "./StageCard";
+import Link from "next/link";
 
 const Scene = dynamic(() => import("./world/SceneEntry"), { ssr: false });
 
@@ -170,9 +171,9 @@ export function Experience() {
                   Explore the platform
                   <ArrowDown />
                 </button>
-                <a href="#demo" data-magnetic className="btn btn-secondary">
+                <Link href="/contact" data-magnetic className="btn btn-secondary">
                   Book a demo
-                </a>
+                </Link>
               </div>
               </div>
             </div>

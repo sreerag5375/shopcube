@@ -4,13 +4,14 @@ import Image from "next/image";
 import { useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import Link from "next/link";
 
 const PARTNERS = [
   {
     title: "Consultants",
     text: "You advise operators on food safety, launches or day-to-day running. Bring ShopCube with you.",
     cta: "Join as a consultant",
-    href: "https://www.shopcube.co.uk/partners/consultants",
+    href: "/partners/consultants",
     img: "/images/partner-consultant.jpg",
     focus: "62% 40%",
   },
@@ -18,7 +19,7 @@ const PARTNERS = [
     title: "Vendors & suppliers",
     text: "You supply food and groceries. Sell directly to the hospitality businesses that need them.",
     cta: "Join as a vendor",
-    href: "https://www.shopcube.co.uk/partners/vendors",
+    href: "/partners/vendors",
     img: "/images/partner-vendor.jpg",
     focus: "52% 35%",
   },
@@ -42,9 +43,9 @@ export function Partners() {
             }
           />
           <Reveal className="shrink-0" delay={120}>
-            <a href="https://www.shopcube.co.uk/partners" data-magnetic className="btn btn-orange btn-white">
+            <Link href="/partners" data-magnetic className="btn btn-orange btn-white">
               Become a partner
-            </a>
+            </Link>
           </Reveal>
         </div>
 
@@ -53,7 +54,7 @@ export function Partners() {
             {PARTNERS.map((p, i) => {
               const on = i === active;
               return (
-                <a
+                <Link
                   key={p.title}
                   href={p.href}
                   onMouseEnter={() => setActive(i)}
@@ -83,7 +84,7 @@ export function Partners() {
                       </svg>
                     </span>
                   </div>
-                </a>
+                </Link>
               );
             })}
           </div>

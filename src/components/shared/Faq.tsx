@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import Link from "next/link";
 
 /** The six questions and answers from shopcube.co.uk, in the live site's order. */
 const QA = [
@@ -118,12 +119,12 @@ export function Faq({ label = true, firstOpen = false }: { label?: boolean; firs
 
           <p className="mt-8 text-center text-[15px] text-muted">
             Have a question not listed here?{" "}
-            <a
-              href="https://www.shopcube.co.uk/contact"
+            <Link
+              href="/contact"
               className="font-medium text-ink underline decoration-ink/25 underline-offset-4 transition-colors duration-300 hover:decoration-ink"
             >
               Talk to our team.
-            </a>
+            </Link>
           </p>
         </Reveal>
       </div>

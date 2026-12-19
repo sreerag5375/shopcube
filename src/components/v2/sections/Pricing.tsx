@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import Link from "next/link";
 
 const PLANS = [
   {
@@ -99,12 +100,12 @@ export function Pricing() {
                     ))}
                   </ul>
 
-                  <a
-                    href="https://www.shopcube.co.uk/contact"
+                  <Link
+                    href="/contact"
                     className={`btn mt-9 w-full ${dark ? "btn-white" : "btn-secondary"}`}
                   >
                     {p.cta}
-                  </a>
+                  </Link>
                 </div>
               </div>
             );
