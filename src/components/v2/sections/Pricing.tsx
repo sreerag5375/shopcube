@@ -68,7 +68,7 @@ export function Pricing() {
                   }`}
                 >
                   {p.popular && (
-                    <span className="absolute right-7 top-8 rounded-full bg-orange px-3 py-1.5 text-[11px] font-medium text-white">
+                    <span className="absolute right-7 top-8 rounded-full [background:var(--badge,var(--orange))] px-3 py-1.5 text-[11px] font-medium text-(--on-badge,var(--on-accent))">
                       Most popular
                     </span>
                   )}
@@ -101,7 +101,7 @@ export function Pricing() {
 
                   <a
                     href="https://www.shopcube.co.uk/contact"
-                    className={`btn mt-9 w-full ${dark ? "btn-orange" : "btn-secondary"}`}
+                    className={`btn mt-9 w-full ${dark ? "btn-white" : "btn-secondary"}`}
                   >
                     {p.cta}
                   </a>

@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useLineReveal } from "@/components/motion/useLineReveal";
 import { useEffect, useRef, useState } from "react";
 import { TOTAL_UNITS, stageFromT, HERO_UNITS } from "./stages";
 import { progressStore, clamp01, smoothstep, useDerivedProgress } from "./progressStore";
@@ -21,6 +22,10 @@ export function Experience() {
   const heroScrimRef = useRef<HTMLDivElement>(null);
   const calloutRef = useRef<HTMLDivElement>(null);
   const stageScrimRef = useRef<HTMLDivElement>(null);
+  const heroTitle = useRef<HTMLHeadingElement>(null);
+  const heroFollow = useRef<HTMLDivElement>(null);
+  // the hero's one authored moment: the title rises line by line on arrival
+  useLineReveal(heroTitle, { onLoad: true, delay: 0.25, follow: heroFollow });
   const [inView, setInView] = useState(true);
   const reduced = useReducedMotion();
   const active = useDerivedProgress(stageFromT);
@@ -103,7 +108,7 @@ export function Experience() {
         <div
           className="absolute inset-0"
           style={{
-            background: "radial-gradient(120% 90% at 70% 10%, #dbe8f4 0%, #f3efe7 48%, #fafafa 100%)",
+            background: "var(--hero-sky, radial-gradient(120% 90% at 70% 10%, #dbe8f4 0%, #f3efe7 48%, #fafafa 100%))",
           }}
         />
         <div className="absolute inset-0 fade-in">
@@ -131,6 +136,10 @@ export function Experience() {
         {/* Mobile scrim for readability */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-[#fafafa] via-[#fafafa]/80 to-transparent lg:hidden" />
 
+        {/* a breathing glow behind the copy, shown by the fourth colour variant only */}
+        <div className="theme-glow" aria-hidden />
+        <div className="theme-glow theme-glow-cool" aria-hidden />
+
         {/* ---------- Hero callouts: what you are looking at ---------- */}
         <div ref={calloutRef} className="pointer-events-none absolute inset-0 z-20 hidden xl:block">
           {HERO_CALLOUTS.map((c, i) => (
@@ -147,22 +156,24 @@ export function Experience() {
           <div className="pointer-events-none absolute inset-x-0 -bottom-16 top-0 bg-gradient-to-b from-[#fafafa] via-[#fafafa]/90 via-80% to-transparent lg:hidden" />
           <div className="container-x relative w-full">
             <div className="max-w-[700px]">
-              <h1 className="font-display display-tight text-[44px] font-semibold text-ink sm:text-[56px] lg:text-[72px]">
+              <h1 ref={heroTitle} data-split className="font-display display-tight text-[44px] font-semibold text-ink sm:text-[56px] lg:text-[72px]">
                 Bring your business together{" "}
                 <span className="text-ink/60">with one platform.</span>
               </h1>
+              <div ref={heroFollow} data-split-follow className="contents">
               <p className="mt-6 max-w-[480px] text-[16px] leading-relaxed text-muted lg:text-[17px]">
                 Manage orders, payments, kitchen operations, customers and your
                 business from one connected platform.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <button type="button" className="btn btn-primary" onClick={scrollToStory}>
+                <button type="button" data-magnetic className="btn btn-primary" onClick={scrollToStory}>
                   Explore the platform
                   <ArrowDown />
                 </button>
-                <a href="#demo" className="btn btn-secondary">
+                <a href="#demo" data-magnetic className="btn btn-secondary">
                   Book a demo
                 </a>
+              </div>
               </div>
             </div>
           </div>

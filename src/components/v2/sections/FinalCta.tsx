@@ -1,29 +1,42 @@
 "use client";
 
 import Image from "next/image";
-import { Reveal } from "@/components/ui/Reveal";
+import { useRef } from "react";
+import { useLineReveal } from "@/components/motion/useLineReveal";
+import { useTheme } from "@/components/theme/themeStore";
 
 /** Centred call to action over the café illustration, fading down into the black footer. */
 export function FinalCta() {
+  const theme = useTheme();
+  const title = useRef<HTMLHeadingElement>(null);
+  const follow = useRef<HTMLDivElement>(null);
+  useLineReveal(title, { follow });
+
   return (
     <section id="demo" className="relative overflow-hidden bg-canvas scroll-mt-28">
-      <Reveal group className="container-x relative z-10 text-center lg:-mb-[72px]">
-        <h2 className="font-display heading-tight mx-auto max-w-[760px] text-[38px] font-semibold text-ink sm:text-[46px] lg:text-[54px]">
+      <div className="container-x relative z-10 text-center lg:-mb-[72px]">
+        <h2 ref={title} data-split className="font-display heading-tight mx-auto max-w-[760px] text-[38px] font-semibold text-ink sm:text-[46px] lg:text-[54px]">
           Ready to bring everything together?
         </h2>
+        <div ref={follow} data-split-follow className="contents">
         <p className="mx-auto mt-6 max-w-[520px] text-[16px] leading-relaxed text-muted lg:text-[17px]">
           See how ShopCube can simplify your orders, payments, kitchen operations and everyday
           management.
         </p>
-        <a href="https://www.shopcube.co.uk/contact" className="btn btn-primary mt-8">
+        <a href="https://www.shopcube.co.uk/contact" data-magnetic className="btn btn-primary mt-8">
           Book a personalised demo
         </a>
-      </Reveal>
+        </div>
+      </div>
 
-      <div className="relative mt-18 w-full lg:mt-0">
+      <div data-gsap="parallax" className="relative mt-18 w-full overflow-hidden lg:mt-0">
         <Image
-          src="/images/cafe-exterior.png"
-          alt="The Corner Café, a modern café with glass front and warm interior lighting, set against green hills"
+          src={theme === "4" ? "/images/cafe-exterior-dusk.png" : "/images/cafe-exterior.png"}
+          alt={
+            theme === "4"
+              ? "The Corner Café, a modern café with glass front and warm interior lighting, set against violet hills at dusk"
+              : "The Corner Café, a modern café with glass front and warm interior lighting, set against green hills"
+          }
           width={2172}
           height={724}
           sizes="100vw"

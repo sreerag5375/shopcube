@@ -5,6 +5,7 @@ import { Ecosystem } from "@/components/v2/sections/Ecosystem";
 import { Products } from "@/components/shared/Products";
 import { Loyalty } from "@/components/v2/sections/Loyalty";
 import { Management } from "@/components/v2/sections/Management";
+import { RoleScreens } from "@/components/v2/sections/RoleScreens";
 import { FoodSafety } from "@/components/shared/FoodSafety";
 import { Standard } from "@/components/v2/sections/Standard";
 import { Partners } from "@/components/v2/sections/Partners";
@@ -25,11 +26,12 @@ export function SiteV2() {
         <Products label={false} overlay />
         <Loyalty />
         <Management />
+        <RoleScreens />
         <FoodSafety label={false} />
         <Standard />
         <Partners />
         <Pricing />
-        <Faq label={false} firstOpen />
+        <Faq label={false} />
         <FinalCta />
       </main>
       <Footer />

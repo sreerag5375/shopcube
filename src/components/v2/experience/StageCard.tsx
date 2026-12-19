@@ -35,12 +35,13 @@ export function StageCard({ active, final = false }: { active: number; final?: b
               className={`${MOVE} flex flex-col justify-between rounded-[26px] border p-5 [grid-area:1/1] sm:p-7 ${
                 on
                   ? "border-transparent bg-white shadow-[0_34px_80px_-28px_rgba(0,0,0,.45)]"
-                  : "border-ink/10 bg-surface-warm"
+                  : "border-ink/8 bg-[#f6f6f5]/80"
               }`}
               style={{ zIndex: i, ...place(depth) }}
             >
-              <div className="flex items-start gap-4 sm:gap-5">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-orange font-display text-[16px] font-semibold text-white sm:h-[52px] sm:w-[52px] sm:text-[18px]">
+              {/* the cards behind are see-through, so their content steps out of the way */}
+              <div className={`flex items-start gap-4 transition-opacity duration-300 sm:gap-5 ${depth > 0 ? "opacity-0" : ""}`}>
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-orange bg-(image:--step) font-display text-[16px] font-semibold text-(--on-step,var(--on-accent)) sm:h-[52px] sm:w-[52px] sm:text-[18px]">
                   {s.number}
                 </div>
                 <div className="min-w-0">
@@ -57,7 +58,12 @@ export function StageCard({ active, final = false }: { active: number; final?: b
                   <span key={step.id} className="h-[3px] flex-1 overflow-hidden rounded-full bg-ink/10">
                     <span
                       className="block h-full origin-left bg-orange"
-                      style={{ transform: j < i ? "none" : j === i && on ? "scaleX(var(--stage-f, 0))" : "scaleX(0)" }}
+                      // one gradient across all the steps: each shows its own slice
+                      style={{
+                        backgroundImage: "var(--fill-line)",
+                        backgroundSize: `${STAGES.length * 100}% 100%`,
+                        backgroundPosition: `${(j / (STAGES.length - 1)) * 100}% 0`,
+                        transform: j < i ? "none" : j === i && on ? "scaleX(var(--stage-f, 0))" : "scaleX(0)" }}
                     />
                   </span>
                 ))}
@@ -81,7 +87,7 @@ export function StageCard({ active, final = false }: { active: number; final?: b
           <br />
           <span className="text-white/60">First order to final report.</span>
         </h2>
-        <a href="#platform" className="btn btn-orange btn-sm mt-6">
+        <a href="#platform" className="btn btn-orange btn-story btn-sm mt-6">
           Explore the platform
           <ArrowDown />
         </a>

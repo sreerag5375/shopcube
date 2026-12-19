@@ -27,12 +27,12 @@ export function Logo({ className = "" }: { className?: string }) {
   );
 }
 
-function DesktopLinks() {
+function DesktopLinks({ dark }: { dark: boolean }) {
   return (
     <ul className="hidden items-center gap-9 lg:flex">
       {LINKS.map((l) => (
         <li key={l.href}>
-          <a href={l.href} className="text-[14px] font-medium text-ink/75 transition-colors hover:text-orange">
+          <a href={l.href} className={`text-[14px] font-medium transition-colors duration-300 hover:text-orange ${dark ? "text-white/90" : "text-ink/75"}`}>
             {l.label}
           </a>
         </li>
@@ -44,19 +44,45 @@ function DesktopLinks() {
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // the bar is see-through, so its text has to follow what is behind it
+  const [overDark, setOverDark] = useState(false);
+  const dark = overDark && !open;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      setScrolled(window.scrollY > 24);
+      const mid = 36; // half the bar's height
+      setOverDark(
+        Array.from(document.querySelectorAll("main > section.bg-ink, footer.bg-black")).some((el) => {
+          const b = el.getBoundingClientRect();
+          return b.top <= mid && b.bottom > mid;
+        }),
+      );
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    read();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled || open
-          ? "bg-white/85 shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-md"
+          ? open
+            ? "bg-white/90 shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-xl"
+            : dark
+              ? "bg-ink/55 shadow-[0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
+              : "bg-white/35 shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >
@@ -65,10 +91,10 @@ export function Navbar() {
           <Logo />
         </Link>
 
-        <DesktopLinks />
+        <DesktopLinks dark={dark} />
 
         <div className="flex items-center gap-3">
-          <a href="#demo" className="btn btn-primary btn-sm hidden sm:inline-flex">
+          <a href="#demo" className={`btn btn-primary btn-nav-demo btn-sm hidden sm:inline-flex ${dark ? "btn-on-dark" : ""}`}>
             Book a demo
           </a>
           <button

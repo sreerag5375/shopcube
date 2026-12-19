@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import Image from "next/image";
 import { IMG } from "@/lib/images";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -15,22 +16,34 @@ const CHIPS = ["Temperature logs", "Daily checks", "Logs & reports"];
 const L = 157.1; // length of the half-circle arc below
 
 function Gauge({ g, on }: { g: (typeof GAUGES)[number]; on: boolean }) {
+  // React ids hold characters that url(#...) does not accept
+  const grad = `gauge-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <div
       className="rounded-[22px] border p-3.5 transition-all duration-700 sm:p-5"
       style={{
-        borderColor: on ? "rgba(255,64,0,.5)" : "rgba(255,255,255,.1)",
+        borderColor: on ? "color-mix(in srgb,var(--orange) 50%,transparent)" : "rgba(255,255,255,.1)",
         background: on ? "rgba(255,255,255,.06)" : "rgba(255,255,255,.03)",
         transform: on ? "translateY(-6px)" : "none",
       }}
     >
       <svg viewBox="0 0 120 66" className="w-full" aria-hidden>
+        {/* flat orange unless the variant sets the two ends (variant 2 fades it into violet) */}
+        <defs>
+          <linearGradient id={grad} gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="110" y2="0">
+            <stop offset="0" stopColor="var(--grad-start, var(--orange))" />
+            <stop offset="0.45" stopColor="var(--orange)" />
+            <stop offset="0.64" stopColor="var(--grad-m1, var(--orange))" />
+            <stop offset="0.82" stopColor="var(--grad-m2, var(--orange))" />
+            <stop offset="1" stopColor="var(--grad-end, var(--orange))" />
+          </linearGradient>
+        </defs>
         <path d="M10 60 A50 50 0 0 1 110 60" fill="none" stroke="rgba(255,255,255,.12)" strokeWidth="8" strokeLinecap="round" />
         <path
           key={on ? "on" : "off"}
           d="M10 60 A50 50 0 0 1 110 60"
           fill="none"
-          stroke="var(--orange)"
+          stroke={`url(#${grad})`}
           strokeWidth="8"
           strokeLinecap="round"
           strokeDasharray={L}
@@ -43,7 +56,7 @@ function Gauge({ g, on }: { g: (typeof GAUGES)[number]; on: boolean }) {
       <p className="mt-1 text-center text-[12px] text-white/55">{g.label}</p>
       <p className="mt-2 hidden items-center justify-center gap-1.5 text-[11px] text-white/40 sm:flex">
         <span className="grid h-3.5 w-3.5 place-items-center rounded-full bg-orange">
-          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
         </span>
         In range · {g.range}
       </p>
@@ -77,7 +90,7 @@ export function FoodSafety({ label = true }: { label?: boolean }) {
                   <li key={c} className="rounded-full border border-white/15 px-3.5 py-1.5 text-[12.5px] text-white/75">{c}</li>
                 ))}
               </ul>
-              <a href="https://www.shopcube.co.uk/tempcheck" className="btn btn-orange btn-sm mt-8">
+              <a href="https://www.shopcube.co.uk/tempcheck" data-magnetic className="btn btn-white btn-sm mt-8">
                 Explore Food &amp; Safety
               </a>
             </Reveal>
@@ -85,15 +98,15 @@ export function FoodSafety({ label = true }: { label?: boolean }) {
 
           <Reveal delay={120}>
             <div className="relative">
-              <div className="tile relative h-[260px] sm:h-[320px]">
+              <div data-gsap="image parallax" className="tile relative h-[260px] sm:h-[320px]">
                 <Image src={IMG.kitchenCompliance} alt="Two chefs in a commercial kitchen going through checks on a tablet" fill sizes="(min-width:1024px) 55vw, 130vw" className="object-cover object-[70%_50%]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <span className="absolute left-5 top-5 rounded-full bg-white/15 px-3 py-1.5 text-[11.5px] font-medium text-white backdrop-blur">Kitchen · 07:58</span>
                 <span className="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[12px] font-medium text-ink">
                   <span className="relative grid h-5 w-5 place-items-center">
-                    <svg viewBox="0 0 24 24" className="absolute inset-0" aria-hidden>
-                      <circle cx="12" cy="12" r="10" fill="none" stroke="rgba(28,28,28,.12)" strokeWidth="3" />
-                      <circle cx="12" cy="12" r="10" fill="none" stroke="var(--orange)" strokeWidth="3" strokeLinecap="round" strokeDasharray="62.8" strokeDashoffset="0" transform="rotate(-90 12 12)" />
+                    <svg viewBox="0 0 24 24" className="absolute inset-0 drop-shadow-[0_1px_1.5px_rgba(160,80,0,.35)]" aria-hidden>
+                      <circle cx="12" cy="12" r="11" fill="#ff8a0a" />
+                      <path d="M7.6 12.4l3 3 5.8-6.2" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
                   12 of 12 checks done

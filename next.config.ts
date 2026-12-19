@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
   transpilePackages: ["three"],
+  // links to the two review pages may already have been shared
+  async redirects() {
+    return ["/variant-1", "/variant-2"].map((source) => ({ source, destination: "/", permanent: false }));
+  },
 };
 
 export default nextConfig;

@@ -171,9 +171,8 @@ export function Products({ label = true, overlay = false }: { label?: boolean; o
           </div>
         </div>
 
-        {/* on desktop the strip is clipped at the container, so cards keep the
-            same left edge as the heading; on touch it runs to the screen edge */}
-        <div className="mt-14 lg:mx-auto lg:mt-[clamp(40px,calc(14svh-61px),72px)] lg:w-full lg:max-w-[1200px] lg:px-10">
+        {/* the row starts on the same left edge as the heading, then slides out to both screen edges */}
+        <div className="mt-14 lg:mt-[clamp(40px,calc(14svh-61px),72px)]">
           <div
             ref={wrap}
             className="no-scrollbar snap-x snap-mandatory overflow-x-auto lg:overflow-hidden"
@@ -181,7 +180,7 @@ export function Products({ label = true, overlay = false }: { label?: boolean; o
           >
             <ul
               ref={strip}
-              className="reveal-group flex w-max gap-5 pb-2 pl-[var(--edge)] lg:pb-0 pr-[var(--edge)] will-change-transform lg:pl-0 lg:pr-0"
+              className="reveal-group flex w-max gap-5 pb-2 pl-[var(--edge)] pr-[var(--edge)] will-change-transform lg:pb-0"
               style={{ "--edge": EDGE } as React.CSSProperties}
             >
               {ITEMS.map((it, i) => (

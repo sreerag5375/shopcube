@@ -3,6 +3,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { useAccent } from "@/components/theme/themeStore";
 import { C } from "./palette";
 
 type V3 = [number, number, number];
@@ -32,6 +33,7 @@ export function Screen({
   chart?: boolean;
   getActive: () => number;
 }) {
+  const accent = useAccent();
   const rows = useMemo(
     () =>
       Array.from({ length: bars }, (_, i) => {
@@ -93,8 +95,8 @@ export function Screen({
           >
             <planeGeometry args={[r.width, r.rowH * 0.42]} />
             <meshStandardMaterial
-              color={i === 0 ? C.orange : dark ? "#6f8fd1" : "#c9c4ba"}
-              emissive={i === 0 ? C.orange : "#000000"}
+              color={i === 0 ? accent.path : dark ? "#6f8fd1" : "#c9c4ba"}
+              emissive={i === 0 ? accent.path : "#000000"}
               emissiveIntensity={i === 0 ? 0.7 : 0}
               toneMapped={false}
             />
@@ -114,8 +116,8 @@ export function Screen({
             >
               <planeGeometry args={[colW * 0.62, cH * h * 0.6]} />
               <meshStandardMaterial
-                color={i === 5 ? C.orange : "#6f8fd1"}
-                emissive={i === 5 ? C.orange : "#2f4f9a"}
+                color={i === 5 ? accent.path : "#6f8fd1"}
+                emissive={i === 5 ? accent.path : "#2f4f9a"}
                 emissiveIntensity={0.6}
                 toneMapped={false}
               />

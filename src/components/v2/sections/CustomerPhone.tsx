@@ -7,7 +7,7 @@ const ph = (name: string, d = 0, t = 0.7, extra: React.CSSProperties = {}) =>
 
 /** Quiet paper tones; orange is the only strong colour on any screen. */
 const SAND = "#e9e4dc";
-const CONFETTI = ["#ff4000", "#1c1c1c", "#c9c1b4", "#ffffff", "#c9c1b4"];
+const CONFETTI = ["var(--orange)", "#1c1c1c", "#c9c1b4", "#ffffff", "#c9c1b4"];
 
 /** A burst of paper in the site's own tones, thrown out from the centre. */
 function Confetti({ delay }: { delay: number }) {
@@ -111,7 +111,7 @@ function JoinScreen() {
         <span className="ph absolute inset-0 overflow-hidden rounded-full border-[5px] border-white" style={ph("pop", 0.25)}>
           <Image src={IMG.customerAvatar} alt="" fill sizes="300px" className="object-cover object-[50%_20%]" />
         </span>
-        <span className="ph absolute -bottom-1 right-1 grid h-12 w-12 place-items-center rounded-full border-4 border-surface-warm bg-orange text-white" style={ph("pop", 0.85, 0.6)}>
+        <span className="ph absolute -bottom-1 right-1 grid h-12 w-12 place-items-center rounded-full border-4 border-surface-warm bg-orange text-on-accent" style={ph("pop", 0.85, 0.6)}>
           <Tick />
         </span>
       </div>
@@ -132,7 +132,7 @@ function JoinScreen() {
             <span key={i} className="relative grid h-[38px] w-[38px] place-items-center rounded-full bg-ink/6 text-ink/25">
               <Cup size={18} />
               {i === 0 && (
-                <span className="ph absolute inset-0 grid place-items-center rounded-full bg-orange text-white" style={ph("pop", 1.6, 0.5)}>
+                <span className="ph absolute inset-0 grid place-items-center rounded-full bg-orange text-on-accent" style={ph("pop", 1.6, 0.5)}>
                   <Cup size={18} />
                 </span>
               )}
@@ -158,16 +158,26 @@ function TreatScreen() {
         </div>
         <div className="ph absolute inset-x-0 bottom-0" style={ph("shake", 0.45, 0.6, { transformOrigin: "50% 100%" })}>
           <svg viewBox="0 0 230 150" className="relative w-full overflow-visible" aria-hidden>
+            {/* flat orange unless the variant sets the two ends (variant 2 fades it into violet) */}
+            <defs>
+              <linearGradient id="gift-ribbon" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="150">
+                <stop offset="0" stopColor="var(--grad-start, var(--orange))" />
+                <stop offset="0.45" stopColor="var(--orange)" />
+                <stop offset="0.64" stopColor="var(--grad-m1, var(--orange))" />
+                <stop offset="0.82" stopColor="var(--grad-m2, var(--orange))" />
+                <stop offset="1" stopColor="var(--grad-end, var(--orange))" />
+              </linearGradient>
+            </defs>
             <rect x="35" y="52" width="160" height="98" rx="12" fill="#2a2a2a" />
-            <rect x="101" y="52" width="28" height="98" fill="#ff4000" />
+            <rect x="101" y="52" width="28" height="98" fill="url(#gift-ribbon)" />
             {/* lid, tipped off to the side once the box is open */}
             <g
               className="ph"
               style={ph("lid", 1, 0.6, { transform: "translate(40px, 2px) rotate(32deg)", transformOrigin: "190px 50px" })}
             >
               <rect x="24" y="26" width="182" height="32" rx="9" fill="#3a3a3a" />
-              <rect x="101" y="26" width="28" height="32" fill="#ff4000" />
-              <path d="M115 26c-30 0-36-26-18-26 12 0 18 14 18 26Zm0 0c30 0 36-26 18-26-12 0-18 14-18 26Z" fill="none" stroke="#ff4000" strokeWidth="8" strokeLinejoin="round" />
+              <rect x="101" y="26" width="28" height="32" fill="url(#gift-ribbon)" />
+              <path d="M115 26c-30 0-36-26-18-26 12 0 18 14 18 26Zm0 0c30 0 36-26 18-26-12 0-18 14-18 26Z" fill="none" stroke="url(#gift-ribbon)" strokeWidth="8" strokeLinejoin="round" />
             </g>
           </svg>
         </div>
@@ -175,7 +185,7 @@ function TreatScreen() {
 
       <div className="mt-6 space-y-3">
         <div className="ph flex items-center gap-3.5 rounded-[20px] border border-ink/8 bg-white p-3.5" style={ph("rise", 1.45)}>
-          <span className="grid h-12 w-12 place-items-center rounded-[14px] bg-orange text-white">
+          <span className="grid h-12 w-12 place-items-center rounded-[14px] bg-orange text-on-accent">
             <Cup size={24} />
           </span>
           <span className="font-display flex-1 text-[17px] font-semibold">Free coffee</span>
@@ -220,7 +230,7 @@ function ReturnScreen() {
           </div>
           <div className="ph relative mt-3.5" style={ph("press", 1.65, 0.35)}>
             <span className="grid h-[50px] place-items-center rounded-full bg-ink text-[15px] font-medium text-white">Order again</span>
-            <span className="ph absolute inset-0 flex items-center justify-center gap-2 rounded-full bg-orange text-[15px] font-medium text-white" style={ph("show", 1.9, 0.25)}>
+            <span className="ph absolute inset-0 flex items-center justify-center gap-2 rounded-full bg-orange text-[15px] font-medium text-on-accent" style={ph("show", 1.9, 0.25)}>
               <span className="ph" style={ph("pop", 2, 0.5)}>
                 <Tick size={18} />
               </span>
@@ -234,10 +244,10 @@ function ReturnScreen() {
 
       <div className="ph mt-4 flex justify-between rounded-[22px] bg-white px-4 py-3.5" style={ph("rise", 0.65)}>
         {[0, 1, 2, 3, 4].map((i) => (
-          <span key={i} className={`relative grid h-[38px] w-[38px] place-items-center rounded-full ${i < 2 ? "bg-orange text-white" : "bg-ink/6 text-ink/25"}`}>
+          <span key={i} className={`relative grid h-[38px] w-[38px] place-items-center rounded-full ${i < 2 ? "bg-orange text-on-accent" : "bg-ink/6 text-ink/25"}`}>
             <Cup size={18} />
             {i === 2 && (
-              <span className="ph absolute inset-0 grid place-items-center rounded-full bg-orange text-white" style={ph("pop", 2.3, 0.5)}>
+              <span className="ph absolute inset-0 grid place-items-center rounded-full bg-orange text-on-accent" style={ph("pop", 2.3, 0.5)}>
                 <Cup size={18} />
               </span>
             )}

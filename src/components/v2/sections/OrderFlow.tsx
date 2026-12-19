@@ -88,6 +88,17 @@ const STEPS: Step[] = [
 const N = STEPS.length;
 const centre = (i: number) => ((i + 0.5) / N) * 100;
 
+/** The active colour as its own layer, because a gradient background cannot fade in by itself. */
+function TileFill({ on }: { on: boolean }) {
+  return (
+    <span
+      className="absolute -inset-px rounded-[inherit] transition-opacity duration-500"
+      style={{ background: "var(--step, var(--orange))", opacity: on ? 1 : 0 }}
+      aria-hidden
+    />
+  );
+}
+
 function Node({ step, i, on, onPick }: { step: Step; i: number; on: boolean; onPick: () => void }) {
   return (
     <button
@@ -98,21 +109,22 @@ function Node({ step, i, on, onPick }: { step: Step; i: number; on: boolean; onP
       aria-current={on}
     >
       <span
-        className="grid h-[54px] w-[54px] place-items-center rounded-[17px] transition-all duration-500"
+        className="relative grid h-[54px] w-[54px] place-items-center rounded-[17px] transition-all duration-500"
         style={{
-          background: on ? "var(--orange)" : "#fff",
-          color: on ? "#fff" : "rgba(28,28,28,.55)",
-          boxShadow: on ? "0 14px 30px -14px rgba(255,64,0,.75)" : "0 1px 0 rgba(0,0,0,.06)",
+          background: "#fff",
+          color: on ? "var(--on-step, var(--on-accent))" : "rgba(28,28,28,.55)",
+          boxShadow: on ? "0 14px 30px -14px color-mix(in srgb,var(--orange) 75%,transparent)" : "0 1px 0 rgba(0,0,0,.06)",
           border: on ? "1px solid transparent" : "1px solid rgba(28,28,28,.1)",
           transform: on ? "scale(1.28) translateY(-2px)" : "none",
           transformOrigin: "center",
         }}
       >
-        {step.icon}
+        <TileFill on={on} />
+        <span className="relative">{step.icon}</span>
       </span>
       <span
         className="label-caps mt-5 block transition-colors duration-500"
-        style={{ color: on ? "var(--orange)" : "rgba(28,28,28,.42)" }}
+        style={{ color: on ? "var(--accent-text)" : "rgba(28,28,28,.42)" }}
       >
         {step.lane}
       </span>
@@ -164,7 +176,7 @@ export function OrderFlow() {
             <div className="absolute top-[27px] h-[2px] rounded-full bg-ink/10" style={{ left: `${centre(0)}%`, width: `${centre(N - 1) - centre(0)}%` }}>
               <div
                 className="h-full rounded-full bg-orange"
-                style={{ width: `${(active / (N - 1)) * 100}%`, transition: "width 0.6s cubic-bezier(.2,.8,.2,1)" }}
+                style={{ backgroundImage: "var(--fill-line)", width: `${(active / (N - 1)) * 100}%`, transition: "width 0.6s cubic-bezier(.2,.8,.2,1)" }}
               />
             </div>
             <div className="reveal-group relative grid grid-cols-6">
@@ -186,17 +198,18 @@ export function OrderFlow() {
                   <span
                     className="absolute -left-10 top-0 grid h-[54px] w-[54px] place-items-center rounded-[17px] transition-all duration-500"
                     style={{
-                      background: on ? "var(--orange)" : "#fff",
-                      color: on ? "#fff" : "rgba(28,28,28,.5)",
+                      background: "#fff",
+                      color: on ? "var(--on-step, var(--on-accent))" : "rgba(28,28,28,.5)",
                       border: on ? "1px solid transparent" : "1px solid rgba(28,28,28,.1)",
                       transform: on ? "scale(1.18)" : "none",
                       transformOrigin: "center",
                     }}
                   >
-                    {s.icon}
+                    <TileFill on={on} />
+                    <span className="relative">{s.icon}</span>
                   </span>
                   <div className="pl-5" style={{ opacity: on ? 1 : 0.55, transition: "opacity .5s ease" }}>
-                    <p className="label-caps" style={{ color: on ? "var(--orange)" : "rgba(28,28,28,.4)" }}>
+                    <p className="label-caps" style={{ color: on ? "var(--accent-text)" : "rgba(28,28,28,.4)" }}>
                       {s.lane}
                     </p>
                     <h3 className="font-display mt-1.5 text-[17px] font-semibold text-ink">{s.title}</h3>

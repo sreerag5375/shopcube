@@ -52,7 +52,7 @@ export function Loyalty() {
         </div>
 
         <Reveal delay={120}>
-          <div className="tile relative flex h-[560px] justify-center overflow-hidden lg:h-[600px]">
+          <div data-gsap="image" className="tile relative flex h-[560px] justify-center overflow-hidden lg:h-[600px]">
             <Image src={IMG.cafeRegular} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
             <div className="absolute inset-0 bg-black/45" />
             {/* the phone runs off the bottom edge of the photo */}
@@ -60,7 +60,6 @@ export function Loyalty() {
               <CustomerPhone active={active} />
             </div>
           </div>
-          <p className="mt-4 text-[12.5px] text-white/50">Illustrative customer and screens.</p>
         </Reveal>
       </div>
     </section>

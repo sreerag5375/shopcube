@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { buildPath, type WorldLayout } from "./layout";
 import { story, within } from "./storyState";
 import { smoothstep } from "../progressStore";
-import { C } from "./palette";
+import { useAccent } from "@/components/theme/themeStore";
 
 const DOTS = 520;
 const _m = new THREE.Matrix4();
@@ -22,6 +22,7 @@ const HUB_STAGE = 6;
  * every part of the business become the only connector on screen.
  */
 export function Pathway({ world }: { world: WorldLayout }) {
+  const accent = useAccent();
   const { curve, stageEnd } = useMemo(() => buildPath(world), [world]);
   const dots = useRef<THREE.InstancedMesh>(null);
   const head = useRef<THREE.Mesh>(null);
@@ -110,7 +111,7 @@ export function Pathway({ world }: { world: WorldLayout }) {
         const from = 0.36 + (i / n) * 0.1;
         const r = within(HUB_STAGE, from, from + 0.14);
         const [line, node] = g.children;
-        const thick = 1 + handover * 0.9;
+        const thick = 1 + handover * 0.27;
         line.scale.set(thick, Math.max(r, 0.001), thick);
         const arrived = smoothstep(0.85, 1, r);
         const beat = story.reducedMotion ? 1 : 1 + Math.sin(story.time * 3 - i * 0.7) * 0.14 * handover;
@@ -125,14 +126,14 @@ export function Pathway({ world }: { world: WorldLayout }) {
     }
   });
 
-  const dotR = 0.055;
-  const headR = 0.11;
+  const dotR = 0.046;
+  const headR = 0.095;
 
   return (
     <group>
       <instancedMesh ref={dots} args={[undefined, undefined, DOTS]} renderOrder={11} frustumCulled={false}>
           <sphereGeometry args={[dotR, 10, 8]} />
-        <meshBasicMaterial color={C.orange} transparent toneMapped={false} depthTest={false} depthWrite={false} />
+        <meshBasicMaterial color={accent.path} transparent toneMapped={false} depthTest={false} depthWrite={false} />
       </instancedMesh>
       <mesh ref={head} renderOrder={13}>
         <sphereGeometry args={[headR, 16, 12]} />
@@ -140,7 +141,7 @@ export function Pathway({ world }: { world: WorldLayout }) {
       </mesh>
       <mesh ref={headGlow} renderOrder={12}>
         <sphereGeometry args={[headR * 1.9, 16, 12]} />
-        <meshBasicMaterial color={C.orange} transparent opacity={0.35} toneMapped={false} depthTest={false} depthWrite={false} />
+        <meshBasicMaterial color={accent.path} transparent opacity={0.35} toneMapped={false} depthTest={false} depthWrite={false} />
       </mesh>
       {[0, 1, 2].map((i) => (
         <mesh
@@ -150,7 +151,7 @@ export function Pathway({ world }: { world: WorldLayout }) {
           }}
           renderOrder={13}
         >
-          <sphereGeometry args={[0.09, 14, 10]} />
+          <sphereGeometry args={[0.077, 14, 10]} />
           <meshBasicMaterial color="#ffffff" toneMapped={false} depthTest={false} />
         </mesh>
       ))}
@@ -158,13 +159,13 @@ export function Pathway({ world }: { world: WorldLayout }) {
       {/* The ShopCube hub */}
       <group ref={hub} position={world.hub}>
         <RoundedBox args={[1.1, 1.1, 1.1]} radius={0.16} smoothness={4} castShadow>
-          <meshStandardMaterial color={C.orange} emissive={C.orange} emissiveIntensity={0.35} roughness={0.35} />
+          <meshStandardMaterial color={accent.hub} emissive={accent.hub} emissiveIntensity={0.35} roughness={0.35} />
         </RoundedBox>
         <RoundedBox args={[0.5, 0.5, 0.5]} radius={0.08} smoothness={3} position={[0, 0, 0]}>
           <meshBasicMaterial color="#ffffff" toneMapped={false} />
         </RoundedBox>
       </group>
-      <pointLight ref={hubLight} position={[world.hub[0], world.hub[1] - 0.6, world.hub[2]]} color="#ff7a3d" intensity={0} distance={16} decay={2} />
+      <pointLight ref={hubLight} position={[world.hub[0], world.hub[1] - 0.6, world.hub[2]]} color={accent.hub} intensity={0} distance={16} decay={2} />
 
       {/* Rays from the hub to every zone */}
       <group ref={rays} position={world.hub}>
@@ -173,14 +174,14 @@ export function Pathway({ world }: { world: WorldLayout }) {
             <group scale={[1, 0.001, 1]}>
               <mesh position={[0, r.len / 2, 0]} renderOrder={14}>
                 <cylinderGeometry args={[0.03, 0.03, r.len, 8]} />
-                <meshBasicMaterial color={C.orange} transparent toneMapped={false} depthTest={false} depthWrite={false} />
+                <meshBasicMaterial color={accent.path} transparent toneMapped={false} depthTest={false} depthWrite={false} />
               </mesh>
             </group>
             {/* where the line lands */}
             <group position={[0, r.len, 0]} scale={0.001}>
               <mesh renderOrder={15}>
                 <sphereGeometry args={[0.26, 20, 14]} />
-                <meshBasicMaterial color={C.orange} transparent toneMapped={false} depthTest={false} depthWrite={false} />
+                <meshBasicMaterial color={accent.node} transparent toneMapped={false} depthTest={false} depthWrite={false} />
               </mesh>
               <mesh renderOrder={16}>
                 <sphereGeometry args={[0.12, 16, 12]} />

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { IMG } from "@/lib/images";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -12,16 +11,16 @@ const PARTNERS = [
     text: "You advise operators on food safety, launches or day-to-day running. Bring ShopCube with you.",
     cta: "Join as a consultant",
     href: "https://www.shopcube.co.uk/partners/consultants",
-    img: "/images/cafe-counter.jpg",
-    focus: "82% 50%",
+    img: "/images/partner-consultant.jpg",
+    focus: "62% 40%",
   },
   {
     title: "Vendors & suppliers",
     text: "You supply food and groceries. Sell directly to the hospitality businesses that need them.",
     cta: "Join as a vendor",
     href: "https://www.shopcube.co.uk/partners/vendors",
-    img: IMG.marketStall,
-    focus: "50% 60%",
+    img: "/images/partner-vendor.jpg",
+    focus: "52% 35%",
   },
 ];
 
@@ -32,7 +31,7 @@ export function Partners() {
   return (
     <section id="partners" className="bg-ink py-28 text-white lg:py-36">
       <div className="container-x">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <SectionHeading
             tone="dark"
             title={
@@ -43,7 +42,7 @@ export function Partners() {
             }
           />
           <Reveal className="shrink-0" delay={120}>
-            <a href="https://www.shopcube.co.uk/partners" className="btn btn-orange">
+            <a href="https://www.shopcube.co.uk/partners" data-magnetic className="btn btn-orange btn-white">
               Become a partner
             </a>
           </Reveal>
@@ -59,6 +58,7 @@ export function Partners() {
                   href={p.href}
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
+                  data-gsap="image parallax"
                   className={`group tile relative flex min-h-[400px] basis-0 flex-col justify-end transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none lg:min-h-0 ${
                     on ? "lg:grow-[1.9]" : "lg:grow"
                   }`}
@@ -77,7 +77,7 @@ export function Partners() {
                         </div>
                       </div>
                     </div>
-                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full transition-colors duration-500 ${on ? "bg-orange text-white" : "bg-orange text-white lg:bg-white/20"}`}>
+                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full transition-colors duration-500 ${on ? "bg-orange text-on-accent" : "bg-orange text-on-accent lg:bg-white/20 lg:text-white"}`}>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                         <path d="M7 17 17 7M8.500 7H17v8.500" />
                       </svg>

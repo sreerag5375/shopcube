@@ -1,17 +1,20 @@
 "use client";
 
 import * as THREE from "three";
+import { useAccent } from "@/components/theme/themeStore";
 import { C } from "./palette";
 import { Box, Cyl, Ball, Table, Chair, Plant, Tree, Umbrella, Person } from "./primitives";
 import { ExtendedWorld, Lounge } from "./Extended";
 
 /** Static environment: ground, building shell, furniture and seated guests. */
 export function Building() {
+  const accent = useAccent();
   return (
     <group>
       {/* ---------- Ground ---------- */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
-        <planeGeometry args={[90, 90]} />
+        {/* far wider than the fog reaches, so the ground has no visible edge */}
+        <planeGeometry args={[700, 700]} />
         <meshStandardMaterial color={C.sand} roughness={1} />
       </mesh>
       {/* lawn patches */}
@@ -87,7 +90,7 @@ export function Building() {
       <Box size={[0.22, 2.6, 0.3]} position={[-7.6, 1.3, 7.15]} color={C.navy} />
       <Box size={[0.22, 2.6, 0.3]} position={[-4.6, 1.3, 7.15]} color={C.navy} />
       <Box size={[3.2, 0.3, 0.34]} position={[-6.1, 2.75, 7.15]} color={C.navy} />
-      <Box size={[0.6, 0.6, 0.12]} position={[-6.1, 2.75, 7.4]} color={C.orange} />
+      <Box size={[0.6, 0.6, 0.12]} position={[-6.1, 2.75, 7.4]} color={accent.path} />
       <Box
         size={[3.8, 0.08, 1.7]}
         position={[-6.1, 2.35, 8.1]}
@@ -196,7 +199,7 @@ export function Building() {
       {/* delivery scooter (takeaway & online orders) */}
       <group position={[-10.2, 0, 10.6]} rotation={[0, 0.9, 0]}>
         <Box size={[1.4, 0.3, 0.4]} position={[0, 0.5, 0]} color={C.teal} />
-        <Box size={[0.5, 0.5, 0.5]} position={[-0.55, 0.95, 0]} color={C.orange} />
+        <Box size={[0.5, 0.5, 0.5]} position={[-0.55, 0.95, 0]} color={accent.path} />
         <Cyl r={0.22} h={0.12} position={[0.5, 0.22, 0]} color={C.ink} />
         <Cyl r={0.22} h={0.12} position={[-0.5, 0.22, 0]} color={C.ink} />
         <Box size={[0.08, 0.5, 0.08]} position={[0.6, 0.9, 0]} color={C.ink} />

@@ -4,6 +4,36 @@
   --canvas: #fafafa;
   --ink: #1c1c1c;
   --orange: #ff4000;
+  --accent-text: #ff4000; /* the accent when it is small text */
+  --accent-soft: #ff7a45; /* lighter end of accent gradients */
+  --on-accent: #ffffff; /* text and icons on an accent fill */
+  --btn: #1c1c1c;
+  --btn-hover: #000000;
+  --panel: #121212; /* cards on black */
+  --raised: #262626; /* shapes on ink */
+
+  /* the product screens drawn in ProductScreens.tsx */
+  --app-main: #ff4000;
+  --app-main-soft: #ffe9e0;
+  --app-accent: #ff4000;
+  --app-accent-soft: #ffe9e0;
+  --app-accent-text: #c93200;
+  --app-on-accent: #ffffff;
+  --app-second: #6b6b6b;
+  --app-second-soft: #ececec;
+  --app-hero: linear-gradient(120deg, #1c1c1c 0%, #2c211d 60%, #54281a 115%);
+  --app-bg: #fafafa;
+  --app-chip: #f3f3f3;
+  --app-tint-1: #ffe9e0;
+  --app-tint-2: #f3f1ec;
+  --app-tint-3: #ececec;
+  --app-tint-4: #f8ece2;
+  --app-bezel: #141414;
+
+  /* minimal feature cards: icon line colours */
+  --card-line-1: #ff4000;
+  --card-line-2: #ff7a45;
+  --card-line-3: #ffb199;
   --muted: #6e6e6e;
   --surface: #f1f1f1;
   --surface-warm: #ecebe8;
@@ -20,12 +50,300 @@
   --color-canvas: var(--canvas);
   --color-ink: var(--ink);
   --color-orange: var(--orange);
+  --text-color-orange: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-panel: var(--panel);
   --color-muted: var(--muted);
   --color-surface: var(--surface);
   --color-surface-warm: var(--surface-warm);
   --font-display: var(--font-bricolage);
   --font-sans: var(--font-geist);
   --radius-surface: 28px;
+}
+
+/* ---------------------------------------------------------------
+   Colour variants, matched to the logo (violet #7b22ff, orange #ff8a0a).
+   Variant 1 is the :root palette above. Each one only changes colours.
+----------------------------------------------------------------*/
+
+/* 2 to 4: violet and orange on the product screens */
+html:is([data-theme="2"], [data-theme="4"]) {
+  --card-line-1: #8d62ee;
+  --card-line-2: #d97fae;
+  --card-line-3: #ff9a3d;
+  --app-main: #7b22ff;
+  --app-main-soft: #f1eafd;
+  --app-accent: #ff8a0a;
+  --app-accent-soft: #fff0dc;
+  --app-accent-text: #a85600;
+  --app-on-accent: var(--ink);
+  --app-second: #7b22ff;
+  --app-second-soft: #f1eafd;
+  --app-hero: linear-gradient(120deg, var(--ink) 0%, #3a1a80 60%, #7b22ff 115%);
+  --app-tint-1: #efe7fd;
+  --app-tint-2: #ffeedb;
+  --app-tint-4: #e6f3ee;
+}
+html[data-theme="4"] {
+  --app-bg: #faf9fc;
+  --app-chip: #f6f4fa;
+  --app-tint-3: #eceaf2;
+  --app-bezel: #14101f;
+}
+
+/* 2: the logo's orange as the accent, violet buttons, neutrals as before */
+html[data-theme="2"] {
+  --orange: #ff8a0a;
+  --accent-text: #c25700;
+  --accent-soft: #ffb54a;
+  --on-accent: #1c1c1c;
+  --btn: #7b22ff;
+  --btn-hover: #6412e0;
+}
+html[data-theme="2"] :is(.bg-ink, .bg-black) {
+  --accent-text: #ff8a0a;
+}
+html[data-theme="2"] :is(.bg-white, .bg-canvas, .bg-surface, .bg-surface-warm) {
+  --accent-text: #c25700;
+}
+
+/* 2: orange leads every accent and blends into the logo's violet (about 60 to 40).
+   Each gradient's stops are worked out along a soft rose path, because orange and
+   violet blended directly turn grey in the middle. Darks are the same quiet aubergine as variant 4. */
+html[data-theme="2"] {
+  --ink: #1f182c;
+  --color-black: #130e1c;
+  --panel: #1d172a;
+  --raised: #322941;
+
+  /* the two ends of every gradient; SVG stops read these, and fall back to flat orange elsewhere */
+  --grad-start: #ffb25e;
+  --grad-end: #a97dff;
+  --grad-m1: #f37f87;
+  --grad-m2: #d97cc2;
+  --warm-fill: linear-gradient(120deg, #ffb25e 0%, #ff9a2a 22%, #ff9167 35%, #f88d8d 48%, #ed8bab 61%, #e089c6 74%, #ce89e3 87%, #b28cff 100%);
+
+  /* order flow steps and progress line */
+  --step: linear-gradient(135deg, #ffbf7a 0%, #ff9a2a 25%, #ff9369 38%, #f9908f 50%, #ef8fad 62%, #e38fc8 75%, #d290e4 88%, #b994ff 100%);
+  --on-step: var(--ink);
+  --fill-line: linear-gradient(90deg, #ffb25e 0%, #ff8a0a 25%, #fc825f 38%, #f37f87 50%, #e77da6 62%, #d97cc2 75%, #c67be0 88%, #a97dff 100%);
+
+  /* role icons: light orange lit by a touch of violet, and an aubergine one lit by orange */
+  --tile-main: linear-gradient(140deg, #ffb460 0%, #ff9a2a 25%, #ff9369 38%, #f89190 50%, #ee90ae 62%, #e290c9 75%, #d292e5 88%, #b896ff 100%);
+  --on-tile-main: var(--ink);
+  --tile-accent: linear-gradient(140deg, #ffdcb0 0%, #ffc78a 25%, #ffbf9e 38%, #feb9b2 50%, #f8b6c4 62%, #efb3d6 75%, #e2b1ea 88%, #cdb2ff 100%);
+  --tile-dark: radial-gradient(120% 120% at 110% 115%, rgba(255, 166, 92, 0.6) 0%, rgba(139, 88, 238, 0.45) 34%, transparent 70%), linear-gradient(var(--raised), var(--ink));
+
+  /* most popular badge and the open FAQ question */
+  --badge: linear-gradient(100deg, #ffb25e 0%, #ff9a2a 25%, #ff9369 38%, #f89190 50%, #ee90ae 62%, #e290c9 75%, #d292e5 88%, #b896ff 100%);
+  --on-badge: var(--ink);
+  --faq-open: var(--warm-fill);
+  --faq-open-icon: var(--ink);
+
+  /* orange text on white buttons, a deeper orange so the label stays readable */
+  --warm-text: linear-gradient(100deg, #c25700 0%, #cf6205 20%, #cc5947 33%, #c35469 47%, #b85184 60%, #aa4da0 73%, #9749bf 87%, #7a45e2 100%);
+}
+/* 2: flat orange shapes in these sections pick up the gradient */
+html[data-theme="2"] :is(#customers, #management, #food-safety, #how-it-works) .bg-orange {
+  background-image: var(--warm-fill);
+}
+
+/* 4: violet leads on light, the logo's orange leads on dark */
+html[data-theme="4"] {
+  --ink: #1a1233;
+  --muted: #696380;
+  --surface: #f3effc;
+  --surface-warm: #ebe5f8;
+  --color-black: #0d0820;
+  --panel: #181030;
+  --raised: #2b2149;
+  --btn: #7b22ff;
+  --btn-hover: #6412e0;
+}
+html[data-theme="4"],
+html[data-theme="4"] :is(.bg-white, .bg-canvas, .bg-surface, .bg-surface-warm) {
+  --orange: #7b22ff;
+  --accent-text: #7b22ff;
+  --accent-soft: #a56bff;
+  --on-accent: #ffffff;
+}
+html[data-theme="4"] :is(.bg-ink, .bg-black) {
+  --orange: #ff8a0a;
+  --accent-text: #ff8a0a;
+  --accent-soft: #ffb54a;
+  --on-accent: #1a1233;
+}
+
+/* 4: quiet aubergine darks, with the violet and orange blended on top */
+html[data-theme="4"] {
+  --ink: #1f182c;
+  --color-black: #130e1c;
+  --panel: #1d172a;
+  --raised: #322941;
+  --badge: linear-gradient(100deg, #ffb469, #c7a2ff); /* light orange to light violet */
+  --on-badge: var(--ink);
+  --faq-open: #ffffff;
+  --faq-open-icon: var(--ink);
+  --surface-warm: #f1edf9;
+
+  /* the product screens use the softer violet too */
+  --app-main: #8d62ee;
+  --app-second: #8d62ee;
+  --app-hero: linear-gradient(120deg, #2a1d52 0%, #54399c 58%, #8d62ee 115%);
+
+  /* small step markers: a light, even blend that takes a dark label */
+  --step: linear-gradient(135deg, #c3adff 0%, #f0b3d2 50%, #ffbf85 100%);
+  --on-step: var(--ink);
+
+  /* violet lit by a little orange, orange lit by a little violet, black lit by both */
+  --tile-main: radial-gradient(110% 120% at 108% 112%, #ffb26b 0%, #ee8f86 24%, rgba(190, 100, 190, 0.7) 46%, transparent 72%), linear-gradient(#8b58ee, #7a45e2);
+  --tile-accent: radial-gradient(110% 120% at 108% 112%, #c3a2ff 0%, rgba(226, 160, 196, 0.85) 32%, transparent 66%), linear-gradient(#ffa64a, #fb9433);
+  --tile-dark: radial-gradient(120% 120% at 110% 115%, rgba(255, 166, 92, 0.6) 0%, rgba(139, 88, 238, 0.5) 34%, transparent 70%), linear-gradient(var(--raised), var(--ink));
+  --fill-line: linear-gradient(90deg, #b095ff, #ec9fc6 50%, #ffae68);
+}
+/* 4: the business dashboard is warm throughout */
+html[data-theme="4"] #management {
+  --surface: #faf5ef;
+  --surface-warm: #ffffff;
+}
+html[data-theme="4"] #management,
+html[data-theme="4"] #management :is(.bg-white, .bg-canvas, .bg-surface, .bg-surface-warm) {
+  --orange: #ff8a0a;
+  --accent-text: #b85a00;
+  --accent-soft: #ffb54a;
+}
+
+/* 4: the customer's phone is warm: light orange melting into a touch of violet,
+   with dark labels. The id keeps it ahead of the light-section violet below. */
+html[data-theme="4"] #customers [role="img"],
+html[data-theme="4"] #customers [role="img"] * {
+  --orange: #f7923c;
+  --accent-text: #c2650f;
+  --on-accent: var(--ink);
+  --surface-warm: #fbf3ea;
+}
+html[data-theme="4"] #customers [role="img"] .bg-orange {
+  background-image: linear-gradient(120deg, #ffb066 0%, #ffa27a 48%, #f4adc4 80%, #d4bcff 108%);
+}
+
+/* 4: flat violet on light areas is softer than the logo's, which is very strong in
+   large patches. Small text stays a step darker so it is easy to read. */
+html[data-theme="4"],
+html[data-theme="4"] :is(.bg-white, .bg-canvas, .bg-surface, .bg-surface-warm) {
+  --orange: #8d62ee;
+  --accent-text: #774ddb;
+  --accent-soft: #b79bff;
+}
+
+/* 4 only: soft orange and violet glows that slowly breathe behind the light sections */
+@keyframes breathe {
+  from {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+.theme-glow {
+  display: none;
+}
+html[data-theme="4"] {
+  --glow-warm: radial-gradient(closest-side, rgba(255, 138, 10, 0.26), rgba(255, 138, 10, 0.08) 50%, transparent);
+  --glow-cool: radial-gradient(closest-side, rgba(178, 132, 255, 0.17), rgba(178, 132, 255, 0.055) 50%, transparent);
+  /* a pale tint, so the violet stays an accent */
+  --surface: #f8f6fb;
+  /* the sky matches the ground haze, so the horizon never shows as a hard edge */
+  --hero-sky: linear-gradient(#f1eee8, #f4f1ec 45%, #fafafa);
+}
+html[data-theme="4"] :is(#how-it-works, #management, #roles, #pricing, #faq) {
+  position: relative;
+}
+html[data-theme="4"] :is(#how-it-works, #management, #roles, #features > div, #pricing, #faq, #products > div) {
+  isolation: isolate;
+  overflow: clip;
+}
+html[data-theme="4"] :is(#how-it-works, #management, #roles, #features > div, #pricing, #faq, #products > div)::before,
+html[data-theme="4"] :is(#how-it-works, #management, #roles, #features > div, #pricing, #faq, #products > div)::after,
+html[data-theme="4"] .theme-glow {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: -1;
+  width: min(48vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: breathe 8s ease-in-out infinite alternate;
+}
+html[data-theme="4"] :is(#how-it-works, #management, #roles, #features > div, #pricing, #faq, #products > div)::before,
+html[data-theme="4"] .theme-glow {
+  top: -24%;
+  left: -16%;
+  background: var(--glow-warm);
+}
+html[data-theme="4"] :is(#how-it-works, #management, #roles, #features > div, #pricing, #faq, #products > div)::after {
+  right: -16%;
+  bottom: -24%;
+  background: var(--glow-cool);
+  animation-delay: -4s;
+}
+/* the violet glow appears in a few places only; elsewhere the orange stands alone */
+html[data-theme="4"] :is(#management, #roles, #products > div, #pricing, #faq)::after {
+  content: none;
+}
+/* below the pinned layout the products glows hang off the section itself */
+html[data-theme="4"] #products {
+  overflow: clip;
+}
+/* every other section swaps sides, so the colours seem to drift down the page */
+html[data-theme="4"] :is(#products > div, #features > div, #faq)::before {
+  left: auto;
+  right: -16%;
+}
+html[data-theme="4"] :is(#products > div, #features > div, #faq)::after {
+  right: auto;
+  left: -16%;
+}
+html[data-theme="4"] .theme-glow {
+  z-index: auto;
+  top: -30%;
+  left: -18%;
+}
+/* the violet sits over the scene as a soft light instead of colouring the sky */
+html[data-theme="4"] .theme-glow-cool {
+  top: -34%;
+  left: auto;
+  right: -14%;
+  background: var(--glow-cool);
+  animation-delay: -4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="4"] :is(section, #products > div)::before,
+  html[data-theme="4"] :is(section, #products > div)::after,
+  html[data-theme="4"] .theme-glow {
+    animation: none;
+  }
+}
+
+/* feature cards fanned along an arc */
+.fan-card {
+  transform-origin: 50% 60%;
+  transform: translateY(calc(var(--k) * var(--k) * 15px)) rotate(calc(var(--k) * 6deg));
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fan-card:hover {
+  transform: translateY(-12px) rotate(0deg) scale(1.04);
+  box-shadow: 0 34px 60px -30px rgba(26, 18, 51, 0.5);
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fan-card {
+    transition: none;
+  }
 }
 
 html {
@@ -58,7 +376,7 @@ h3 {
 
 ::selection {
   background: var(--orange);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .font-display {
@@ -123,14 +441,44 @@ h3 {
   transform: scale(0.98);
 }
 .btn-primary {
-  background: var(--ink);
+  background: var(--btn);
   color: #fff;
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
 }
 .btn-primary:hover {
-  background: #000;
+  background: var(--btn-hover);
   transform: translateY(-1px);
   box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+}
+/* a black button would vanish on the dark nav bar; the violet ones stand out as they are */
+html:is(:not([data-theme]), [data-theme="1"]) .btn-on-dark,
+html:is(:not([data-theme]), [data-theme="1"]) .btn-on-dark:hover {
+  background: #fff;
+  color: var(--ink);
+}
+/* 4 only: the logo's violet, lit by its orange from the bottom right corner. The
+   two meet through a soft rose, because mixed directly they turn grey. The label
+   sits on the violet, so white stays readable. Hovering brings the light up. */
+html[data-theme="4"] :is(.btn-primary, .btn-orange) {
+  color: #fff;
+  background:
+    radial-gradient(120% 180% at 100% 120%, #ffb26b 0%, #f7936a 24%, rgba(212, 104, 158, 0.8) 47%, transparent 74%) 35% 35% / 112% 118% no-repeat,
+    linear-gradient(#8b58ee, #7a45e2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 22px -14px rgba(122, 69, 226, 0.45);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-position 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+html[data-theme="4"] :is(.btn-primary, .btn-orange):hover {
+  background-position:
+    100% 100%,
+    0 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 14px 26px -14px rgba(190, 95, 160, 0.5);
 }
 .btn-secondary {
   background: transparent;
@@ -143,12 +491,126 @@ h3 {
 }
 .btn-orange {
   background: var(--orange);
-  color: #fff;
+  color: var(--on-accent);
 }
 .btn-orange:hover {
-  background: #e63a00;
+  background: color-mix(in srgb, var(--orange) 90%, #000);
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px -12px rgba(255, 64, 0, 0.55);
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--orange) 55%, transparent);
+}
+/* white button with a violet label, for dark cards such as the featured pricing plan */
+.btn-white {
+  background: #fff;
+  color: #7a45e2;
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+}
+.btn-white:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px -14px rgba(139, 88, 238, 0.7);
+}
+.btn-white:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+/* 4 only: plain white buttons on dark surfaces (the closing story card, Food & Safety, partners) */
+html[data-theme="4"] :is(.btn-story, .btn-white),
+html[data-theme="4"] :is(.btn-story, .btn-white):hover {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: none;
+}
+/* 4 only: the featured pricing plan keeps a violet label on its white button */
+html[data-theme="4"] #pricing .btn-white,
+html[data-theme="4"] #pricing .btn-white:hover { color: #7a45e2; }
+/* 4 only: the nav bar's demo button is outlined, so the hero's filled button leads */
+html[data-theme="4"] .btn-primary.btn-nav-demo {
+  color: #7a45e2;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(100deg, #8b58ee 20%, #d0709a 62%, #fba052) border-box;
+  box-shadow: none;
+}
+html[data-theme="4"] .btn-primary.btn-nav-demo:hover {
+  color: #6a35d8;
+  background:
+    linear-gradient(#fbf8ff, #fbf8ff) padding-box,
+    linear-gradient(100deg, #8b58ee 20%, #d0709a 62%, #fba052) border-box;
+  box-shadow: 0 10px 22px -14px rgba(122, 69, 226, 0.5);
+}
+
+/* 4 only: the outlined button wears the same gradient as a border */
+html[data-theme="4"] .btn-secondary {
+  border-color: transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(100deg, #8b58ee 20%, #d0709a 62%, #fba052) border-box;
+}
+html[data-theme="4"] .btn-secondary:hover {
+  border-color: transparent;
+  color: #7a45e2;
+  box-shadow: 0 10px 22px -14px rgba(122, 69, 226, 0.5);
+}
+/* 2 only: the filled button runs from light orange into violet through a soft rose,
+   so the two never meet as grey. Hovering slides the violet further in. The label is
+   dark, because white on light orange is hard to read. */
+html[data-theme="2"] :is(.btn-primary, .btn-orange):not(.btn-white, .btn-nav-demo) {
+  color: var(--ink);
+  background:
+    linear-gradient(100deg, #ffb25e 0%, #ff9a2a 30%, #ff9369 42%, #f89190 53%, #ee90ae 65%, #e290c9 77%, #d292e5 88%, #b896ff 100%) 0 0 / 118% 100%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 10px 22px -14px rgba(255, 138, 10, 0.55);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-position 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+html[data-theme="2"] :is(.btn-primary, .btn-orange):not(.btn-white, .btn-nav-demo):hover {
+  background-position: 100% 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 26px -14px rgba(232, 120, 120, 0.55);
+}
+/* 2 only: white buttons on dark cards carry the orange gradient in their label */
+html[data-theme="2"] .btn-white,
+html[data-theme="2"] .btn-white:hover {
+  color: #c25700;
+  background:
+    var(--warm-text) text,
+    linear-gradient(#fff, #fff) padding-box;
+  -webkit-text-fill-color: transparent;
+}
+/* 2 only: the nav bar's demo button is outlined in a pale orange, with the orange label */
+html[data-theme="2"] .btn-primary.btn-nav-demo {
+  color: #c25700;
+  border: 1.5px solid transparent;
+  background:
+    var(--warm-text) text,
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(100deg, #ffd2a1 0%, #ffbd7a 30%, #ffb695 42%, #fdb3ad 53%, #f6b1c2 65%, #eeb0d5 77%, #e1afea 88%, #cdb2ff 100%) border-box;
+  -webkit-text-fill-color: transparent;
+  box-shadow: none;
+}
+html[data-theme="2"] .btn-primary.btn-nav-demo:hover {
+  background:
+    var(--warm-text) text,
+    linear-gradient(#fffaf4, #fffaf4) padding-box,
+    linear-gradient(100deg, #ffc184 0%, #ffa94d 30%, #ff9f76 42%, #fa9a97 53%, #f097b1 65%, #e495ca 77%, #d394e5 88%, #b896ff 100%) border-box;
+  box-shadow: 0 10px 22px -14px rgba(255, 138, 10, 0.5);
+}
+/* 2 only: the outlined button wears the orange gradient as its border */
+html[data-theme="2"] .btn-secondary {
+  border-color: transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(100deg, #ffb25e 0%, #ff9a2a 30%, #ff9369 42%, #f89190 53%, #ee90ae 65%, #e290c9 77%, #d292e5 88%, #b896ff 100%) border-box;
+}
+html[data-theme="2"] .btn-secondary:hover {
+  border-color: transparent;
+  color: #c25700;
+  box-shadow: 0 10px 22px -14px rgba(255, 138, 10, 0.5);
 }
 .btn-outline-orange {
   background: transparent;
@@ -156,7 +618,7 @@ h3 {
   border: 1.5px solid var(--orange);
 }
 .btn-outline-orange:hover {
-  background: rgba(255, 64, 0, 0.08);
+  background: color-mix(in srgb, var(--orange) 8%, transparent);
   transform: translateY(-1px);
 }
 .btn-sm {
@@ -291,6 +753,37 @@ h3 {
   .lift:hover {
     transform: none;
   }
+}
+
+/* ---------------------------------------------------------------
+   GSAP hooks (components/motion)
+
+   Split headings stay hidden until their lines are ready to rise, and
+   whatever follows them waits for them. Without motion, both simply show.
+----------------------------------------------------------------*/
+@media (prefers-reduced-motion: no-preference) {
+  [data-split] {
+    visibility: hidden;
+  }
+  [data-split-follow] > * {
+    opacity: 0;
+  }
+}
+.split-line {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+/* pictures move on their own properties, leaving `transform` to hover zoom */
+:is([data-gsap~="image"], [data-gsap~="parallax"]) > img {
+  scale: calc(var(--img-scale, 1) * var(--img-zoom, 1));
+  translate: 0 var(--img-y, 0);
+}
+/* GSAP owns a magnetic button's position, so CSS stops animating it */
+.btn[data-magnetic] {
+  transition-property: background-color, background-position, color, border-color, box-shadow;
+}
+.btn[data-magnetic]:hover {
+  transform: none;
 }
 
 /* Image tiles */

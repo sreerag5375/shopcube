@@ -56,7 +56,7 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled || open
-          ? "bg-white/85 shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-md"
+          ? "bg-white/55 shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >

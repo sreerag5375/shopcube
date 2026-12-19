@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { useAccent } from "@/components/theme/themeStore";
 
 /** Draws a dark pill with an orange dot and the role name into a canvas texture. */
-function makeLabelTexture(text: string) {
+function makeLabelTexture(text: string, accent: string) {
   const scale = 2;
   const fontPx = 30 * scale;
   const padX = 22 * scale;
@@ -25,7 +26,7 @@ function makeLabelTexture(text: string) {
   ctx.roundRect(0, 0, w, h, h / 2);
   ctx.fill();
   // dot
-  ctx.fillStyle = "#ff4000";
+  ctx.fillStyle = accent;
   ctx.beginPath();
   ctx.arc(padX + dot / 2, h / 2, dot / 2, 0, Math.PI * 2);
   ctx.fill();
@@ -45,7 +46,8 @@ function makeLabelTexture(text: string) {
  * fades and scales in when `show` is true.
  */
 export function RoleLabel({ text, show, y = 1.9 }: { text: string; show: boolean; y?: number }) {
-  const { tex, aspect } = useMemo(() => makeLabelTexture(text), [text]);
+  const { path } = useAccent();
+  const { tex, aspect } = useMemo(() => makeLabelTexture(text, path), [text, path]);
   useEffect(() => () => tex.dispose(), [tex]);
   const sprite = useRef<THREE.Sprite>(null);
   const mat = useRef<THREE.SpriteMaterial>(null);

@@ -1,6 +1,7 @@
 "use client";
 
 import * as THREE from "three";
+import { useAccent } from "@/components/theme/themeStore";
 import { C } from "./palette";
 import { Box, Cyl, Ball, Plant, Tree, Person, Chair } from "./primitives";
 import { Bush } from "./Foliage";
@@ -52,6 +53,7 @@ export function ExtendedWorld() {
 }
 
 function CafeDetails() {
+  const accent = useAccent();
   return (
     <group>
       {/* pendant lights over the dining tables */}
@@ -103,7 +105,7 @@ function CafeDetails() {
       <LampPost position={[-9.6, 0, 12.2]} />
       {/* a hanging shop sign */}
       <Box size={[0.08, 0.5, 0.9]} position={[-4.4, 2.1, 7.6]} color={C.navy} />
-      <Box size={[0.1, 0.1, 0.1]} position={[-4.4, 2.05, 7.6]} color={C.orange} castShadow={false} />
+      <Box size={[0.1, 0.1, 0.1]} position={[-4.4, 2.05, 7.6]} color={accent.path} castShadow={false} />
       {/* customers waiting outside with a dog */}
       <Person position={[1.0, 0, 11.0]} rotation={Math.PI * 0.8} shirt={C.shirt[2]} skin={4} hair={2} />
       <Ball r={0.18} position={[1.7, 0.25, 11.2]} color="#8b6a4f" />
@@ -318,6 +320,7 @@ function Street() {
 
 /** The owner's small office across the street, open-topped like the café. */
 function Office() {
+  const accent = useAccent();
   const x = OFFICE.x;
   const z = OFFICE.z;
   return (
@@ -354,7 +357,7 @@ function Office() {
       <Box size={[6.6, 0.8, 0.3]} position={[0, 0.4, 3.65]} color={C.cream} />
       <Box size={[6.6, 1.4, 0.06]} position={[0, 1.5, 3.65]} color={C.glass} opacity={0.3} castShadow={false} />
       {/* small sign over the door */}
-      <Box size={[0.12, 0.5, 1.6]} position={[-3.4, 2.75, 0]} color={C.orange} />
+      <Box size={[0.12, 0.5, 1.6]} position={[-3.4, 2.75, 0]} color={accent.path} />
       {/* desk, chair, lamp, laptop stand, pin board */}
       <Box size={[2.2, 0.08, 1.0]} position={[0, 0.78, 0]} color={C.woodLight} />
       <Box size={[0.08, 0.76, 0.9]} position={[-1.0, 0.38, 0]} color={C.ink} />

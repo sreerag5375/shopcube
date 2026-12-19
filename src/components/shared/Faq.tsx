@@ -4,66 +4,31 @@ import { useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 
+/** The six questions and answers from shopcube.co.uk, in the live site's order. */
 const QA = [
   {
-    q: "What is ShopCube?",
-    a: "ShopCube is an all-in-one platform for independent hospitality businesses. It brings your POS till, your own ordering website, kitchen tickets and back office onto one shared system, so an order placed in any of them is the same order everywhere else.",
+    q: "Can ShopCube work on my existing POS hardware or Sunmi devices?",
+    a: "Yes. ShopCube is designed to run seamlessly on Sunmi touch screen POS terminals, standard Android tablets, iPads, and Windows tills. Thermal receipt printing supports 80mm network (LAN), Bluetooth, and Sunmi built-in printers.",
   },
   {
-    q: "What types of hospitality businesses can use ShopCube?",
-    a: "Restaurants, takeaways, cafés and coffee shops, bars and pubs, and businesses running more than one site. It is built for independent operators rather than large chains.",
+    q: "How does live menu & order sync work across POS and website?",
+    a: "ShopCube operates on a single real-time cloud database. When you edit a price, add a dish, or toggle an item out-of-stock on your admin dashboard, it instantly updates on your till screen and online ordering website in under one second.",
   },
   {
-    q: "Can I manage dine-in, takeaway and delivery orders?",
-    a: "Yes. Dine-in, takeaway, delivery and pre-orders are all taken from the same till screen, with table management and bill splitting when you are serving at table.",
+    q: "Does ShopCube charge per-order commission fees on web orders?",
+    a: "No. Unlike aggregators (Deliveroo/JustEat) that charge 20-30% commissions, ShopCube orders on your branded site are 100% commission-free. You only pay standard Stripe card processing fees.",
   },
   {
-    q: "Does ShopCube support online ordering?",
-    a: "Yes. You get your own ordering website, and orders placed on it arrive on the same till and the same kitchen screens as orders taken in person — no second system to watch.",
+    q: "Can diners order and pay directly from their table via QR codes?",
+    a: "Yes! Diners simply scan the table QR code on their smartphone camera — no app download required. They browse the menu, customise items, pay securely via Stripe/Apple Pay, and the order prints directly in the kitchen marked with their table number.",
   },
   {
-    q: "Can customers order using QR codes?",
-    a: "Yes. Diners scan the code on their table, browse your menu, order and pay from their own phone.",
+    q: "What is Food & Safety and how is it integrated with ShopCube?",
+    a: "Food & Safety is ShopCube’s digital food safety compliance module. It replaces paper logbooks with fast digital temperature checks for fridges, freezers, food cooking logs, HACCP checklists, and cleaning schedules — generating inspector-ready PDF reports on demand.",
   },
   {
-    q: "How do orders reach the kitchen?",
-    a: "As soon as an order is placed it is routed to the kitchen and split by station, so each section only sees the items it is responsible for.",
-  },
-  {
-    q: "Does ShopCube support kitchen display screens and ticket printers?",
-    a: "Both. Orders can land on a kitchen display system or print as kitchen order tickets, with multi-printer routing, station splitting and cooking status updates.",
-  },
-  {
-    q: "How do online payments work?",
-    a: "Orders from your website and from QR table ordering are paid by card through Stripe, and the payment stays attached to the order it belongs to, so your takings and your orders always agree.",
-  },
-  {
-    q: "Does ShopCube charge commission on orders?",
-    a: "No. ShopCube takes no commission on orders. Card payment processing fees are set by Stripe, not by ShopCube, and are charged separately.",
-  },
-  {
-    q: "Can I use my own domain for online ordering?",
-    a: "Yes. Your ordering site can be hosted on your own domain, for example orders.yourbusiness.com.",
-  },
-  {
-    q: "Does ShopCube support multiple locations?",
-    a: "Yes. One login covers every branch, staff permissions are set per site, and the revenue dashboard lets you switch between locations. A menu edit reaches every site and the ordering website.",
-  },
-  {
-    q: "What is Food & Safety?",
-    a: "Food & Safety is ShopCube's compliance app. It replaces paper logs with digital temperature logging for fridges, freezers, deliveries and cooking, daily opening and closing checks, and records you can pull up by date or report on across sites.",
-  },
-  {
-    q: "Is Food & Safety included in the standard plans?",
-    a: "No. Food & Safety is a separate ShopCube product with its own pricing, so it is not part of the Starter, Business or Growth plans.",
-  },
-  {
-    q: "What hardware is supported?",
-    a: "ShopCube runs on Sunmi touch screen POS terminals, standard Android tablets, iPads and Windows tills. Receipt printing works with 80mm network (LAN), Bluetooth and Sunmi built-in printers.",
-  },
-  {
-    q: "How do I get started?",
-    a: "Book a demo and the ShopCube team will go through your setup with you. Every plan includes a one-off setup fee covering menu setup and staff training.",
+    q: "Can I connect my own custom web domain?",
+    a: "Absolutely. You can point orders.yourbusiness.com or your custom domain straight to your ShopCube ordering store with full SSL encryption and branded logo styling.",
   },
 ];
 
@@ -72,8 +37,8 @@ function Plus({ open }: { open: boolean }) {
     <span
       className="grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors duration-300"
       style={{
-        background: open ? "var(--orange)" : "rgba(255,255,255,.09)",
-        color: open ? "#fff" : "rgba(255,255,255,.65)",
+        background: open ? "var(--faq-open, var(--orange))" : "rgba(255,255,255,.09)",
+        color: open ? "var(--faq-open-icon, var(--on-accent))" : "rgba(255,255,255,.65)",
       }}
     >
       <svg
@@ -94,14 +59,9 @@ function Plus({ open }: { open: boolean }) {
   );
 }
 
-/** How many questions show before the reader asks for the rest. */
-const VISIBLE = 4;
-
-/** One dark card, one open question at a time, the rest behind a see-all. */
+/** One dark card holding all six questions, one open at a time, then a line to the team. */
 export function Faq({ label = true, firstOpen = false }: { label?: boolean; firstOpen?: boolean }) {
   const [open, setOpen] = useState<number | null>(firstOpen ? 0 : null);
-  const [all, setAll] = useState(false);
-  const shown = all ? QA : QA.slice(0, VISIBLE);
 
   return (
     <section id="faq" className="py-20 md:py-28 lg:py-36">
@@ -110,7 +70,7 @@ export function Faq({ label = true, firstOpen = false }: { label?: boolean; firs
           eyebrow={label ? "FAQ" : undefined}
           title={
             <>
-              Everything you <span className="text-ink/45">need to know.</span>
+              Everything you need to know. <span className="text-ink/45">Answered clearly.</span>
             </>
           }
           align="center"
@@ -120,8 +80,7 @@ export function Faq({ label = true, firstOpen = false }: { label?: boolean; firs
         <Reveal className="mx-auto mt-14 max-w-[920px] lg:mt-16" delay={100}>
           <div className="rounded-[34px] bg-ink p-2.5 shadow-[0_44px_90px_-44px_rgba(0,0,0,.5)] lg:p-3">
             <ul className="reveal-group stagger-fast space-y-2">
-              {shown.map((item) => {
-                const i = QA.indexOf(item);
+              {QA.map((item, i) => {
                 const on = open === i;
                 return (
                   <li
@@ -155,34 +114,17 @@ export function Faq({ label = true, firstOpen = false }: { label?: boolean; firs
               })}
             </ul>
 
-            {/* the rest of the questions, opened from inside the card */}
-            <button
-              type="button"
-              onClick={() => {
-                setAll((v) => !v);
-                if (all) setOpen((o) => (o !== null && o >= VISIBLE ? null : o));
-              }}
-              aria-expanded={all}
-              className="group flex w-full items-center justify-center gap-2.5 py-5 text-[14px] font-medium text-white/80 transition-colors duration-300 hover:text-white"
-            >
-              {all ? "Show fewer" : `See all ${QA.length} questions`}
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden
-                className="transition-transform duration-500"
-                style={{ transform: all ? "rotate(180deg)" : "none" }}
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
           </div>
+
+          <p className="mt-8 text-center text-[15px] text-muted">
+            Have a question not listed here?{" "}
+            <a
+              href="https://www.shopcube.co.uk/contact"
+              className="font-medium text-ink underline decoration-ink/25 underline-offset-4 transition-colors duration-300 hover:decoration-ink"
+            >
+              Talk to our team.
+            </a>
+          </p>
         </Reveal>
       </div>
     </section>
