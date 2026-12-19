@@ -1,83 +1,59 @@
 "use client";
 
 import Image from "next/image";
-
-const SC = "https://www.shopcube.co.uk";
+import Link from "next/link";
+import { CONTACT_EMAIL, FOOD_SAFETY_URL, HARDWARE, PRODUCTS, STORY_URL, productHref } from "@/lib/site";
 
 const GROUPS: { title: string; links: { label: string; href: string }[] }[] = [
   {
-    title: "Platform",
-    links: [
-      { label: "POS", href: `${SC}/products/pos` },
-      { label: "Online ordering", href: `${SC}/products/website` },
-      { label: "Payments", href: `${SC}/products/payments` },
-      { label: "Kitchen management", href: "#products" },
-      { label: "Hardware", href: `${SC}/hardware` },
-    ],
-  },
-  {
-    title: "Solutions",
-    links: [
-      { label: "Restaurants", href: "#platform" },
-      { label: "Takeaways", href: "#platform" },
-      { label: "Caf\u00e9s", href: "#platform" },
-      { label: "Bars and pubs", href: "#platform" },
-      { label: "Multi-location", href: "#platform" },
-    ],
-  },
-  {
     title: "Products",
+    links: PRODUCTS.slice(0, 5).map((p) => ({ label: p.name, href: productHref(p.slug) })),
+  },
+  {
+    title: "More products",
+    links: PRODUCTS.slice(5).map((p) => ({ label: p.name, href: productHref(p.slug) })),
+  },
+  {
+    title: "Hardware",
     links: [
-      { label: "Customer directory", href: `${SC}/products/customer-directory` },
-      { label: "Loyalty", href: `${SC}/products/loyalty` },
-      { label: "Marketing", href: `${SC}/products/marketing` },
-      { label: "Gift cards", href: "#features" },
-      { label: "Food & Safety", href: `${SC}/tempcheck` },
+      { label: "All hardware", href: "/hardware" },
+      ...HARDWARE.filter((c) => ["handheld", "kitchen-display", "desktop", "kiosk"].includes(c.id)).map((c) => ({
+        label: c.name,
+        href: `/hardware#${c.id}`,
+      })),
     ],
   },
   {
-    title: "Resources",
+    title: "Partners",
     links: [
-      { label: "FAQs", href: "#faq" },
-      { label: "How-to guides", href: `${SC}/how-to` },
-      { label: "Pricing", href: "#pricing" },
-      { label: "Contact", href: `${SC}/contact` },
+      { label: "Partner network", href: "/partners" },
+      { label: "Consultants", href: "/partners/consultants" },
+      { label: "Vendors & suppliers", href: "/partners/vendors" },
+      { label: "Food & Safety", href: FOOD_SAFETY_URL },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About us", href: `${SC}/story` },
-      { label: "Partner network", href: `${SC}/partners` },
-      { label: "Services", href: `${SC}/services` },
-      { label: "Contact us", href: `${SC}/contact` },
+      { label: "Services", href: "/services" },
+      { label: "Pricing", href: "/#pricing" },
+      { label: "How-to", href: "/how-to" },
+      { label: "Our story", href: STORY_URL },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];
 
-function XIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M18.9 2H22l-7.3 8.4L23 22h-6.8l-5.3-6.9L4.8 22H1.7l7.8-8.9L0 2h6.9l4.8 6.3L18.9 2Zm-1.2 18h1.9L6.4 3.9H4.4L17.7 20Z" />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3h.1a3.2 3.2 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6V19Z" />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
-    </svg>
+/** Internal pages use client navigation; the few pages still on shopcube.co.uk open as plain links. */
+function FooterLink({ href, children, className }: { href: string; children: React.ReactNode; className: string }) {
+  return href.startsWith("http") ? (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
   );
 }
 
@@ -89,7 +65,7 @@ function PhoneIcon() {
   );
 }
 
-/** Black footer: full logo, five link groups and a bottom bar. */
+/** Black footer: full logo, five link groups to the site's pages and a bottom bar. */
 export function Footer() {
   return (
     <footer className="bg-black text-white">
@@ -102,16 +78,16 @@ export function Footer() {
           className="h-[51px] w-auto"
         />
 
-        <div className="reveal-group mt-14 grid gap-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-5 lg:gap-8">
+        <div className="reveal-group mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:mt-16 lg:grid-cols-5 lg:gap-8">
           {GROUPS.map((g) => (
             <div key={g.title}>
               <p className="text-[14px] font-medium text-white">{g.title}</p>
               <ul className="mt-4 space-y-3">
                 {g.links.map((l) => (
                   <li key={`${g.title}-${l.label}`}>
-                    <a href={l.href} className="text-[14px] text-white/60 transition-colors hover:text-white">
+                    <FooterLink href={l.href} className="text-[14px] text-white/60 transition-colors hover:text-white">
                       {l.label}
-                    </a>
+                    </FooterLink>
                   </li>
                 ))}
               </ul>
@@ -121,21 +97,17 @@ export function Footer() {
       </div>
       <div className="container-x">
         <div className="flex flex-col gap-5 border-t border-white/12 py-8 text-[13.5px] text-white/55 sm:flex-row sm:items-center sm:justify-between lg:border-x lg:px-7 lg:py-10">
-          <p>© {new Date().getFullYear()} ShopCube.</p>
+          <p>
+            © {new Date().getFullYear()} ShopCube Ltd. All rights reserved.{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-white/75 transition-colors hover:text-white">
+              {CONTACT_EMAIL}
+            </a>
+          </p>
           <div className="flex items-center gap-5">
-            <a href="#" aria-label="ShopCube on X" className="text-white/80 transition-colors hover:text-orange">
-              <XIcon />
-            </a>
-            <a href="#" aria-label="ShopCube on LinkedIn" className="text-white/80 transition-colors hover:text-orange">
-              <LinkedInIcon />
-            </a>
-            <a href="#" aria-label="ShopCube on Instagram" className="text-white/80 transition-colors hover:text-orange">
-              <InstagramIcon />
-            </a>
-            <a href="https://www.shopcube.co.uk/contact" aria-label="Talk to ShopCube" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-2 text-[13px] text-white/80 transition-colors hover:border-orange hover:text-orange">
+            <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-2 text-[13px] text-white/80 transition-colors hover:border-orange hover:text-orange">
               <PhoneIcon />
               Talk to us
-            </a>
+            </Link>
             <Image
               src="/images/shopcube-mark.png"
               alt=""
