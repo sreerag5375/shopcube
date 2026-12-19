@@ -1,7 +1,7 @@
 "use client";
 
 import * as THREE from "three";
-import { useAccent } from "@/components/theme/themeStore";
+import { ACCENT } from "@/components/theme/accent";
 import { C } from "./palette";
 import { LeafyPlant, LeafyTree } from "./Foliage";
 
@@ -214,7 +214,7 @@ export function Handheld({
   position?: V3;
   size?: V3;
 }) {
-  const accent = useAccent();
+  const accent = ACCENT;
   return (
     <group position={position} rotation={[-0.6, 0, 0]}>
       <mesh castShadow>

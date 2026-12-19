@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { useAccent } from "@/components/theme/themeStore";
+import { ACCENT } from "@/components/theme/accent";
 import { C } from "./palette";
 
 type V3 = [number, number, number];
@@ -33,7 +33,7 @@ export function Screen({
   chart?: boolean;
   getActive: () => number;
 }) {
-  const accent = useAccent();
+  const accent = ACCENT;
   const rows = useMemo(
     () =>
       Array.from({ length: bars }, (_, i) => {

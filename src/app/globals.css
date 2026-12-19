@@ -62,12 +62,12 @@
 }
 
 /* ---------------------------------------------------------------
-   Colour variants, matched to the logo (violet #7b22ff, orange #ff8a0a).
-   Variant 1 is the :root palette above. Each one only changes colours.
+   The site's colours: the :root palette above, with the logo's orange
+   and violet (#ff8a0a, #7b22ff) layered on through html[data-theme="2"].
 ----------------------------------------------------------------*/
 
-/* 2 to 4: violet and orange on the product screens */
-html:is([data-theme="2"], [data-theme="4"]) {
+/* violet and orange on the product screens */
+html[data-theme="2"] {
   --card-line-1: #8d62ee;
   --card-line-2: #d97fae;
   --card-line-3: #ff9a3d;
@@ -83,12 +83,6 @@ html:is([data-theme="2"], [data-theme="4"]) {
   --app-tint-1: #efe7fd;
   --app-tint-2: #ffeedb;
   --app-tint-4: #e6f3ee;
-}
-html[data-theme="4"] {
-  --app-bg: #faf9fc;
-  --app-chip: #f6f4fa;
-  --app-tint-3: #eceaf2;
-  --app-bezel: #14101f;
 }
 
 /* 2: the logo's orange as the accent, violet buttons, neutrals as before */
@@ -146,185 +140,6 @@ html[data-theme="2"] {
 /* 2: flat orange shapes in these sections pick up the gradient */
 html[data-theme="2"] :is(#customers, #management, #food-safety, #how-it-works) .bg-orange {
   background-image: var(--warm-fill);
-}
-
-/* 4: violet leads on light, the logo's orange leads on dark */
-html[data-theme="4"] {
-  --ink: #1a1233;
-  --muted: #696380;
-  --surface: #f3effc;
-  --surface-warm: #ebe5f8;
-  --color-black: #0d0820;
-  --panel: #181030;
-  --raised: #2b2149;
-  --btn: #7b22ff;
-  --btn-hover: #6412e0;
-}
-html[data-theme="4"],
-html[data-theme="4"] :is(.bg-white, .bg-canvas, .bg-surface, .bg-surface-warm) {
-  --orange: #7b22ff;
-  --accent-text: #7b22ff;
-  --accent-soft: #a56bff;
-  --on-accent: #ffffff;
-}
-html[data-theme="4"] :is(.bg-ink, .bg-black) {
-  --orange: #ff8a0a;
-  --accent-text: #ff8a0a;
-  --accent-soft: #ffb54a;
-  --on-accent: #1a1233;
-}
-
-/* 4: quiet aubergine darks, with the violet and orange blended on top */
-html[data-theme="4"] {
-  --ink: #1f182c;
-  --color-black: #130e1c;
-  --panel: #1d172a;
-  --raised: #322941;
-  --badge: linear-gradient(100deg, #ffb469, #c7a2ff); /* light orange to light violet */
-  --on-badge: var(--ink);
-  --faq-open: #ffffff;
-  --faq-open-icon: var(--ink);
-  --surface-warm: #f1edf9;
-
-  /* the product screens use the softer violet too */
-  --app-main: #8d62ee;
-  --app-second: #8d62ee;
-  --app-hero: linear-gradient(120deg, #2a1d52 0%, #54399c 58%, #8d62ee 115%);
-
-  /* small step markers: a light, even blend that takes a dark label */
-  --step: linear-gradient(135deg, #c3adff 0%, #f0b3d2 50%, #ffbf85 100%);
-  --on-step: var(--ink);
-
-  /* violet lit by a little orange, orange lit by a little violet, black lit by both */
-  --tile-main: radial-gradient(110% 120% at 108% 112%, #ffb26b 0%, #ee8f86 24%, rgba(190, 100, 190, 0.7) 46%, transparent 72%), linear-gradient(#8b58ee, #7a45e2);
-  --tile-accent: radial-gradient(110% 120% at 108% 112%, #c3a2ff 0%, rgba(226, 160, 196, 0.85) 32%, transparent 66%), linear-gradient(#ffa64a, #fb9433);
-  --tile-dark: radial-gradient(120% 120% at 110% 115%, rgba(255, 166, 92, 0.6) 0%, rgba(139, 88, 238, 0.5) 34%, transparent 70%), linear-gradient(var(--raised), var(--ink));
-  --fill-line: linear-gradient(90deg, #b095ff, #ec9fc6 50%, #ffae68);
-}
-/* 4: the business dashboard is warm throughout */
-html[data-theme="4"] #management {
-  --surface: #faf5ef;
-  --surface-warm: #ffffff;
-}
-html[data-theme="4"] #management,
-html[data-theme="4"] #management :is(.bg-white, .bg-canvas, .bg-surface, .bg-surface-warm) {
-  --orange: #ff8a0a;
-  --accent-text: #b85a00;
-  --accent-soft: #ffb54a;
-}
-
-/* 4: the customer's phone is warm: light orange melting into a touch of violet,
-   with dark labels. The id keeps it ahead of the light-section violet below. */
-html[data-theme="4"] #customers [role="img"],
-html[data-theme="4"] #customers [role="img"] * {
-  --orange: #f7923c;
-  --accent-text: #c2650f;
-  --on-accent: var(--ink);
-  --surface-warm: #fbf3ea;
-}
-html[data-theme="4"] #customers [role="img"] .bg-orange {
-  background-image: linear-gradient(120deg, #ffb066 0%, #ffa27a 48%, #f4adc4 80%, #d4bcff 108%);
-}
-
-/* 4: flat violet on light areas is softer than the logo's, which is very strong in
-   large patches. Small text stays a step darker so it is easy to read. */
-html[data-theme="4"],
-html[data-theme="4"] :is(.bg-white, .bg-canvas, .bg-surface, .bg-surface-warm) {
-  --orange: #8d62ee;
-  --accent-text: #774ddb;
-  --accent-soft: #b79bff;
-}
-
-/* 4 only: soft orange and violet glows that slowly breathe behind the light sections */
-@keyframes breathe {
-  from {
-    opacity: 0.55;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-}
-.theme-glow {
-  display: none;
-}
-html[data-theme="4"] {
-  --glow-warm: radial-gradient(closest-side, rgba(255, 138, 10, 0.26), rgba(255, 138, 10, 0.08) 50%, transparent);
-  --glow-cool: radial-gradient(closest-side, rgba(178, 132, 255, 0.17), rgba(178, 132, 255, 0.055) 50%, transparent);
-  /* a pale tint, so the violet stays an accent */
-  --surface: #f8f6fb;
-  /* the sky matches the ground haze, so the horizon never shows as a hard edge */
-  --hero-sky: linear-gradient(#f1eee8, #f4f1ec 45%, #fafafa);
-}
-html[data-theme="4"] :is(#how-it-works, #management, #roles, #pricing, #faq) {
-  position: relative;
-}
-html[data-theme="4"] :is(#how-it-works, #management, #roles, #features > div, #pricing, #faq, #products > div) {
-  isolation: isolate;
-  overflow: clip;
-}
-html[data-theme="4"] :is(#how-it-works, #management, #roles, #features > div, #pricing, #faq, #products > div)::before,
-html[data-theme="4"] :is(#how-it-works, #management, #roles, #features > div, #pricing, #faq, #products > div)::after,
-html[data-theme="4"] .theme-glow {
-  content: "";
-  display: block;
-  position: absolute;
-  z-index: -1;
-  width: min(48vw, 680px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  pointer-events: none;
-  animation: breathe 8s ease-in-out infinite alternate;
-}
-html[data-theme="4"] :is(#how-it-works, #management, #roles, #features > div, #pricing, #faq, #products > div)::before,
-html[data-theme="4"] .theme-glow {
-  top: -24%;
-  left: -16%;
-  background: var(--glow-warm);
-}
-html[data-theme="4"] :is(#how-it-works, #management, #roles, #features > div, #pricing, #faq, #products > div)::after {
-  right: -16%;
-  bottom: -24%;
-  background: var(--glow-cool);
-  animation-delay: -4s;
-}
-/* the violet glow appears in a few places only; elsewhere the orange stands alone */
-html[data-theme="4"] :is(#management, #roles, #products > div, #pricing, #faq)::after {
-  content: none;
-}
-/* below the pinned layout the products glows hang off the section itself */
-html[data-theme="4"] #products {
-  overflow: clip;
-}
-/* every other section swaps sides, so the colours seem to drift down the page */
-html[data-theme="4"] :is(#products > div, #features > div, #faq)::before {
-  left: auto;
-  right: -16%;
-}
-html[data-theme="4"] :is(#products > div, #features > div, #faq)::after {
-  right: auto;
-  left: -16%;
-}
-html[data-theme="4"] .theme-glow {
-  z-index: auto;
-  top: -30%;
-  left: -18%;
-}
-/* the violet sits over the scene as a soft light instead of colouring the sky */
-html[data-theme="4"] .theme-glow-cool {
-  top: -34%;
-  left: auto;
-  right: -14%;
-  background: var(--glow-cool);
-  animation-delay: -4s;
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-theme="4"] :is(section, #products > div)::before,
-  html[data-theme="4"] :is(section, #products > div)::after,
-  html[data-theme="4"] .theme-glow {
-    animation: none;
-  }
 }
 
 /* feature cards fanned along an arc */
@@ -450,36 +265,6 @@ h3 {
   transform: translateY(-1px);
   box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
 }
-/* a black button would vanish on the dark nav bar; the violet ones stand out as they are */
-html:is(:not([data-theme]), [data-theme="1"]) .btn-on-dark,
-html:is(:not([data-theme]), [data-theme="1"]) .btn-on-dark:hover {
-  background: #fff;
-  color: var(--ink);
-}
-/* 4 only: the logo's violet, lit by its orange from the bottom right corner. The
-   two meet through a soft rose, because mixed directly they turn grey. The label
-   sits on the violet, so white stays readable. Hovering brings the light up. */
-html[data-theme="4"] :is(.btn-primary, .btn-orange) {
-  color: #fff;
-  background:
-    radial-gradient(120% 180% at 100% 120%, #ffb26b 0%, #f7936a 24%, rgba(212, 104, 158, 0.8) 47%, transparent 74%) 35% 35% / 112% 118% no-repeat,
-    linear-gradient(#8b58ee, #7a45e2);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 10px 22px -14px rgba(122, 69, 226, 0.45);
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-position 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.35s ease;
-}
-html[data-theme="4"] :is(.btn-primary, .btn-orange):hover {
-  background-position:
-    100% 100%,
-    0 0;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 14px 26px -14px rgba(190, 95, 160, 0.5);
-}
 .btn-secondary {
   background: transparent;
   color: var(--ink);
@@ -512,45 +297,6 @@ html[data-theme="4"] :is(.btn-primary, .btn-orange):hover {
 .btn-white:focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 3px;
-}
-/* 4 only: plain white buttons on dark surfaces (the closing story card, Food & Safety, partners) */
-html[data-theme="4"] :is(.btn-story, .btn-white),
-html[data-theme="4"] :is(.btn-story, .btn-white):hover {
-  background: #fff;
-  color: var(--ink);
-  box-shadow: none;
-}
-/* 4 only: the featured pricing plan keeps a violet label on its white button */
-html[data-theme="4"] #pricing .btn-white,
-html[data-theme="4"] #pricing .btn-white:hover { color: #7a45e2; }
-/* 4 only: the nav bar's demo button is outlined, so the hero's filled button leads */
-html[data-theme="4"] .btn-primary.btn-nav-demo {
-  color: #7a45e2;
-  border: 1.5px solid transparent;
-  background:
-    linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(100deg, #8b58ee 20%, #d0709a 62%, #fba052) border-box;
-  box-shadow: none;
-}
-html[data-theme="4"] .btn-primary.btn-nav-demo:hover {
-  color: #6a35d8;
-  background:
-    linear-gradient(#fbf8ff, #fbf8ff) padding-box,
-    linear-gradient(100deg, #8b58ee 20%, #d0709a 62%, #fba052) border-box;
-  box-shadow: 0 10px 22px -14px rgba(122, 69, 226, 0.5);
-}
-
-/* 4 only: the outlined button wears the same gradient as a border */
-html[data-theme="4"] .btn-secondary {
-  border-color: transparent;
-  background:
-    linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(100deg, #8b58ee 20%, #d0709a 62%, #fba052) border-box;
-}
-html[data-theme="4"] .btn-secondary:hover {
-  border-color: transparent;
-  color: #7a45e2;
-  box-shadow: 0 10px 22px -14px rgba(122, 69, 226, 0.5);
 }
 /* 2 only: the filled button runs from light orange into violet through a soft rose,
    so the two never meet as grey. Hovering slides the violet further in. The label is
@@ -738,7 +484,6 @@ html[data-theme="2"] .btn-secondary:hover {
   transform: translateY(-5px);
   box-shadow: 0 28px 54px -32px rgba(0, 0, 0, 0.4);
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,

@@ -1,14 +1,14 @@
 "use client";
 
 import * as THREE from "three";
-import { useAccent } from "@/components/theme/themeStore";
+import { ACCENT } from "@/components/theme/accent";
 import { C } from "./palette";
 import { Box, Cyl, Ball, Table, Chair, Plant, Tree, Umbrella, Person } from "./primitives";
 import { ExtendedWorld, Lounge } from "./Extended";
 
 /** Static environment: ground, building shell, furniture and seated guests. */
 export function Building() {
-  const accent = useAccent();
+  const accent = ACCENT;
   return (
     <group>
       {/* ---------- Ground ---------- */}

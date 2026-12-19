@@ -1,7 +1,7 @@
 "use client";
 
 import * as THREE from "three";
-import { useAccent } from "@/components/theme/themeStore";
+import { ACCENT } from "@/components/theme/accent";
 import { C } from "./palette";
 import { Box, Cyl, Ball, Plant, Tree, Person, Chair } from "./primitives";
 import { Bush } from "./Foliage";
@@ -53,7 +53,7 @@ export function ExtendedWorld() {
 }
 
 function CafeDetails() {
-  const accent = useAccent();
+  const accent = ACCENT;
   return (
     <group>
       {/* pendant lights over the dining tables */}
@@ -320,7 +320,7 @@ function Street() {
 
 /** The owner's small office across the street, open-topped like the café. */
 function Office() {
-  const accent = useAccent();
+  const accent = ACCENT;
   const x = OFFICE.x;
   const z = OFFICE.z;
   return (

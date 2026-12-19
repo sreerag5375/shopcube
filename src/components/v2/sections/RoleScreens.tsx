@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { useTheme } from "@/components/theme/themeStore";
 import { AdminScreen, KitchenScreen, TillScreen } from "./ProductScreens";
 
 const SCREENS = [
@@ -65,7 +64,6 @@ const EASE = "duration-[1200ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:tr
  * turns the wheel until that role's screen is at the front.
  */
 export function RoleScreens() {
-  const theme = useTheme();
   // `turn` only ever grows, so the wheel always travels the same way round
   const [{ role, turn }, setState] = useState({ role: 0, turn: 0 });
 
@@ -91,7 +89,7 @@ export function RoleScreens() {
   const front = ROLES[role].screen;
 
   return (
-    <section id="roles" className={`relative overflow-clip py-28 lg:py-36 ${theme === "1" || theme === "2" ? "bg-white" : "bg-surface"}`}>
+    <section id="roles" className="relative overflow-clip bg-white py-28 lg:py-36">
       <div className="container-x">
         <SectionHeading
           title={

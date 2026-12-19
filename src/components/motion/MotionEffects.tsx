@@ -1,6 +1,5 @@
 "use client";
 
-import { useTheme } from "@/components/theme/themeStore";
 import { DUR, EASE, MQ, ScrollTrigger, gsap, useGSAP } from "@/lib/motion";
 
 /**
@@ -16,9 +15,6 @@ import { DUR, EASE, MQ, ScrollTrigger, gsap, useGSAP } from "@/lib/motion";
  * custom properties), so its own hover zoom on `transform` keeps working.
  */
 export function MotionEffects() {
-  // sections change markup between colour variants, so effects are rebuilt then
-  const theme = useTheme();
-
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -79,7 +75,7 @@ export function MotionEffects() {
 
       return () => mm.revert();
     },
-    { dependencies: [theme], revertOnUpdate: true },
+    { revertOnUpdate: true },
   );
 
   // A refresh opens on the hero. The browser would otherwise restore the old

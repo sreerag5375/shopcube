@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { buildPath, type WorldLayout } from "./layout";
 import { story, within } from "./storyState";
 import { smoothstep } from "../progressStore";
-import { useAccent } from "@/components/theme/themeStore";
+import { ACCENT } from "@/components/theme/accent";
 
 const DOTS = 520;
 const _m = new THREE.Matrix4();
@@ -22,7 +22,7 @@ const HUB_STAGE = 6;
  * every part of the business become the only connector on screen.
  */
 export function Pathway({ world }: { world: WorldLayout }) {
-  const accent = useAccent();
+  const accent = ACCENT;
   const { curve, stageEnd } = useMemo(() => buildPath(world), [world]);
   const dots = useRef<THREE.InstancedMesh>(null);
   const head = useRef<THREE.Mesh>(null);

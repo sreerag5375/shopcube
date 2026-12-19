@@ -2,10 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { useTheme, type ThemeId } from "@/components/theme/themeStore";
-import { SectionSwitch } from "@/components/shared/variants/SectionSwitch";
-import { useSectionVariant } from "@/components/shared/variants/sectionVariantStore";
-import { FeatureCard, FeatureLineGradient, type Tone } from "./FeatureCard";
+import { FeatureCard, type Tone } from "./FeatureCard";
 
 const S = {
   fill: "none",
@@ -162,18 +159,14 @@ const GROUPS = [
 ];
 
 const ALL = GROUPS.flatMap((g) => g.items);
-/** Card colours for the fan, from each colour variant's own palette. */
-const TONES: Record<ThemeId, Tone[]> = {
-  "1": [{ bg: "#ff4000", dark: true }, { bg: "#ffffff", dark: false, border: true }, { bg: "#1c1c1c", dark: true }, { bg: "#ecebe8", dark: false }, { bg: "#ffd9cc", dark: false }],
-  "2": [{ bg: "#7b22ff", dark: true }, { bg: "#ffffff", dark: false, border: true }, { bg: "#ff8a0a", dark: false }, { bg: "var(--ink)", dark: true }, { bg: "#ffe7cb", dark: false }],
-  "4": [
-    { bg: "var(--tile-main)", flat: "#8d62ee", dark: true },
-    { bg: "#ffffff", dark: false, border: true },
-    { bg: "var(--tile-accent)", flat: "#ffa64a", dark: false },
-    { bg: "var(--tile-dark)", flat: "var(--ink)", dark: true },
-    { bg: "linear-gradient(150deg, #efe6ff 30%, #ffe9d6)", flat: "#ece4fb", dark: false },
-  ],
-};
+/** Card colours for the fan, in order. */
+const TONES: Tone[] = [
+  { bg: "#7b22ff", dark: true },
+  { bg: "#ffffff", dark: false, border: true },
+  { bg: "#ff8a0a", dark: false },
+  { bg: "var(--ink)", dark: true },
+  { bg: "#ffe7cb", dark: false },
+];
 
 /**
  * The features as one row of cards on an arc: the middle card stands upright
@@ -182,10 +175,6 @@ const TONES: Record<ThemeId, Tone[]> = {
  * the page carries on down.
  */
 export function Standard() {
-  const theme = useTheme();
-  // variant 4 settled on design A and variant 2 on design C; variant 1 still offers all three
-  const picked = useSectionVariant("feature-design");
-  const design = theme === "4" ? "a" : theme === "2" ? "c" : picked;
   const track = useRef<HTMLElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLUListElement>(null);
@@ -257,16 +246,11 @@ export function Standard() {
       window.removeEventListener("resize", layout);
       still.removeEventListener("change", layout);
     };
-    // the designs differ in width, so the row is measured again when one is picked
-  }, [design]);
+  }, []);
 
   return (
-    <section id="features" ref={track} className={`relative ${theme === "1" || theme === "2" ? "bg-white" : "bg-surface"}`}>
+    <section id="features" ref={track} className="relative bg-white">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-[72px] motion-reduce:static motion-reduce:h-auto motion-reduce:py-28">
-        {/* below the nav bar */}
-        <div className="absolute inset-x-0 top-[60px] z-10">
-          {theme === "1" && <SectionSwitch id="feature-design" count={3} />}
-        </div>
         <div className="container-x">
           <SectionHeading
             align="center"
@@ -281,11 +265,10 @@ export function Standard() {
 
         <div className="mt-[clamp(20px,5svh,56px)]">
           {/* the row overflows on purpose: cards slide in from, and out past, the screen edges */}
-          <FeatureLineGradient />
           <div ref={wrap} className="motion-reduce:overflow-x-auto">
             <ul ref={strip} className="flex w-max gap-9 pb-[clamp(72px,12svh,104px)] pt-[clamp(24px,4svh,40px)] will-change-transform">
               {ALL.map((it, i) => (
-                <FeatureCard key={it.title} item={it} tone={TONES[theme][i % 5]} index={i} design={design} />
+                <FeatureCard key={it.title} item={it} tone={TONES[i % 5]} index={i} />
               ))}
             </ul>
           </div>

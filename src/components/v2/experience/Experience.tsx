@@ -109,7 +109,7 @@ export function Experience() {
         <div
           className="absolute inset-0"
           style={{
-            background: "var(--hero-sky, radial-gradient(120% 90% at 70% 10%, #dbe8f4 0%, #f3efe7 48%, #fafafa 100%))",
+            background: "radial-gradient(120% 90% at 70% 10%, #dbe8f4 0%, #f3efe7 48%, #fafafa 100%)",
           }}
         />
         <div className="absolute inset-0 fade-in">
@@ -137,9 +137,6 @@ export function Experience() {
         {/* Mobile scrim for readability */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-[#fafafa] via-[#fafafa]/80 to-transparent lg:hidden" />
 
-        {/* a breathing glow behind the copy, shown by the fourth colour variant only */}
-        <div className="theme-glow" aria-hidden />
-        <div className="theme-glow theme-glow-cool" aria-hidden />
 
         {/* ---------- Hero callouts: what you are looking at ---------- */}
         <div ref={calloutRef} className="pointer-events-none absolute inset-0 z-20 hidden xl:block">

@@ -1,7 +1,6 @@
 import { DesktopOnly } from "@/components/review/DesktopOnly";
 import { MotionRoot } from "@/components/ui/MotionRoot";
 import { MotionEffects } from "@/components/motion/MotionEffects";
-import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
 import { SiteV2 } from "@/components/v2/SiteV2";
 
 /**
@@ -15,7 +14,6 @@ export default function Home() {
       <MotionRoot />
       <MotionEffects />
       <SiteV2 />
-      <ThemeSwitch />
     </DesktopOnly>
   );
 }
