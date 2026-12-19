@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // 95 is for the large café illustration, where the default compression shows
+    qualities: [75, 95],
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
   transpilePackages: ["three"],
