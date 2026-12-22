@@ -30,11 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         {/* client review and feedback widget, for the design and build phase */}
-        <script
-          defer
-          src="https://website-feedback-eight.vercel.app/embed.js"
-          data-review-host="https://website-feedback-eight.vercel.app, http://localhost:*"
-        />
+        <script defer src="https://website-feedback-eight.vercel.app/embed.js" />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
