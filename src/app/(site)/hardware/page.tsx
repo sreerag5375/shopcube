@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaPanel, Heading } from "@/components/site/blocks";
-import { HARDWARE, HARDWARE_INTRO, type Device } from "@/lib/site";
+import { HARDWARE, HARDWARE_INTRO, SHOW_PRICING, type Device } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Hardware | ShopCube",
@@ -99,9 +99,11 @@ export default function HardwarePage() {
             >
               Talk to us about hardware
             </Link>
-            <Link href="/#pricing" className="btn btn-secondary">
-              See software pricing
-            </Link>
+            {SHOW_PRICING && (
+              <Link href="/#pricing" className="btn btn-secondary">
+                See software pricing
+              </Link>
+            )}
           </>
         }
         visual={

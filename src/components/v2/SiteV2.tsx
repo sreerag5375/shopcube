@@ -10,6 +10,7 @@ import { FoodSafety } from "@/components/shared/FoodSafety";
 import { Standard } from "@/components/v2/sections/Standard";
 import { Partners } from "@/components/v2/sections/Partners";
 import { Pricing } from "@/components/v2/sections/Pricing";
+import { SHOW_PRICING } from "@/lib/site";
 import { Faq } from "@/components/shared/Faq";
 import { FinalCta } from "@/components/v2/sections/FinalCta";
 import { Footer } from "@/components/v2/sections/Footer";
@@ -30,7 +31,7 @@ export function SiteV2() {
         <FoodSafety label={false} />
         <Standard />
         <Partners />
-        <Pricing />
+        {SHOW_PRICING && <Pricing />}
         <Faq label={false} />
         <FinalCta />
       </main>

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/site/ContactForm";
 import { EmailLine } from "@/components/site/blocks";
+import { SHOW_PRICING } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us | ShopCube",
@@ -53,18 +54,22 @@ export default function ContactPage() {
             <EmailLine />
             <p className="text-[15px] text-muted">
               Not sure where to start?{" "}
-              <Link
-                href="/#pricing"
-                className="font-medium text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
-              >
-                Check pricing
-              </Link>{" "}
-              or{" "}
+              {SHOW_PRICING && (
+                <>
+                  <Link
+                    href="/#pricing"
+                    className="font-medium text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+                  >
+                    Check pricing
+                  </Link>{" "}
+                  or{" "}
+                </>
+              )}
               <Link
                 href="/services#setup"
                 className="font-medium text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
               >
-                see what&apos;s included with setup
+                {SHOW_PRICING ? "see" : "See"} what&apos;s included with setup
               </Link>
               .
             </p>

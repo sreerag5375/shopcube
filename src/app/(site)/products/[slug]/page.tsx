@@ -16,7 +16,7 @@ import {
   AdminScreen,
   TillScreen,
 } from "@/components/v2/sections/ProductScreens";
-import { PRODUCTS, productHref, type Product } from "@/lib/site";
+import { PRODUCTS, SHOW_PRICING, productHref, type Product } from "@/lib/site";
 
 /** Only the ten products exist; any other slug is a 404. */
 export const dynamicParams = false;
@@ -85,9 +85,11 @@ export default async function ProductPage({
             <Link href="/contact" data-magnetic className="btn btn-primary">
               Get a demo
             </Link>
-            <Link href="/#pricing" className="btn btn-secondary">
-              View pricing
-            </Link>
+            {SHOW_PRICING && (
+              <Link href="/#pricing" className="btn btn-secondary">
+                View pricing
+              </Link>
+            )}
           </>
         }
         visual={
@@ -134,7 +136,7 @@ export default async function ProductPage({
       <CtaPanel
         title={`See ${p.name} running in ShopCube.`}
         text={`${p.name} isn't a bolt-on — it's part of one synced platform with your till, your ordering site, and your back office. Get in touch and we'll walk you through it.`}
-        secondary={{ href: "/#pricing", label: "View pricing" }}
+        secondary={SHOW_PRICING ? { href: "/#pricing", label: "View pricing" } : undefined}
       />
 
       <section className="bg-canvas pb-24 lg:pb-32">

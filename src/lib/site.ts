@@ -4,6 +4,12 @@
  * UK spelling. Pages read from here so every link and label stays in one place.
  */
 
+/**
+ * Pricing is hidden for now, not removed. Set this back to true to bring back the
+ * pricing section and every link and button that points to it.
+ */
+export const SHOW_PRICING = false;
+
 export const CONTACT_EMAIL = "info@shopcube.co.uk";
 export const FOOD_SAFETY_URL = "https://www.shopcube.co.uk/tempcheck";
 export const STORY_URL = "https://www.shopcube.co.uk/story";
@@ -842,7 +848,7 @@ export const NAV: {
       },
     ],
   },
-  { label: "Pricing", href: "/#pricing" },
+  ...(SHOW_PRICING ? [{ label: "Pricing", href: "/#pricing" }] : []),
   { label: "Partners", href: "/partners" },
   { label: "How-to", href: "/how-to" },
   { label: "Contact", href: "/contact" },

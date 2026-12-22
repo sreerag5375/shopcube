@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { CONTACT_EMAIL, FOOD_SAFETY_URL, HARDWARE, PRODUCTS, STORY_URL, productHref } from "@/lib/site";
+import { CONTACT_EMAIL, FOOD_SAFETY_URL, HARDWARE, PRODUCTS, SHOW_PRICING, STORY_URL, productHref } from "@/lib/site";
 
 const GROUPS: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -36,7 +36,7 @@ const GROUPS: { title: string; links: { label: string; href: string }[] }[] = [
     title: "Company",
     links: [
       { label: "Services", href: "/services" },
-      { label: "Pricing", href: "/#pricing" },
+      ...(SHOW_PRICING ? [{ label: "Pricing", href: "/#pricing" }] : []),
       { label: "How-to", href: "/how-to" },
       { label: "Our story", href: STORY_URL },
       { label: "Contact", href: "/contact" },

@@ -10,7 +10,7 @@ import {
   Tablet,
 } from "@/components/site/blocks";
 import { TillScreen } from "@/components/v2/sections/ProductScreens";
-import { PRODUCTS, SERVICES, SERVICES_INTRO, productHref } from "@/lib/site";
+import { PRODUCTS, SERVICES, SERVICES_INTRO, SHOW_PRICING, productHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services & Onboarding | ShopCube",
@@ -31,9 +31,11 @@ export default function ServicesPage() {
             <Link href="/contact" data-magnetic className="btn btn-primary">
               Get in touch
             </Link>
-            <Link href="/#pricing" className="btn btn-secondary">
-              See pricing
-            </Link>
+            {SHOW_PRICING && (
+              <Link href="/#pricing" className="btn btn-secondary">
+                See pricing
+              </Link>
+            )}
           </>
         }
         visual={
@@ -140,7 +142,7 @@ export default function ServicesPage() {
       <CtaPanel
         title="Tell us what your business needs."
         text="Every setup is a little different — get in touch and we'll figure out what launch actually looks like for you."
-        secondary={{ href: "/#pricing", label: "See pricing" }}
+        secondary={SHOW_PRICING ? { href: "/#pricing", label: "See pricing" } : undefined}
       />
     </>
   );
