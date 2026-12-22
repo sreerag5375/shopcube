@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // hides the idle "N" badge in development; errors still show
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {
