@@ -79,11 +79,7 @@ function Diagram({ active, onPick }: { active: number; onPick: (i: number) => vo
         );
       })}
       <circle cx={CX} cy={CY} r="64" fill="#ffffff" />
-      <rect x={CX - 12} y={CY - 26} width="24" height="24" rx="6" fill="url(#eco-fill)" />
-      <rect x={CX - 4} y={CY - 18} width="8" height="8" rx="1.5" fill="#ffffff" />
-      <text x={CX} y={CY + 22} textAnchor="middle" fontSize="14" fill="#1c1c1c" fontFamily="var(--font-bricolage)" fontWeight="600">
-        ShopCube
-      </text>
+      <image href="/images/shopcube-mark.png" x={CX - 42} y={CY - 42} width="84" height="84" />
     </svg>
   );
 }
