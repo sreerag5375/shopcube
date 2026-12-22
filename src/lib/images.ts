@@ -19,6 +19,7 @@ export const IMG = {
   productQr: "/images/product-qr.jpg",
   productKiosk: "/images/product-kiosk.jpg",
   productHardware: "/images/product-hardware.jpg",
+  productHardwareSunmi: "/images/product-hardware-sunmi.jpg",
   posTerminal: u("photo-1556742111-a301076d9d18"),
   handheld: u("photo-1556740772-1a741367b93e"),
   kitchenDisplay: u("photo-1556910103-1c02745aae4d"),

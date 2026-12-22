@@ -65,13 +65,13 @@ const ITEMS: { tag: string; title: string; text: string; img: string; href: stri
   },
   {
     tag: "Hardware",
-    title: "Hardware and card terminals",
+    title: "ShopCube hardware",
     text: "Runs on Sunmi POS terminals, Android tablets, iPads and Windows tills, with card machines supplied by ShopCube.",
-    img: IMG.productHardware,
+    img: IMG.productHardwareSunmi,
     href: "/hardware",
-    // till and terminal together; the narrow mobile crop favours the terminal
-    focus: "62% 50%",
-    focusMobile: "77% 50%",
+    // the till and the Sunmi unit together; the narrow mobile crop favours the till
+    focus: "55% 50%",
+    focusMobile: "40% 50%",
   },
 ];
 
@@ -80,7 +80,7 @@ function CardLink({ href, children }: { href: string; children: React.ReactNode 
   return (
     <Link
       href={href}
-      className="rounded-[inherit] outline-none after:absolute after:inset-0 after:z-[1] after:rounded-[28px] focus-visible:after:ring-2 focus-visible:after:ring-orange group-hover:underline group-hover:decoration-ink/25 group-hover:underline-offset-4"
+      className="rounded-[inherit] outline-none after:absolute after:inset-0 after:z-[1] after:rounded-[28px] focus-visible:after:ring-2 focus-visible:after:ring-orange"
     >
       {children}
     </Link>
