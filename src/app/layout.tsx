@@ -28,6 +28,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-theme="2"
       className={`${bricolage.variable} ${geist.variable} h-full antialiased`}
     >
+      <head>
+        {/* client review and feedback widget, for the design and build phase */}
+        <script
+          defer
+          src="https://website-feedback-eight.vercel.app/embed.js"
+          data-review-host="https://website-feedback-eight.vercel.app, http://localhost:*"
+        />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
