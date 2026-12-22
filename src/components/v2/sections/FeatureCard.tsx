@@ -24,7 +24,8 @@ export function FeatureCard({ item, tone, index }: { item: Feature; tone: Tone; 
           {item.text}
         </p>
       </div>
-      <span className={`h-11 w-11 rounded-[14px] p-3 ${ICON}`} style={{ background: fade(tone.dark ? 16 : 8) }}>
+      {/* 32px icon in a 64px square; sizes set inline so they never wait on a stylesheet */}
+      <span className={`block shrink-0 ${ICON}`} style={{ width: 64, height: 64, padding: 16, borderRadius: 18, background: fade(tone.dark ? 16 : 8) }}>
         {item.icon}
       </span>
     </li>
