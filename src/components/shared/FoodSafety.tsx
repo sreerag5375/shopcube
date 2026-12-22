@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { IMG } from "@/lib/images";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -12,8 +12,12 @@ const GAUGES = [
   { label: "Freezer", value: "−19°C", range: "≤ −18°C", f: 0.86 },
   { label: "Hot hold", value: "65°C", range: "≥ 63°C", f: 0.74 },
 ];
-const CHIPS = ["Temperature logs", "Daily checks", "Logs & reports"];
+/** The three jobs the section is about, in the order they get ticked off. */
+const JOBS = ["Temperature logs", "Daily checks", "Reports"];
 const L = 157.1; // length of the half-circle arc below
+/** The colour of a finished check on the compliance stamp. */
+const DONE_GREEN = "#1faa59";
+const GRAD = "linear-gradient(120deg, var(--grad-start, var(--orange)), var(--orange) 50%, var(--grad-end, var(--orange)))";
 
 function Gauge({ g, on }: { g: (typeof GAUGES)[number]; on: boolean }) {
   // React ids hold characters that url(#...) does not accept
@@ -28,7 +32,6 @@ function Gauge({ g, on }: { g: (typeof GAUGES)[number]; on: boolean }) {
       }}
     >
       <svg viewBox="0 0 120 66" className="w-full" aria-hidden>
-        {/* flat orange unless the variant sets the two ends (variant 2 fades it into violet) */}
         <defs>
           <linearGradient id={grad} gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="110" y2="0">
             <stop offset="0" stopColor="var(--grad-start, var(--orange))" />
@@ -64,9 +67,116 @@ function Gauge({ g, on }: { g: (typeof GAUGES)[number]; on: boolean }) {
   );
 }
 
+/** A round tick: an outline while waiting, filled once done. */
+function Tick({ on, size = 18 }: { on: boolean; size?: number }) {
+  return (
+    <span
+      className="grid shrink-0 place-items-center rounded-full transition-all duration-500"
+      style={{ width: size, height: size, background: on ? GRAD : "transparent", boxShadow: on ? "none" : "inset 0 0 0 1.5px rgba(255,255,255,.3)" }}
+      aria-hidden
+    >
+      <svg width={size * 0.55} height={size * 0.55} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: on ? 1 : 0, transition: "opacity .4s" }}>
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </span>
+  );
+}
+
+/** Counts 0..JOBS.length once the element scrolls into view, one tick at a time. */
+function useTicks() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [done, setDone] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timers: number[] = [];
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        if (reduced) return setDone(JOBS.length);
+        JOBS.forEach((_, i) => timers.push(window.setTimeout(() => setDone(i + 1), 500 + i * 650)));
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      timers.forEach(clearTimeout);
+    };
+  }, []);
+  return [ref, done] as const;
+}
+
+/** A quiet checklist with hairlines; the badge on the photo signs it off. */
+function Checklist({ done }: { done: number }) {
+  return (
+    <div>
+      <ul className="border-t border-white/10">
+        {JOBS.map((j, i) => (
+          <li key={j} className="flex items-center gap-4 border-b border-white/10 py-3.5">
+            <span className="w-6 text-[12px] font-medium text-orange tabular-nums">0{i + 1}</span>
+            <span className="font-display flex-1 text-[19px] font-semibold transition-colors duration-500" style={{ color: i < done ? "#fff" : "rgba(255,255,255,.5)" }}>
+              {j}
+            </span>
+            <Tick on={i < done} size={20} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** How the badge arrives once the checks are done: a small, springy pop. */
+function pop(on: boolean): React.CSSProperties {
+  return {
+    opacity: on ? 1 : 0,
+    transform: on ? "scale(1)" : "scale(.6)",
+    transition: "opacity .35s ease, transform .55s cubic-bezier(.2,1.6,.4,1)",
+  };
+}
+
+/** A tick that draws itself once `on`. */
+function DrawnTick({ on, size, width = 3, delay = 0.15 }: { on: boolean; size: number; width?: number; delay?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M20 6 9 17l-5-5" pathLength={1} strokeDasharray={1} style={{ strokeDashoffset: on ? 0 : 1, transition: `stroke-dashoffset .45s ease ${delay}s` }} />
+    </svg>
+  );
+}
+
+/** The compliance badge: a frosted glass pill on the photo, with a green safety shield. */
+function ComplianceBadge({ on }: { on: boolean }) {
+  return (
+    <div
+      className="flex items-center gap-2.5 rounded-full border border-white/25 bg-black/30 py-1.5 pl-2.5 pr-4 text-white backdrop-blur-md"
+      style={pop(on)}
+      role="img"
+      aria-label="Compliant, all checks complete"
+    >
+      <span className="relative grid h-8 w-7 place-items-center">
+        <svg width="28" height="32" viewBox="0 0 62 70" className="absolute inset-0" aria-hidden>
+          <path d="M31 2 57 11v20c0 18-11.5 30-26 37C16.5 61 5 49 5 31V11L31 2Z" fill={DONE_GREEN} />
+        </svg>
+        <span className="relative -mt-0.5">
+          <DrawnTick on={on} size={14} width={3.6} />
+        </span>
+      </span>
+      <span className="text-[13.5px] font-semibold">Compliant</span>
+      <span className="h-3.5 w-px bg-white/30" />
+      <span className="text-[12.5px] text-white/80">All checks complete</span>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ section */
+
 /** Dark kitchen, live temperatures. The checks you used to write down. */
 export function FoodSafety({ label = true }: { label?: boolean }) {
   const [active, setActive] = useCycle(GAUGES.length, 2200);
+  const [ticksRef, done] = useTicks();
+  const all = done >= JOBS.length;
 
   return (
     <section id="food-safety" className="bg-ink py-20 text-white md:py-28 lg:py-36">
@@ -81,16 +191,13 @@ export function FoodSafety({ label = true }: { label?: boolean }) {
                   <span className="text-white/45">without the paperwork.</span>
                 </>
               }
-              lede="Temperatures and daily checks logged in seconds, ready when the inspector walks in."
               tone="dark"
             />
-            <Reveal className="mt-14 lg:mt-16" delay={100}>
-              <ul className="reveal-group stagger-fast flex flex-wrap gap-2">
-                {CHIPS.map((c) => (
-                  <li key={c} className="rounded-full border border-white/15 px-3.5 py-1.5 text-[12.5px] text-white/75">{c}</li>
-                ))}
-              </ul>
-              <a href="https://www.shopcube.co.uk/tempcheck" data-magnetic className="btn btn-white btn-sm mt-8">
+            <Reveal className="mt-12 lg:mt-14" delay={100}>
+              <div ref={ticksRef}>
+                <Checklist done={done} />
+              </div>
+              <a href="https://www.shopcube.co.uk/tempcheck" data-magnetic className="btn btn-white btn-sm mt-10">
                 Explore Food &amp; Safety
               </a>
             </Reveal>
@@ -101,16 +208,13 @@ export function FoodSafety({ label = true }: { label?: boolean }) {
               <div data-gsap="image parallax" className="tile relative h-[260px] sm:h-[320px]">
                 <Image src={IMG.kitchenCompliance} alt="Two chefs in a commercial kitchen going through checks on a tablet" fill sizes="(min-width:1024px) 55vw, 130vw" className="object-cover object-[70%_50%]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <span className="absolute left-5 top-5 rounded-full bg-white/15 px-3 py-1.5 text-[11.5px] font-medium text-white backdrop-blur">Kitchen · 07:58</span>
-                <span className="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[12px] font-medium text-ink">
-                  <span className="relative grid h-5 w-5 place-items-center">
-                    <svg viewBox="0 0 24 24" className="absolute inset-0 drop-shadow-[0_1px_1.5px_rgba(160,80,0,.35)]" aria-hidden>
-                      <circle cx="12" cy="12" r="11" fill="#ff8a0a" />
-                      <path d="M7.6 12.4l3 3 5.8-6.2" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                  12 of 12 checks done
-                </span>
+              </div>
+              {/* the day's checks, stamped once all three are done; kept outside the photo so its
+                  scroll zoom and rounded crop never cut the stamp off */}
+              {/* the day's checks, signed off once all three are done; kept outside the photo so
+                  its scroll zoom and rounded crop never cut the badge off */}
+              <div className="absolute right-5 top-[198px] z-[2] sm:top-[258px]">
+                <ComplianceBadge on={all} />
               </div>
               <div className="reveal-group stagger-fast mt-4 grid grid-cols-3 gap-3 sm:gap-4">
                 {GAUGES.map((g, i) => (
