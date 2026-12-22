@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useLineReveal } from "@/components/motion/useLineReveal";
 import { useEffect, useRef, useState } from "react";
-import { TOTAL_UNITS, stageFromT, HERO_UNITS } from "./stages";
+import { TOTAL_UNITS, HERO_SCROLL, SCROLL_UNITS, cardFromT, stageFromT, tFromScroll } from "./stages";
 import { progressStore, clamp01, smoothstep, useDerivedProgress } from "./progressStore";
 import { useReducedMotion } from "./useReducedMotion";
 import { StageCard } from "./StageCard";
@@ -29,7 +29,7 @@ export function Experience() {
   useLineReveal(heroTitle, { onLoad: true, delay: 0.25, follow: heroFollow });
   const [inView, setInView] = useState(true);
   const reduced = useReducedMotion();
-  const active = useDerivedProgress(stageFromT);
+  const active = useDerivedProgress(cardFromT);
   const final = useDerivedProgress((t) => t > TOTAL_UNITS - 0.5);
 
   /** Scroll smoothly to the first story stage (just past the hero). */
@@ -38,7 +38,7 @@ export function Experience() {
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const travel = el.offsetHeight - window.innerHeight;
-    const p = (HERO_UNITS + 0.25) / TOTAL_UNITS;
+    const p = (HERO_SCROLL + 0.25) / SCROLL_UNITS;
     window.scrollTo({ top: top + travel * p, behavior: reduced ? "auto" : "smooth" });
   };
 
@@ -53,10 +53,11 @@ export function Experience() {
       const vh = window.innerHeight;
       const total = Math.max(1, rect.height - vh);
       const p = clamp01(-rect.top / total);
-      const t = p * TOTAL_UNITS;
+      const t = tFromScroll(p * SCROLL_UNITS);
       progressStore.set(t, p);
 
-      const heroO = 1 - smoothstep(0.08, 0.5, t);
+      // the title holds until the story is about to start, then hands over to card 01
+      const heroO = 1 - smoothstep(0.72, 1, t);
       if (heroRef.current) {
         heroRef.current.style.opacity = String(heroO);
         heroRef.current.style.transform = `translate3d(0, ${-t * 60}px, 0)`;
@@ -64,14 +65,14 @@ export function Experience() {
       }
       if (heroScrimRef.current) heroScrimRef.current.style.opacity = String(heroO);
       if (calloutRef.current) calloutRef.current.style.opacity = String(heroO);
-      const stagesO = smoothstep(0.5, 0.95, t);
+      const stagesO = smoothstep(0.85, 1.02, t);
       if (stagesRef.current) {
         stagesRef.current.style.opacity = String(stagesO);
                 stagesRef.current.style.pointerEvents = stagesO > 0.5 ? "auto" : "none";
       }
       if (stageScrimRef.current) stageScrimRef.current.style.opacity = String(stagesO);
       const stage = stageFromT(t);
-      const f = stage < 0 ? 0 : clamp01(t - HERO_UNITS - stage);
+      const f = stage < 0 ? 0 : clamp01(t - 1 - stage);
       stagesRef.current?.style.setProperty("--stage-f", String(f));
     };
 
@@ -101,7 +102,7 @@ export function Experience() {
       id="story"
       ref={trackRef}
       className="relative"
-      style={{ height: `calc(${TOTAL_UNITS} * 100svh)` }}
+      style={{ height: `calc(${SCROLL_UNITS} * 100svh)` }}
       aria-label="How ShopCube works, told through a working business"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">

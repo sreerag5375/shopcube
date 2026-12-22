@@ -11,7 +11,7 @@ export type WorldLayout = {
   hub: V3;
   /** Pathway corner points in story order, tagged by the stage that reveals them. */
   path: { p: V3; stage: number }[];
-  /** Camera keyframes: index 0 is the hero, 1..7 the stages, 8 the final hold. */
+  /** Camera keyframes: index 0 is the hero, 1..7 the stages, 8 the finale. */
   cameras: CameraKey[];
   /** Owner's desk position and facing, and the wall dashboard. */
   owner: { seat: V3; desk: V3; laptop: V3; dashboard: V3 };
@@ -74,19 +74,19 @@ export const WORLD: WorldLayout = {
     { p: [OFFICE.x - 1, 0.3, 0.6], stage: 5 },
     { p: [OFFICE.x - 1, 1.4, 0.6], stage: 5 },
     { p: [OFFICE.x, 1.4, 0.0], stage: 5 },
-    { p: [OFFICE.x, 2.0, -2.8], stage: 5 },
-    // 07 ecosystem: rises to the hub over the street
-    { p: [OFFICE.x - 4, 4.2, -2.8], stage: 6 },
-    { p: [18, 6.4, -1.5], stage: 6 },
-    { p: [13, 7.4, -1], stage: 6 },
+    // 07 marketing: from the owner's desk to the wall screen's lower corner, clear of its picture
+    { p: [OFFICE.x - 0.92, 1.4, 0.0], stage: 6 },
+    { p: [OFFICE.x - 0.78, 1.5, -3.36], stage: 6 },
+    // finale: one straight line from the screen to the hub
+    { p: [13, 7.4, -1], stage: 7 },
   ],
   cameras: [
     // Hero pulled back ~12% and shifted right so the copy has clear space on the left.
     { pos: [22.5, 25, 46.7], target: [-8.9, 0.4, 8.6], fov: 30 },
     ...STAGE_CAMERAS.slice(1),
     { pos: [36, 13.5, 14], target: [OFFICE.x - 2, 1.0, 0.2], fov: 30 }, // 06 owner across the street
-    { pos: [38, 28, 44], target: [10, 1.8, 0], fov: 32 }, // 07 ecosystem (both buildings)
-    { pos: [41, 31, 47], target: [10, 2.2, 0], fov: 32 }, // final hold
+    { pos: [28.7, 2.7, 1.4], target: [26.2, 1.85, -3.3], fov: 30 }, // 07 marketing: close on the wall screen
+    { pos: [38, 28, 44], target: [10, 1.8, 0], fov: 32 }, // finale (both buildings)
   ],
   owner: {
     seat: [OFFICE.x, 0.22, 0.9],
@@ -128,13 +128,27 @@ export function buildPath(world: WorldLayout) {
     cum.push(acc);
   }
   const stageEnd: number[] = [];
-  for (let s = 0; s < 7; s++) {
+  for (let s = 0; s < 8; s++) {
     let last = 0;
     world.path.forEach((w, i) => {
       if (w.stage === s) last = i;
     });
     stageEnd[s] = cum[last] / acc;
   }
-  stageEnd[6] = 1;
+  stageEnd[7] = 1;
+  // The last stage is a short hop to the wall screen, where the straight-leg estimate
+  // falls noticeably short of the rounded curve; find its end point on the curve itself.
+  const screenEnd = new THREE.Vector3(...world.path.filter((w) => w.stage === 6).at(-1)!.p);
+  const N = 4000;
+  let best = 0;
+  let bestD = Infinity;
+  for (let i = 0; i <= N; i++) {
+    const d = curve.getPointAt(i / N).distanceToSquared(screenEnd);
+    if (d < bestD) {
+      bestD = d;
+      best = i / N;
+    }
+  }
+  stageEnd[6] = best;
   return { curve, stageEnd };
 }

@@ -1,4 +1,4 @@
-import { STAGES, HERO_UNITS } from "../stages";
+import { STAGES, HERO_UNITS, FINALE_START, END_HOLD_UNITS } from "../stages";
 import { clamp01, smoothstep } from "../progressStore";
 
 /**
@@ -13,6 +13,8 @@ export const story = {
   f: 0,
   /** Blend weight per stage, 0..1, with soft cross-fades at boundaries. */
   w: new Array<number>(STAGES.length).fill(0),
+  /** Progress through the closing finale, 0 until the last stage ends, then up to 1. */
+  end: 0,
   time: 0,
   reducedMotion: false,
 };
@@ -26,10 +28,21 @@ export function updateStory(t: number, time: number) {
   for (let i = 0; i < STAGES.length; i++) {
     const start = HERO_UNITS + i;
     const fadeIn = smoothstep(start - 0.15, start + 0.25, t);
-    const fadeOut =
-      i === STAGES.length - 1 ? 0 : smoothstep(start + 0.9, start + 1.25, t);
+    // the last stage hands over to the finale the same way stages hand over to each other
+    const fadeOut = smoothstep(start + 0.9, start + 1.25, t);
     story.w[i] = fadeIn * (1 - fadeOut);
   }
+  story.end = clamp01((t - FINALE_START) / END_HOLD_UNITS);
+}
+
+/** The finale's weight: everything lights up together as the camera pulls back. */
+export function finale() {
+  return smoothstep(FINALE_START - 0.15, FINALE_START + 0.25, story.t);
+}
+
+/** Progress of a sub-animation inside the finale, between fractions a..b of it. */
+export function inFinale(a: number, b: number) {
+  return smoothstep(a, b, story.end);
 }
 
 /** Convenience: combined weight for a set of stages, clipped to 1. */

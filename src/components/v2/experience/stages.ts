@@ -57,19 +57,50 @@ export const STAGES: Stage[] = [
       "Takings, orders and channel performance — for one venue or for every site you run.",
   },
   {
-    id: "ecosystem",
+    id: "marketing",
     number: "07",
-    tag: "One platform",
-    title: "One connected operation.",
+    tag: "Marketing & promotions",
+    title: "Turn insights into action.",
     description:
-      "From the customer’s first tap to the report at the end of the day, nothing gets retyped.",
+      "Create campaigns, launch special offers and give customers more reasons to come back — all from one platform.",
   },
 ];
 
-/** Scroll units: 1 for the hero, one per stage, plus a hold at the end. */
+/** Scroll units: 1 for the hero, one per stage, plus the closing finale. */
 export const HERO_UNITS = 1;
-export const END_HOLD_UNITS = 0.6;
+/** The finale after the last stage: the camera pulls back and the cube connects everything. */
+export const END_HOLD_UNITS = 1.2;
+/** Timeline value where the last stage ends and the finale begins. */
+export const FINALE_START = HERO_UNITS + STAGES.length;
 export const TOTAL_UNITS = HERO_UNITS + STAGES.length + END_HOLD_UNITS;
+
+/**
+ * Screens of scrolling the hero takes. Nothing moves in the hero unit, so it is
+ * squeezed into a short stretch: the title stays up and hands over to stage 01
+ * almost at once, instead of leaving an empty scene for a whole screen.
+ */
+export const HERO_SCROLL = 0.35;
+/** Screens of scrolling for the whole story, with the hero squeezed as above. */
+export const SCROLL_UNITS = TOTAL_UNITS - HERO_UNITS + HERO_SCROLL;
+
+/** Timeline value t for a scroll position s, in screens from the top of the story. */
+export function tFromScroll(s: number) {
+  return s < HERO_SCROLL ? (s / HERO_SCROLL) * HERO_UNITS : HERO_UNITS + (s - HERO_SCROLL);
+}
+
+/**
+ * How far into its unit each stage's card waits before it replaces the previous
+ * card, so the card changes when the scene arrives rather than when it sets off:
+ * 06 waits for the path to reach the owner's office, 07 for it to reach the screen.
+ */
+const CARD_DELAY = [0, 0, 0, 0, 0, 0.64, 0.32];
+
+/** The card on show at t: the stage, held back by its delay. */
+export function cardFromT(t: number) {
+  const s = stageFromT(t);
+  if (s >= 0 && t - HERO_UNITS - s < CARD_DELAY[s]) return s - 1;
+  return s;
+}
 
 /** Timeline value t in [0, TOTAL_UNITS]: t < 1 is the hero, stage i spans [i+1, i+2). */
 export function stageFromT(t: number) {

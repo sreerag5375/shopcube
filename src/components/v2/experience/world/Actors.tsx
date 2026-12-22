@@ -5,8 +5,9 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { Person, Handheld, Box, Cyl, PersonRole } from "./primitives";
 import { Screen } from "./Screen";
+import { CampaignTV } from "./CampaignTV";
 import { RoleLabel } from "./RoleLabel";
-import { story, weightOf, within } from "./storyState";
+import { story, weightOf, within, finale } from "./storyState";
 import { C } from "./palette";
 import { smoothstep } from "../progressStore";
 import { useDerivedProgress } from "../progressStore";
@@ -242,7 +243,7 @@ export function Actors({ world }: { world: WorldLayout }) {
             Math.max(
               within(0, 0.3, 0.42) * (1 - within(0, 0.8, 0.95)),
               within(3, 0.5, 0.62) * (1 - within(3, 0.95, 1)),
-              weightOf(6) * 0.5,
+              finale() * 0.5,
             )
           }
         />
@@ -264,7 +265,7 @@ export function Actors({ world }: { world: WorldLayout }) {
         w={0.56}
         h={0.38}
         bars={4}
-        getActive={() => Math.max(within(0, 0.8, 0.95), weightOf(1), weightOf(3), weightOf(4) * 0.8, weightOf(6))}
+        getActive={() => Math.max(within(0, 0.8, 0.95), weightOf(1), weightOf(3), weightOf(4) * 0.8, finale())}
       />
       <Screen
         position={[-3.0, 1.5, 1.0]}
@@ -272,7 +273,7 @@ export function Actors({ world }: { world: WorldLayout }) {
         w={0.42}
         h={0.3}
         bars={3}
-        getActive={() => Math.max(within(0, 0.8, 0.95), weightOf(1) * 0.8, weightOf(3), weightOf(6))}
+        getActive={() => Math.max(within(0, 0.8, 0.95), weightOf(1) * 0.8, weightOf(3), finale())}
       />
       {/* card terminal on the counter */}
       <group position={[-1.6, 1.1, 1.45]} rotation={[0, 0.2, 0]}>
@@ -283,7 +284,7 @@ export function Actors({ world }: { world: WorldLayout }) {
           w={0.15}
           h={0.12}
           bars={2}
-          getActive={() => Math.max(weightOf(3), weightOf(6))}
+          getActive={() => Math.max(weightOf(3), finale())}
         />
       </group>
       <Confirm position={[-1.6, 1.5, 1.5]} getScale={() => within(3, 0.45, 0.55) * (1 - within(4, 0.2, 0.4))} />
@@ -293,7 +294,7 @@ export function Actors({ world }: { world: WorldLayout }) {
         w={0.38}
         h={0.6}
         bars={4}
-        getActive={() => Math.max(within(0, 0.5, 0.65), weightOf(6))}
+        getActive={() => Math.max(within(0, 0.5, 0.65), finale())}
       />
 
       {/* ---- Waiter with a handheld ---- */}
@@ -315,23 +316,23 @@ export function Actors({ world }: { world: WorldLayout }) {
       >
         <LivePhone
           position={[0.3, 1.02, 0.3]}
-          getGlow={() => Math.max(within(1, 0.45, 0.6), weightOf(4) * 0.7, weightOf(6) * 0.6)}
+          getGlow={() => Math.max(within(1, 0.45, 0.6), weightOf(4) * 0.7, finale() * 0.6)}
         />
         <Plate />
       </Walker>
 
       {/* ---- Kitchen team ---- */}
-      <Busy position={[-6.3, 0, -5.5]} rotation={Math.PI} getActivity={() => Math.max(weightOf(2), weightOf(4) * 0.5, weightOf(6) * 0.4)}>
+      <Busy position={[-6.3, 0, -5.5]} rotation={Math.PI} getActivity={() => Math.max(weightOf(2), weightOf(4) * 0.5, finale() * 0.4)}>
         <Person position={[0, 0, 0]} role="chef" skin={1} hair={0}>
           <RoleLabel text="Chef" show={showRoles} y={2.1} />
         </Person>
       </Busy>
-      <Busy position={[-4.0, 0, -3.6]} rotation={Math.PI} getActivity={() => Math.max(within(2, 0.5, 0.7), weightOf(4) * 0.5, weightOf(6) * 0.4)}>
+      <Busy position={[-4.0, 0, -3.6]} rotation={Math.PI} getActivity={() => Math.max(within(2, 0.5, 0.7), weightOf(4) * 0.5, finale() * 0.4)}>
         <Person position={[0, 0, 0]} role="chef" skin={4} hair={1}>
           <RoleLabel text="Kitchen staff" show={showRoles} y={2.1} />
         </Person>
       </Busy>
-      <Busy position={[-8.2, 0, -3.6]} rotation={Math.PI} getActivity={() => Math.max(weightOf(2) * 0.6, weightOf(6) * 0.4)}>
+      <Busy position={[-8.2, 0, -3.6]} rotation={Math.PI} getActivity={() => Math.max(weightOf(2) * 0.6, finale() * 0.4)}>
         <Person position={[0, 0, 0]} role="chef" skin={2} hair={2} />
       </Busy>
       {/* kitchen display on the pass */}
@@ -343,7 +344,7 @@ export function Actors({ world }: { world: WorldLayout }) {
         h={0.5}
         bars={4}
         dark
-        getActive={() => Math.max(within(1, 0.85, 1) * 0.5, weightOf(2), weightOf(4) * 0.7, weightOf(6))}
+        getActive={() => Math.max(within(1, 0.85, 1) * 0.5, weightOf(2), weightOf(4) * 0.7, finale())}
       />
       {/* plated dish appears on the pass as the kitchen finishes */}
       <Dish />
@@ -366,7 +367,7 @@ export function Actors({ world }: { world: WorldLayout }) {
         <LivePhone
           position={[0.28, 1.0, 0.3]}
           size={[0.2, 0.26, 0.02]}
-          getGlow={() => Math.max(weightOf(4), weightOf(6) * 0.6)}
+          getGlow={() => Math.max(weightOf(4), finale() * 0.6)}
         />
       </Walker>
       {/* manager tablet + staff board */}
@@ -376,14 +377,14 @@ export function Actors({ world }: { world: WorldLayout }) {
         w={0.46}
         h={0.32}
         bars={3}
-        getActive={() => Math.max(weightOf(4), weightOf(6))}
+        getActive={() => Math.max(weightOf(4), finale())}
       />
       <Screen
         position={[3.5, 1.95, -5.1]}
         w={1.0}
         h={0.62}
         bars={5}
-        getActive={() => Math.max(weightOf(4), weightOf(6))}
+        getActive={() => Math.max(weightOf(4), finale())}
       />
 
       {/* ---- Owner at the desk ---- */}
@@ -400,16 +401,16 @@ export function Actors({ world }: { world: WorldLayout }) {
         w={0.48}
         h={0.3}
         chart
-        getActive={() => Math.max(weightOf(5), weightOf(6))}
+        getActive={() => Math.max(weightOf(5), finale())}
       />
-      {/* wall dashboard */}
-      <Screen
+      {/* wall TV: the marketing screen, where step 07 sets up an offer */}
+      <CampaignTV
         position={own.dashboard}
-        w={1.9}
-        h={1.05}
-        chart
-        dark
-        getActive={() => Math.max(within(5, 0.25, 0.6), weightOf(6))}
+        getActive={() => Math.max(within(5, 0.7, 0.95) * 0.45, weightOf(6), finale())}
+        getStep={() => {
+          const a = within(6, 0.34, 0.92);
+          return a <= 0 ? 0 : a < 0.28 ? 1 : a < 0.52 ? 2 : a < 0.8 ? 3 : 4;
+        }}
       />
     </group>
   );

@@ -2,23 +2,27 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { buildPath, type WorldLayout } from "./layout";
-import { story, within } from "./storyState";
+import { inFinale, story } from "./storyState";
 import { smoothstep } from "../progressStore";
 import { ACCENT } from "@/components/theme/accent";
+import { LogoCube, LogoIcon } from "./LogoCube";
 
 const DOTS = 520;
 const _m = new THREE.Matrix4();
 const _p = new THREE.Vector3();
 
-/** The closing stage: the cube arrives, its lines connect, the dotted path bows out. */
-const HUB_STAGE = 6;
+/** The last stage: a short hop from the owner's desk to the wall screen. */
+const SCREEN_STAGE = 6;
+/** The hub in the finale: the purple cube with the icon on its sides, or the icon on its own. */
+const HUB_STYLE: "cube" | "icon" = "icon";
+/** Where the rays leave the hub, so they never cover the logo. */
+const RAY_START = HUB_STYLE === "icon" ? 1.75 : 1.1;
 
 /**
  * The orange connector: a narrow dotted line, revealed stage by stage and drawn
- * on top. In the last stage it hands over to the cube, whose solid lines to
+ * on top. In the finale it hands over to the cube, whose solid lines to
  * every part of the business become the only connector on screen.
  */
 export function Pathway({ world }: { world: WorldLayout }) {
@@ -63,10 +67,13 @@ export function Pathway({ world }: { world: WorldLayout }) {
     let u = 0;
     if (s >= 0) {
       const prev = s > 0 ? stageEnd[s - 1] : 0;
-      u = prev + (stageEnd[s] - prev) * smoothstep(0.04, s === HUB_STAGE ? 0.34 : 0.82, story.f);
+      // the hop to the screen is short, so it lands early and the camera can settle on it
+      u = prev + (stageEnd[s] - prev) * smoothstep(0.04, s === SCREEN_STAGE ? 0.36 : 0.82, story.f);
     }
+    // the finale: the path rises from the screen to the cube
+    if (story.end > 0) u = stageEnd[SCREEN_STAGE] + (1 - stageEnd[SCREEN_STAGE]) * inFinale(0.04, 0.34);
     // once every line has reached its end, the dotted path fades away
-    const handover = within(HUB_STAGE, 0.6, 0.78);
+    const handover = inFinale(0.6, 0.78);
     const dotted = 1 - handover;
     if (dots.current) {
       dots.current.count = Math.floor(u * DOTS);
@@ -97,10 +104,10 @@ export function Pathway({ world }: { world: WorldLayout }) {
     });
 
     // Hub cube and rays
-    const hubS = within(HUB_STAGE, 0.2, 0.4);
+    const hubS = inFinale(0.2, 0.4);
     if (hub.current) {
       hub.current.scale.setScalar(Math.max(hubS, 0.001));
-      hub.current.rotation.y = story.reducedMotion ? 0.6 : story.time * 0.5;
+      if (HUB_STYLE === "cube") hub.current.rotation.y = story.reducedMotion ? 0.6 : story.time * 0.5;
       hub.current.position.y = world.hub[1] + (story.reducedMotion ? 0 : Math.sin(story.time * 1.4) * 0.12);
     }
     if (hubLight.current) hubLight.current.intensity = hubS * 14;
@@ -109,7 +116,7 @@ export function Pathway({ world }: { world: WorldLayout }) {
       rays.current.children.forEach((g, i) => {
         // the lines leave the cube one after another
         const from = 0.36 + (i / n) * 0.1;
-        const r = within(HUB_STAGE, from, from + 0.14);
+        const r = inFinale(from, from + 0.14);
         const [line, node] = g.children;
         const thick = 1 + handover * 0.27;
         line.scale.set(thick, Math.max(r, 0.001), thick);
@@ -119,15 +126,15 @@ export function Pathway({ world }: { world: WorldLayout }) {
         const bead = beads.current[i];
         if (bead) {
           const k = story.reducedMotion ? 0.5 : (story.time * 0.32 + i / n) % 1;
-          bead.position.y = rayDefs[i].len * k;
+          bead.position.y = RAY_START + (rayDefs[i].len - RAY_START) * k;
           bead.scale.setScalar(Math.max(handover * Math.sin(Math.PI * k), 0.001));
         }
       });
     }
   });
 
-  const dotR = 0.046;
-  const headR = 0.095;
+  const dotR = 0.054;
+  const headR = 0.104;
 
   return (
     <group>
@@ -141,7 +148,7 @@ export function Pathway({ world }: { world: WorldLayout }) {
       </mesh>
       <mesh ref={headGlow} renderOrder={12}>
         <sphereGeometry args={[headR * 1.9, 16, 12]} />
-        <meshBasicMaterial color={accent.path} transparent opacity={0.35} toneMapped={false} depthTest={false} depthWrite={false} />
+        <meshBasicMaterial color={accent.path} transparent opacity={0.45} toneMapped={false} depthTest={false} depthWrite={false} />
       </mesh>
       {[0, 1, 2].map((i) => (
         <mesh
@@ -156,14 +163,9 @@ export function Pathway({ world }: { world: WorldLayout }) {
         </mesh>
       ))}
 
-      {/* The ShopCube hub */}
+      {/* The ShopCube hub, with the icon on its sides */}
       <group ref={hub} position={world.hub}>
-        <RoundedBox args={[1.1, 1.1, 1.1]} radius={0.16} smoothness={4} castShadow>
-          <meshStandardMaterial color={accent.hub} emissive={accent.hub} emissiveIntensity={0.35} roughness={0.35} />
-        </RoundedBox>
-        <RoundedBox args={[0.5, 0.5, 0.5]} radius={0.08} smoothness={3} position={[0, 0, 0]}>
-          <meshBasicMaterial color="#ffffff" toneMapped={false} />
-        </RoundedBox>
+        {HUB_STYLE === "icon" ? <LogoIcon /> : <LogoCube />}
       </group>
       <pointLight ref={hubLight} position={[world.hub[0], world.hub[1] - 0.6, world.hub[2]]} color={accent.hub} intensity={0} distance={16} decay={2} />
 
@@ -172,8 +174,8 @@ export function Pathway({ world }: { world: WorldLayout }) {
         {rayDefs.map((r, i) => (
           <group key={i} quaternion={r.q}>
             <group scale={[1, 0.001, 1]}>
-              <mesh position={[0, r.len / 2, 0]} renderOrder={14}>
-                <cylinderGeometry args={[0.03, 0.03, r.len, 8]} />
+              <mesh position={[0, (r.len + RAY_START) / 2, 0]} renderOrder={14}>
+                <cylinderGeometry args={[0.03, 0.03, r.len - RAY_START, 8]} />
                 <meshBasicMaterial color={accent.path} transparent toneMapped={false} depthTest={false} depthWrite={false} />
               </mesh>
             </group>
