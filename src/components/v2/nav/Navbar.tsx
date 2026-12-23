@@ -50,35 +50,72 @@ function isCurrent(path: string, href: string, match: string[] = []) {
 
 type Item = (typeof NAV)[number];
 
-/** A dropdown's panel: one or two columns of links under its trigger. */
+/** The highlighted card on a dropdown's right: a title, a line, an arrow, and a soft wash of the brand colours. */
+function Feature({ feature, onPick }: { feature: NonNullable<Item["feature"]>; onPick: () => void }) {
+  return (
+    <Link
+      href={feature.href}
+      onClick={onPick}
+      className="group relative hidden min-h-[230px] w-[248px] shrink-0 flex-col overflow-hidden rounded-[18px] bg-surface-warm p-5 xl:flex"
+    >
+      {/* the wash: orange from the bottom right, violet from the bottom left, and a pale ring between them */}
+      <span
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(110% 80% at 108% 112%, rgba(255,138,10,.5), transparent 58%), radial-gradient(90% 70% at -10% 118%, rgba(123,34,255,.28), transparent 60%)",
+        }}
+      />
+      <span
+        aria-hidden
+        className="absolute -bottom-28 -right-20 h-64 w-64 rounded-full border-[30px] border-white/70 blur-md transition-transform duration-700 group-hover:scale-105"
+      />
+      <span className="font-display relative text-[16px] font-medium leading-snug tracking-[-0.01em] text-ink">{feature.title}</span>
+      <span className="relative mt-1.5 text-[13px] leading-snug text-muted">{feature.text}</span>
+      <span className="relative mt-auto grid h-8 w-8 place-items-center rounded-[10px] bg-ink text-white transition-transform duration-300 group-hover:translate-x-1">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </span>
+    </Link>
+  );
+}
+
+/** A dropdown's panel: one or two columns of links under its trigger, then the highlighted card from xl up. */
 function Panel({ item, id, onPick }: { item: Item; id: string; onPick: () => void }) {
   const groups = item.groups ?? [];
   const wide = groups.length > 1;
+  const feature = item.feature;
+  // the wide menu sits under the first nav item, so it hangs from a fixed offset; centring would push it off the left edge
+  const place = wide
+    ? `left-0 w-[720px] -translate-x-[120px] ${feature ? "xl:w-[980px] xl:-translate-x-[200px]" : ""}`
+    : `left-1/2 -translate-x-1/2 ${feature ? "w-[380px] xl:w-[640px]" : "w-[380px]"}`;
   return (
-    <div
-      id={id}
-      className={`absolute left-1/2 top-full z-10 -translate-x-1/2 pt-3 ${wide ? "w-[720px]" : "w-[380px]"}`}
-    >
-      <div className={`grid gap-2 rounded-[24px] border border-ink/8 bg-white p-3 shadow-[0_30px_70px_-30px_rgba(20,14,40,.45)] ${wide ? "grid-cols-[0.8fr_1.2fr]" : ""}`}>
-        {groups.map((g) => (
-          <div key={g.title} className={`rounded-[18px] p-3 ${wide && g.title === "Products" ? "bg-surface" : ""}`}>
-            <p className="px-2 pb-2 text-[12.5px] font-medium text-muted">{g.title}</p>
-            <ul className={g.title === "Products" ? "grid grid-cols-2 gap-x-2" : ""}>
-              {g.links.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    onClick={onPick}
-                    className="group block rounded-[12px] px-2 py-2 text-[14px] font-medium text-ink transition-colors hover:bg-ink/5 focus-visible:bg-ink/5"
-                  >
-                    {l.label}
-                    {l.text && g.title !== "Products" && <span className="mt-0.5 block text-[12.5px] font-normal leading-snug text-muted">{l.text}</span>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+    <div id={id} className={`absolute top-full z-10 pt-3 ${place}`}>
+      <div className="flex gap-2 rounded-[24px] border border-ink/8 bg-white p-3 shadow-[0_30px_70px_-30px_rgba(20,14,40,.45)]">
+        <div className={`grid min-w-0 flex-1 gap-2 ${wide ? "grid-cols-[0.8fr_1.2fr]" : ""}`}>
+          {groups.map((g) => (
+            <div key={g.title} className={`rounded-[18px] p-3 ${wide && g.title === "Products" ? "bg-surface" : ""}`}>
+              <p className="px-2 pb-2 text-[12.5px] font-medium text-muted">{g.title}</p>
+              <ul className={g.title === "Products" ? "grid grid-cols-2 gap-x-2" : ""}>
+                {g.links.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      onClick={onPick}
+                      className="group block rounded-[12px] px-2 py-2 text-[14px] font-medium text-ink transition-colors hover:bg-ink/5 focus-visible:bg-ink/5"
+                    >
+                      {l.label}
+                      {l.text && g.title !== "Products" && <span className="mt-0.5 block text-[12.5px] font-normal leading-snug text-muted">{l.text}</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        {feature && <Feature feature={feature} onPick={onPick} />}
       </div>
     </div>
   );

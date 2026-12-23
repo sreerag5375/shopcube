@@ -1130,11 +1130,18 @@ export const NAV: {
   /** other paths that count as this item being current */
   match?: string[];
   groups?: { title: string; links: NavLink[] }[];
+  /** the highlighted card on the right of the dropdown */
+  feature?: { title: string; text: string; href: string };
 }[] = [
   {
     label: "Services",
     href: "/services",
     match: ["/products"],
+    feature: {
+      title: "Setup, training and support",
+      text: "What we take care of before you open and after you launch.",
+      href: "/services",
+    },
     groups: [
       {
         title: "Setup & support",
@@ -1159,6 +1166,11 @@ export const NAV: {
   {
     label: "Hardware",
     href: "/hardware",
+    feature: {
+      title: "The full hardware range",
+      text: "Every device family that runs ShopCube, in one place.",
+      href: "/hardware",
+    },
     groups: [
       {
         title: "Devices",
@@ -1178,6 +1190,11 @@ export const NAV: {
   {
     label: "Partners",
     href: "/partners",
+    feature: {
+      title: "Work alongside ShopCube",
+      text: "For consultants, suppliers and resellers who support hospitality businesses.",
+      href: "/partners",
+    },
     groups: [
       {
         title: "Partner network",
@@ -1210,6 +1227,11 @@ export const NAV: {
     label: "Resources",
     href: "/how-to",
     match: ["/blog", "/story"],
+    feature: {
+      title: "How it fits together",
+      text: "Follow one order from the till to the dashboard.",
+      href: STORY_URL,
+    },
     groups: [
       {
         title: "Learn",
