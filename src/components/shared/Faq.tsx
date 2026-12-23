@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import Link from "next/link";
 
 /** The six questions and answers from shopcube.co.uk, in the live site's order. */
 const QA = [
@@ -78,24 +77,24 @@ export function Faq({ label = true, firstOpen = false }: { label?: boolean; firs
           className="mx-auto text-center"
         />
 
-        <Reveal className="mx-auto mt-14 max-w-[920px] lg:mt-16" delay={100}>
-          <div className="rounded-[34px] bg-ink p-2.5 shadow-[0_44px_90px_-44px_rgba(0,0,0,.5)] lg:p-3">
-            <ul className="reveal-group stagger-fast space-y-2">
+        <Reveal className="mx-auto mt-12 max-w-[840px] lg:mt-14" delay={100}>
+          <div className="rounded-[30px] bg-ink p-2.5 shadow-[0_44px_90px_-44px_rgba(0,0,0,.5)] lg:p-3">
+            <ul className="reveal-group stagger-fast space-y-1.5">
               {QA.map((item, i) => {
                 const on = open === i;
                 return (
                   <li
                     key={item.q}
-                    className="overflow-hidden rounded-[26px] transition-colors duration-300"
+                    className="overflow-hidden rounded-[22px] transition-colors duration-300"
                     style={{ background: on ? "rgba(255,255,255,.085)" : "rgba(255,255,255,.045)" }}
                   >
                     <button
                       type="button"
                       onClick={() => setOpen(on ? null : i)}
                       aria-expanded={on}
-                      className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left lg:px-8 lg:py-6"
+                      className="flex w-full items-center justify-between gap-6 px-6 py-4 text-left lg:px-7 lg:py-4"
                     >
-                      <span className="font-display text-[16px] font-medium leading-snug tracking-[-0.01em] text-white lg:text-[17.5px]">
+                      <span className="font-display text-[16px] font-medium leading-snug tracking-[-0.01em] text-white lg:text-[16.5px]">
                         {item.q}
                       </span>
                       <Plus open={on} />
@@ -105,7 +104,7 @@ export function Faq({ label = true, firstOpen = false }: { label?: boolean; firs
                       style={{ gridTemplateRows: on ? "1fr" : "0fr" }}
                     >
                       <div className="overflow-hidden">
-                        <p className="px-6 pb-6 pr-16 text-[14.5px] leading-relaxed text-white/60 lg:px-8 lg:pb-7 lg:pr-24">
+                        <p className="px-6 pb-5 pr-16 text-[14.5px] leading-relaxed text-white/60 lg:px-7 lg:pb-6 lg:pr-24">
                           {item.a}
                         </p>
                       </div>
@@ -114,18 +113,7 @@ export function Faq({ label = true, firstOpen = false }: { label?: boolean; firs
                 );
               })}
             </ul>
-
           </div>
-
-          <p className="mt-8 text-center text-[15px] text-muted">
-            Have a question not listed here?{" "}
-            <Link
-              href="/contact"
-              className="font-medium text-ink underline decoration-ink/25 underline-offset-4 transition-colors duration-300 hover:decoration-ink"
-            >
-              Talk to our team.
-            </Link>
-          </p>
         </Reveal>
       </div>
     </section>
