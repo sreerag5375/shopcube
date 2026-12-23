@@ -15,6 +15,8 @@ const AREAS = [
 const CX = 300;
 const CY = 300;
 const R = 212;
+/** Clear space around the logo: the spokes start this far from the centre. */
+const HUB = 64;
 const NODES = AREAS.map((a, i) => {
   const ang = -Math.PI / 2 + (i * 2 * Math.PI) / AREAS.length;
   return { ...a, x: CX + Math.cos(ang) * R, y: CY + Math.sin(ang) * R };
@@ -49,8 +51,8 @@ function Diagram({ active, onPick }: { active: number; onPick: (i: number) => vo
       {NODES.map((n, i) => (
         <line
           key={n.n}
-          x1={CX}
-          y1={CY}
+          x1={CX + ((n.x - CX) / R) * HUB}
+          y1={CY + ((n.y - CY) / R) * HUB}
           x2={n.x}
           y2={n.y}
           stroke={i === active ? "var(--orange)" : "#ffffff"}
@@ -78,8 +80,8 @@ function Diagram({ active, onPick }: { active: number; onPick: (i: number) => vo
           </g>
         );
       })}
-      <circle cx={CX} cy={CY} r="64" fill="#ffffff" />
-      <image href="/images/shopcube-mark.png" x={CX - 42} y={CY - 42} width="84" height="84" />
+      {/* the mark stands on its own; the spokes stop short of it */}
+      <image href="/images/shopcube-mark.png" x={CX - 54} y={CY - 54} width="108" height="108" />
     </svg>
   );
 }
@@ -92,6 +94,7 @@ export function Ecosystem() {
       <div className="container-x">
         <SectionHeading
           title="Everything your business needs, working together."
+          link={{ href: "/services", label: "See everything included" }}
           tone="dark"
         />
         <div className="mt-10 grid items-center gap-14 lg:mt-12 lg:grid-cols-2 lg:gap-10">
