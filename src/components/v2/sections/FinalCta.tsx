@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { useLineReveal } from "@/components/motion/useLineReveal";
-import Link from "next/link";
+import { EnquiryForm } from "@/components/site/EnquiryForm";
 
-/** Centred call to action over the café illustration, fading down into the black footer. */
+/** The closing enquiry form over the café illustration, fading down into the black footer. */
 export function FinalCta() {
   const title = useRef<HTMLHeadingElement>(null);
   const follow = useRef<HTMLDivElement>(null);
@@ -13,20 +13,20 @@ export function FinalCta() {
 
   // the page eases into the image's pure white sky, reaching it exactly where the picture starts
   return (
-    <section id="demo" className="relative overflow-hidden scroll-mt-28"
+    <section id="contact" className="relative overflow-hidden scroll-mt-28"
       style={{ background: "linear-gradient(var(--color-canvas), #fefefe calc(100% - max(320px, 33.41vw)))" }}>
-      <div className="container-x relative z-10 text-center lg:-mb-[72px]">
+      <div className="container-x relative z-10 text-center lg:-mb-[40px]">
         <h2 ref={title} data-split className="font-display heading-tight mx-auto max-w-[760px] text-[38px] font-semibold text-ink sm:text-[46px] lg:text-[54px]">
-          Ready to bring everything together?
+          Let&apos;s talk about your business.
         </h2>
         <div ref={follow} data-split-follow className="contents">
-        <p className="mx-auto mt-6 max-w-[520px] text-[16px] leading-relaxed text-muted lg:text-[17px]">
-          See how ShopCube can simplify your orders, payments, kitchen operations and everyday
-          management.
+        <p className="mx-auto mt-6 max-w-[560px] text-[16px] leading-relaxed text-muted lg:text-[17px]">
+          Whether you&apos;re exploring software, hardware, pricing, partnerships or something else, tell us
+          what you need.
         </p>
-        <Link href="/contact" data-magnetic className="btn btn-primary mt-8">
-          Book a personalised demo
-        </Link>
+        <div className="mx-auto mt-10 max-w-[680px] rounded-[32px] border border-ink/8 bg-white p-5 shadow-[0_40px_80px_-50px_rgba(20,14,40,.45)] sm:p-7">
+          <EnquiryForm />
+        </div>
         </div>
       </div>
 

@@ -1,3 +1,5 @@
+import { SectionVariants } from "@/components/shared/variants/SectionVariants";
+import { FinalCtaSplit } from "@/components/v2/sections/FinalCtaSplit";
 import { Navbar } from "@/components/v2/nav/Navbar";
 import { Experience } from "@/components/v2/experience/Experience";
 import { OrderFlow } from "@/components/v2/sections/OrderFlow";
@@ -33,7 +35,8 @@ export function SiteV2() {
         <Partners />
         {SHOW_PRICING && <Pricing />}
         <Faq label={false} />
-        <FinalCta />
+        {/* two layouts to compare, picked with the A / B switch in the section's corner */}
+        <SectionVariants id="enquiry" variants={[{ c: FinalCtaSplit }, { c: FinalCta }]} />
       </main>
       <Footer />
     </>
