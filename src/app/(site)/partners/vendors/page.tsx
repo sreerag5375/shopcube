@@ -9,14 +9,20 @@ import {
   EmailLine,
   FormSection,
   Heading,
+  Icon,
+  IconTile,
   NextSteps,
 } from "@/components/site/blocks";
+import { TONES } from "@/components/site/visuals";
 import { VENDOR_PAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Become a Vendor & Supplier Partner | ShopCube",
   description: VENDOR_PAGE.intro,
 };
+
+const CATEGORY_ICONS = ["sack", "leaf", "cup", "box"];
+const GLANCE_ICONS = ["sack", "leaf", "store", "shield"];
 
 export default function VendorsPage() {
   return (
@@ -58,9 +64,12 @@ export default function VendorsPage() {
                 Wholesale food & grocery supply, direct to kitchens
               </p>
               <dl className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-                {VENDOR_PAGE.glance.map((g) => (
+                {VENDOR_PAGE.glance.map((g, i) => (
                   <div key={g.label}>
-                    <dt className="text-[13px] font-medium text-muted">
+                    <dt className="flex items-center gap-2 text-[13px] font-medium text-muted">
+                      <span style={{ color: "var(--app-main)" }}>
+                        <Icon name={GLANCE_ICONS[i]} size={16} />
+                      </span>
                       {g.label}
                     </dt>
                     <dd className="mt-0.5 text-[14.5px] leading-snug text-ink">
@@ -91,10 +100,8 @@ export default function VendorsPage() {
                 key={c.title}
                 className="flex flex-col rounded-[28px] border border-ink/8 bg-white p-7"
               >
-                <span className="font-display text-[14px] font-semibold tabular-nums text-ink/40">
-                  0{i + 1}
-                </span>
-                <h3 className="font-display mt-4 text-[20px] font-semibold tracking-[-0.02em] text-ink">
+                <IconTile name={CATEGORY_ICONS[i]} tone={TONES[i % 3]} size="lg" />
+                <h3 className="font-display mt-6 text-[20px] font-semibold tracking-[-0.02em] text-ink">
                   {c.title}
                 </h3>
                 <p className="mt-3 text-pretty text-[14.5px] leading-relaxed text-muted">

@@ -11,10 +11,10 @@
 export const SHOW_PRICING = false;
 
 export const CONTACT_EMAIL = "info@shopcube.co.uk";
-export const FOOD_SAFETY_URL = "https://www.shopcube.co.uk/tempcheck";
-export const STORY_URL = "https://www.shopcube.co.uk/story";
+export const FOOD_SAFETY_URL = "/tempcheck";
+export const STORY_URL = "/story";
 export const CONSULTANT_GUIDE_URL =
-  "https://www.shopcube.co.uk/blog/what-is-a-food-safety-consultant-and-how-do-i-find-one";
+  "/blog/what-is-a-food-safety-consultant-and-how-do-i-find-one";
 
 /* ------------------------------------------------------------------ products */
 
@@ -167,35 +167,47 @@ export const productHref = (slug: string) => `/products/${slug}`;
 export const SERVICES_INTRO =
   "ShopCube is more than just software. From importing your menu and setting up your system to training your team on the till, we're with you every step of the way. We don't just give you a login — we help get your business up and running with confidence.";
 
-export const SERVICES: { id: string; title: string; text: string }[] = [
+export const SERVICES: { id: string; title: string; short: string; when: "before" | "after"; text: string }[] = [
   {
     id: "menu-setup",
     title: "Menu setup & onboarding",
+    short: "Categories, items, modifiers and allergens, live on day one.",
+    when: "before",
     text: "We build out your categories, items, modifiers and allergen info before launch, so your menu is live and accurate on day one — across the till, the ordering site and the dashboard.",
   },
   {
     id: "hardware-setup",
     title: "Hardware & printer setup",
+    short: "Tills and printers configured and tested before you open.",
+    when: "before",
     text: "Guidance on POS terminals, receipt printers and kitchen printers — network, Bluetooth, or built-in — configured and tested against your actual till before you open.",
   },
   {
     id: "multi-site",
     title: "Multi-site rollout",
+    short: "Site by site, with shared reporting and role-based access.",
+    when: "after",
     text: "Running more than one location? We help you roll ShopCube out site by site, with shared reporting and role-based access for owners, managers and staff.",
   },
   {
     id: "staff-training",
     title: "Staff training",
+    short: "A short, practical walkthrough for your team.",
+    when: "before",
     text: "A short, practical walkthrough for your team — taking orders, running the till during service, and using the admin dashboard day to day.",
   },
   {
     id: "support",
     title: "Ongoing support",
+    short: "Questions after launch? We're reachable and we respond.",
+    when: "after",
     text: "Questions after launch, menu changes, or something not behaving the way you'd expect — we're reachable and we respond.",
   },
   {
     id: "custom-development",
     title: "Custom development",
+    short: "Scoped custom work for how your business runs.",
+    when: "after",
     text: "Need something specific to how your business runs — a workflow tweak, an integration, a reporting need? We take on scoped custom work outside the standard platform.",
   },
 ];
@@ -481,6 +493,13 @@ export const CONSULTANT_TRACK = {
     "Hospitality Launch Consultants",
     "Retail Operations Specialists",
   ],
+  whoIcons: ["food-safety", "shield", "store", "vendor"],
+  points: [
+    { icon: "consultant", title: "Warm introductions", text: "UK restaurants, takeaways, cafés and independent retailers" },
+    { icon: "marketing", title: "Co-marketing", text: "Operational guides, launch checklists and spotlights" },
+    { icon: "eye", title: "Shared visibility", text: "Across POS, online ordering and the Food & Safety app" },
+    { icon: "checklist", title: "Practical alignment", text: "Pre-opening audits, HACCP rollouts and multi-site expansion" },
+  ],
   benefits: [
     "Warm introductions to UK restaurants, takeaways, cafés, and independent retailers",
     "Co-marketing through ShopCube operational guides, launch checklists, and spotlights",
@@ -496,6 +515,13 @@ export const VENDOR_TRACK = {
     "Spices, Oils & Dry Goods",
     "Fresh Produce, Meat & Dairy",
     "Drinks & Food Packaging",
+  ],
+  whoIcons: ["sack", "box", "leaf", "cup"],
+  points: [
+    { icon: "vendor", title: "Sell direct", text: "Rice, flour, spices, oils, produce, meat or dairy, straight to restaurants" },
+    { icon: "sync", title: "Repeat bulk orders", text: "Hospitality buyers restocking kitchens across UK venues" },
+    { icon: "tag", title: "Show your range", text: "Pack sizes, minimum order quantities and delivery coverage" },
+    { icon: "consultant", title: "Direct onboarding", text: "With our UK team. Food and grocery supply only" },
   ],
   benefits: [
     "Sell wholesale groceries and food items—such as rice, flour, spices, oils, produce, meat, or dairy—directly to ShopCube restaurants",
@@ -557,6 +583,15 @@ export const PARTNER_FAQ: { q: string; a: string }[] = [
     a: "Not at all. Consultants focus on operational, compliance, and business advice—such as HACCP setup, EHO preparation, venue launches, and staff training—while ShopCube handles software setup and support.",
   },
 ];
+
+/** The reseller track: only what has been agreed so far, with no terms or rates. */
+export const RESELLER_TRACK = {
+  title: "Grow your business with ShopCube.",
+  text: "Introduce ShopCube's business solutions to your customers and build new opportunities as a reseller.",
+  cta: "Join as a reseller",
+  href: "/partners/resellers",
+  img: "/images/partner-reseller.jpg",
+};
 
 /** shopcube.co.uk/partners/consultants */
 export const CONSULTANT_PAGE = {
@@ -798,6 +833,293 @@ export const HOWTO: { id: string; name: string; items: Tutorial[] }[] = [
   },
 ];
 
+/* ------------------------------------------------------------ food safety */
+
+/** shopcube.co.uk/tempcheck */
+export const FOOD_SAFETY = {
+  title: "Food safety compliance,",
+  muted: "without the paperwork.",
+  intro:
+    "Say goodbye to paper logs. Food & Safety makes digital temperature monitoring, food safety checks and cleaning schedules simple, letting your kitchen team manage everything in a few taps from a phone or tablet.",
+  today: [
+    {
+      id: "temperature",
+      title: "Temperature logging",
+      text: "Fridge, freezer, delivery and cooking temperatures, logged in seconds against the parameters you set.",
+    },
+    {
+      id: "checks",
+      title: "Daily checks",
+      text: "Opening, closing and monthly checks, plus cooling and hot-hold reminders, all in one checklist.",
+    },
+    {
+      id: "sites",
+      title: "Site & staff management",
+      text: "Super admins invite site admins, who manage their own site’s schedules and checks — nothing crosses over.",
+    },
+    {
+      id: "reports",
+      title: "Logs & reports",
+      text: "Pick any date and see everything logged that day. Super admins can generate reports across sites.",
+    },
+  ],
+  proIntro:
+    "We're building out a full business-management layer — photo evidence on every check, automated reminders, and a web/desktop portal for running compliance across every site you own.",
+  pro: [
+    { icon: "camera", title: "Photo evidence", text: "Attach a photo to any check — broken equipment, proof of corrective action." },
+    { icon: "bell", title: "Automated reminders", text: "Cooling and hot-hold reminders that fire on their own, plus cleaning-task alerts." },
+    { icon: "multi-site", title: "Food & Safety Pro portal", text: "A full business-management layer — multiple locations, equipment registries, and dashboards." },
+    { icon: "offline", title: "Offline & desktop access", text: "Log checks with no signal and sync later, or manage everything from a laptop." },
+    { icon: "eye", title: "Oversight dashboards", text: "See what hasn’t been completed today, this week, or this month — across every site." },
+    { icon: "document", title: "Training & compliance docs", text: "Certificates, HACCP procedures and food safety manuals, kept current across every site." },
+  ],
+  cta: {
+    title: "Ready when your next EHO inspection is.",
+    text: "See how Food & Safety fits your kitchen's routine — no obligation, just a proper look.",
+  },
+};
+
+/* ------------------------------------------------------------------ story */
+
+/** shopcube.co.uk/story: one order followed through the platform. */
+export const STORY = {
+  title: "One order. Three systems.",
+  muted: "Zero re-typing.",
+  intro:
+    "What actually happens when a table orders — from the till, to the kitchen, to the dashboard your manager checks at the end of the night.",
+  steps: [
+    {
+      id: "till",
+      label: "Point of sale",
+      title: "The order starts at the till",
+      text: "Dine-in, takeaway or delivery — a server taps it in, it routes straight to the kitchen, and the receipt prints itself. No separate system to keep in sync.",
+    },
+    {
+      id: "phone",
+      label: "Online ordering",
+      title: "Or it starts on a phone",
+      text: "The same menu, live on your branded ordering site. A customer orders from their table via QR code or from home for delivery — it lands in the same queue as a till order.",
+    },
+    {
+      id: "dashboard",
+      label: "Admin dashboard",
+      title: "Every order rolls up automatically",
+      text: "Revenue, live orders, staff, delivery zones — one dashboard across every site, updated the moment an order comes in. No end-of-day reconciling.",
+    },
+    {
+      id: "safety",
+      label: "Food & Safety",
+      title: "And the kitchen stays compliant, separately",
+      text: "Fridge and delivery temperatures, cleaning schedules, opening checks — logged on the same kind of tablet, ready for whenever an inspector asks.",
+    },
+  ],
+  cta: {
+    title: "Ready to see it running your service?",
+    text: "Everything on this page is a real product, not a mockup of an idea. Get in touch and we’ll walk you through it on your own menu.",
+  },
+};
+
+/* ------------------------------------------------------------------- blog */
+
+export const BLOG_INTRO = {
+  title: "Practical guides for",
+  muted: "hospitality & retail operators.",
+  text: "Field notes on food safety compliance, smooth service workflows, and running resilient independent venues across the UK.",
+};
+
+/** A block of an article: running text, a labelled list, or the partner call-out. */
+export type PostBlock =
+  | { kind: "p"; text: string }
+  | { kind: "list"; icon?: string; items: { title: string; text: string }[] }
+  | { kind: "partner" };
+
+export type Post = {
+  slug: string;
+  kind: string;
+  title: string;
+  summary: string;
+  /** ISO date, shown in UK style */
+  date: string;
+  minutes: number;
+  sections: { id: string; title: string; icon: string; blocks: PostBlock[] }[];
+  next: { title: string; text: string };
+};
+
+/** shopcube.co.uk/blog — wording kept as published. */
+export const POSTS: Post[] = [
+  {
+    slug: "what-is-a-food-safety-consultant-and-how-do-i-find-one",
+    kind: "Guide",
+    title: "What Is a Food Safety Consultant, and How Do I Find One?",
+    summary:
+      "A UK restaurant owner's guide to what food safety consultants do, when you need one, and how to vet one properly.",
+    date: "2026-08-12",
+    minutes: 8,
+    sections: [
+      {
+        id: "what",
+        title: "What Is a Food Safety Consultant?",
+        icon: "consultant",
+        blocks: [
+          {
+            kind: "p",
+            text: "A food safety consultant is an independent compliance and hygiene specialist who helps restaurants, takeaways, cafés, bakeries, and food retailers build practical systems that keep food safe and satisfy UK regulatory standards. Rather than waiting for an Environmental Health Officer (EHO) to spot a problem during an unannounced visit, a consultant works alongside your kitchen and management team to put preventative controls in place before service begins.",
+          },
+          {
+            kind: "p",
+            text: "In the UK, food businesses must comply with retained food hygiene regulations, the Food Standards Agency (FSA) Safer Food, Better Business framework or a bespoke Hazard Analysis and Critical Control Point (HACCP) plan, and strict allergen labelling rules including Natasha's Law for prepacked for direct sale (PPDS) items. A consultant translates those legal duties into clear, repeatable routines your brigade can actually follow during a busy Friday night service.",
+          },
+          { kind: "p", text: "Day-to-day, their work typically covers four core areas:" },
+          {
+            kind: "list",
+            items: [
+              {
+                title: "HACCP design and documentation",
+                text: "Identifying biological, chemical, physical, and allergenic hazards across receiving, storage, prep, cooking, cooling, and hot-holding.",
+              },
+              {
+                title: "Mock hygiene audits",
+                text: "Inspecting your premises through the eyes of a local authority EHO, scoring structural hygiene, cleaning schedules, pest control, and record-keeping.",
+              },
+              {
+                title: "Allergen management",
+                text: "Auditing ingredient matrices, cross-contamination controls in prep areas, and how front-of-house staff handle customer allergen enquiries.",
+              },
+              {
+                title: "FSA & EHO inspection readiness",
+                text: "Helping operators prepare for Food Hygiene Rating Scheme (FHRS) inspections or guiding rapid corrective action after a low rating or improvement notice.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "why",
+        title: "Why Restaurants & Food Businesses Need One",
+        icon: "shield",
+        blocks: [
+          {
+            kind: "p",
+            text: "Running a kitchen leaves little spare time to interpret shifting guidance from the Food Standards Agency or Trading Standards. Yet the financial and reputational stakes of getting compliance wrong are severe. A single Hygiene Emergency Prohibition Notice can shut a venue overnight, while prosecution for allergen failures or poor hygiene carries unlimited fines and personal liability for directors.",
+          },
+          {
+            kind: "p",
+            text: "Even when a venue stays open, dropping from a 5 to a 2 or 1 on the Food Hygiene Rating sticker immediately erodes customer trust. Diners check ratings on Google, delivery marketplaces, and the FSA portal before booking a table or placing an online order. Recovering from a public hygiene dip costs far more in lost covers and marketing than investing proactively in expert guidance.",
+          },
+          {
+            kind: "p",
+            text: "Good food safety consulting also improves kitchen efficiency rather than slowing it down. Experienced specialists look at how raw and ready-to-eat prep flows through your kitchen, eliminate redundant paperwork, and train supervisors and line cooks in plain English. When every team member understands why temperature checks, colour-coded boards, and stock rotation matter, audits stop feeling like a last-minute scramble and become part of a well-run service.",
+          },
+        ],
+      },
+      {
+        id: "signs",
+        title: "Key Signs Your Business Needs a Consultant",
+        icon: "eye",
+        blocks: [
+          {
+            kind: "p",
+            text: "You do not need a permanent compliance department to justify bringing in outside expertise. Most independent operators engage a food safety consultant around specific inflection points where risk increases or existing habits stop scaling:",
+          },
+          {
+            kind: "list",
+            items: [
+              {
+                title: "Opening a new venue or dark kitchen",
+                text: "Reviewing kitchen layout, handwashing stations, extraction, and drainage before fit-out finishes prevents expensive retrospective building changes once the local council inspects.",
+              },
+              {
+                title: "Scaling from one site to multiple branches",
+                text: "What works informally when the owner is on pass every night breaks down across two or three locations. A consultant standardises HACCP packs, opening/closing checks, and supplier verification across sites.",
+              },
+              {
+                title: "Major menu changes or new production methods",
+                text: "Introducing sous-vide, vacuum packing, curing, homemade sauces, or PPDS grab-and-go items introduces new critical control points and allergen labelling obligations that require updated hazard analysis.",
+              },
+              {
+                title: "Preparing for an EHO inspection or appealing a rating",
+                text: "If you have recently taken over a business, had staff turnover, or received a rating below 5, a pre-inspection audit pinpoints the exact structural and paperwork gaps to fix before requesting a revisit.",
+              },
+            ],
+          },
+          { kind: "partner" },
+        ],
+      },
+      {
+        id: "find",
+        title: "How to Find and Vet the Right Consultant",
+        icon: "search",
+        blocks: [
+          {
+            kind: "p",
+            text: "Because “food safety consultant” is not a protected title on its own, taking time to vet candidates properly makes all the difference between generic templates and advice that holds up in a real kitchen. Look for four concrete signals when speaking with prospective consultants or agencies:",
+          },
+          {
+            kind: "list",
+            icon: "check",
+            items: [
+              {
+                title: "Recognised UK accreditations and qualifications",
+                text: "Look for Chartered Institute of Environmental Health (CIEH) or Royal Environmental Health Institute of Scotland (REHIS) qualifications, Level 4 Award in Food Safety Management, Highfield qualifications, or prior experience as a qualified Environmental Health Practitioner.",
+              },
+              {
+                title: "Hands-on hospitality experience",
+                text: "Factory manufacturing compliance is very different from a fast-paced restaurant pass or multi-channel takeaway. Ask for examples of hospitality venues of a similar size, cuisine, or service model they have supported.",
+              },
+              {
+                title: "Up-to-date local regulatory knowledge",
+                text: "Your consultant should understand current FSA Food Hygiene Rating Scheme scoring, allergen rules including Natasha’s Law, and how local authority EHOs interpret structural versus confidence-in-management criteria.",
+              },
+              {
+                title: "Practical implementation skills, not just binders",
+                text: "Avoid anyone who simply emails a generic PDF manual without visiting your site or speaking to your head chef. The right partner walks the floor, coaches your staff, and tailors records to how your kitchen actually operates.",
+              },
+            ],
+          },
+          {
+            kind: "p",
+            text: "Before signing a retainer or audit fee, ask for a clear scope: what will be inspected on site, what written action plan you will receive afterwards, whether follow-up support is included before your EHO visit, and whether they hold professional indemnity insurance.",
+          },
+        ],
+      },
+      {
+        id: "together",
+        title: "How Technology + Consulting Work Together",
+        icon: "sync",
+        blocks: [
+          {
+            kind: "p",
+            text: "Even the best HACCP plan fails if temperature sheets go missing, paper clipboards get splashed during wash-down, or front-of-house menus fall out of sync with kitchen allergen notes. That is why pairing experienced human consulting with reliable digital operations tools has become the gold standard for modern UK hospitality venues.",
+          },
+          {
+            kind: "p",
+            text: "With ShopCube, restaurants bring their till POS, online ordering storefront, kitchen ticketing, and back-office admin portal together in one connected system — alongside Food & Safety, our digital compliance companion. Instead of managing disconnected spreadsheets and greasy paper logs, your team records fridge, freezer, delivery, and cooking temperatures, opening and closing checks, and cleaning schedules straight from a phone or tablet, ready to export as clean reports whenever an inspector asks.",
+          },
+          {
+            kind: "p",
+            text: "Meanwhile, keeping menus, modifiers, and allergen information unified across your POS and ordering site reduces miscommunication between the kitchen, counter staff, and online customers. When consultants help establish clear standards and ShopCube handles the daily recording, order flow, and admin reporting, operators spend less time chasing paperwork and more time serving guests safely.",
+          },
+        ],
+      },
+    ],
+    next: {
+      title: "Build safer, smoother hospitality operations with ShopCube",
+      text: "Are you a food safety or hospitality consultant supporting UK venues? Register to join our partner network. Running a restaurant or takeaway? Explore how ShopCube unifies your POS, online ordering, and digital compliance.",
+    },
+  },
+];
+
+export const postHref = (slug: string) => `/blog/${slug}`;
+
+/** "12 August 2026" */
+export const postDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
 /* ------------------------------------------------------------- navigation */
 
 export type NavLink = { label: string; href: string; text?: string };
@@ -805,11 +1127,14 @@ export type NavLink = { label: string; href: string; text?: string };
 export const NAV: {
   label: string;
   href: string;
+  /** other paths that count as this item being current */
+  match?: string[];
   groups?: { title: string; links: NavLink[] }[];
 }[] = [
   {
     label: "Services",
     href: "/services",
+    match: ["/products"],
     groups: [
       {
         title: "Setup & support",
@@ -848,8 +1173,65 @@ export const NAV: {
       },
     ],
   },
+  { label: "Food & Safety", href: FOOD_SAFETY_URL },
   ...(SHOW_PRICING ? [{ label: "Pricing", href: "/#pricing" }] : []),
-  { label: "Partners", href: "/partners" },
-  { label: "How-to", href: "/how-to" },
+  {
+    label: "Partners",
+    href: "/partners",
+    groups: [
+      {
+        title: "Partner network",
+        links: [
+          {
+            label: "Partner network",
+            href: "/partners",
+            text: "How consultants and suppliers work with ShopCube.",
+          },
+          {
+            label: "Consultants",
+            href: "/partners/consultants",
+            text: "Food safety, HACCP, EHO and launch advisors.",
+          },
+          {
+            label: "Vendors & suppliers",
+            href: "/partners/vendors",
+            text: "Wholesale grocery and food suppliers.",
+          },
+          {
+            label: "Resellers",
+            href: RESELLER_TRACK.href,
+            text: "Introduce ShopCube to your customers.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Resources",
+    href: "/how-to",
+    match: ["/blog", "/story"],
+    groups: [
+      {
+        title: "Learn",
+        links: [
+          {
+            label: "How-to videos",
+            href: "/how-to",
+            text: "Short walkthroughs for everyday tasks.",
+          },
+          {
+            label: "Blog & guides",
+            href: "/blog",
+            text: "Practical guides for operators.",
+          },
+          {
+            label: "How it fits together",
+            href: STORY_URL,
+            text: "One order, followed from till to dashboard.",
+          },
+        ],
+      },
+    ],
+  },
   { label: "Contact", href: "/contact" },
 ];

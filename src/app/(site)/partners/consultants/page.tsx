@@ -5,13 +5,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/site/PageHero";
 import { ConsultantForm } from "@/components/site/ConsultantForm";
 import {
-  ArrowUpRight,
+  ArrowRight,
   EmailLine,
   FormSection,
   Heading,
   IconTile,
   NextSteps,
 } from "@/components/site/blocks";
+import { TONES } from "@/components/site/visuals";
 import { CONSULTANT_GUIDE_URL, CONSULTANT_PAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
 };
 
 const COLLAB_ICONS = ["consultant", "food-safety", "marketing"];
+const WHO_ICONS = ["food-safety", "shield", "checklist", "chef", "multi-site", "store"];
 
 export default function ConsultantsPage() {
   return (
@@ -65,16 +67,12 @@ export default function ConsultantsPage() {
             lede={CONSULTANT_PAGE.solo}
           />
           <Reveal group as="ul" className="grid gap-3 sm:grid-cols-2">
-            {CONSULTANT_PAGE.who.map((w) => (
+            {CONSULTANT_PAGE.who.map((w, i) => (
               <li
                 key={w}
-                className="flex items-center gap-4 rounded-[20px] border border-ink/8 bg-white px-5 py-4 text-[15px] font-medium text-ink"
+                className="flex items-center gap-4 rounded-[20px] border border-ink/8 bg-white p-4 text-[15px] font-medium leading-snug text-ink"
               >
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full"
-                  style={{ background: "var(--step, var(--orange))" }}
-                  aria-hidden
-                />
+                <IconTile name={WHO_ICONS[i]} tone={TONES[i % 3]} />
                 {w}
               </li>
             ))}
@@ -134,15 +132,12 @@ export default function ConsultantsPage() {
               <p className="mt-3 text-pretty text-[14.5px] leading-relaxed text-white/65">
                 {CONSULTANT_PAGE.guide.text}
               </p>
-              <a
+              <Link
                 href={CONSULTANT_GUIDE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="btn btn-white btn-sm mt-6"
-                  aria-label="Read the full guide (opens shopcube.co.uk in a new tab)"
               >
-                Read the full guide <ArrowUpRight size={14} />
-              </a>
+                Read the full guide <ArrowRight size={14} />
+              </Link>
             </Reveal>
             <Reveal className="rounded-[28px] bg-white p-7 ring-1 ring-ink/8">
               <h3 className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink">

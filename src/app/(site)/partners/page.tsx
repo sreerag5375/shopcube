@@ -6,13 +6,12 @@ import { PageHero } from "@/components/site/PageHero";
 import { Accordion } from "@/components/site/Accordion";
 import {
   ArrowRight,
-  ArrowUpRight,
-  Check,
   EmailLine,
   Heading,
+  Icon,
   IconTile,
-  Steps,
 } from "@/components/site/blocks";
+import { IconChip, Journey } from "@/components/site/visuals";
 import {
   CONSULTANT_GUIDE_URL,
   CONSULTANT_TRACK,
@@ -21,6 +20,7 @@ import {
   PARTNER_FAQ,
   PARTNER_PLATFORM,
   PARTNER_STEPS,
+  RESELLER_TRACK,
   VENDOR_TRACK,
 } from "@/lib/site";
 
@@ -30,6 +30,15 @@ export const metadata: Metadata = {
 };
 
 const PLATFORM_ICONS = ["pos", "website", "admin", "food-safety"];
+
+/** A dashed line from a platform card to the mark in the middle. */
+function Spoke() {
+  return (
+    <svg width="56" height="4" viewBox="0 0 56 4" fill="none" aria-hidden className="hidden shrink-0 lg:block">
+      <path d="M0 2h56" stroke="rgba(255,255,255,.4)" strokeWidth="1.6" className="dash-flow" />
+    </svg>
+  );
+}
 
 /** One of the two partner tracks: a photo beside who it is for, what partners get, and how to join. */
 function Track({
@@ -44,7 +53,12 @@ function Track({
 }: {
   id: string;
   title: string;
-  track: { text: string; who: string[]; benefits: string[] };
+  track: {
+    text: string;
+    who: string[];
+    whoIcons: string[];
+    points: { icon: string; title: string; text: string }[];
+  };
   img: string;
   alt: string;
   caption: string;
@@ -78,31 +92,24 @@ function Track({
           {track.text}
         </p>
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="Who this is for">
-          {track.who.map((w) => (
-            <li
-              key={w}
-              className="rounded-full bg-surface px-3.5 py-2 text-[13.5px] font-medium text-ink/80"
-            >
-              {w}
+          {track.who.map((w, i) => (
+            <li key={w}>
+              <IconChip icon={track.whoIcons[i]}>{w}</IconChip>
             </li>
           ))}
         </ul>
-        <ul className="mt-7 space-y-3.5">
-          {track.benefits.map((b) => (
-            <li
-              key={b}
-              className="flex gap-3 text-[15px] leading-relaxed text-ink/85"
-            >
-              <span
-                className="mt-[3px] grid h-5 w-5 shrink-0 place-items-center rounded-full"
-                style={{
-                  background: "var(--step, var(--orange))",
-                  color: "var(--on-step, var(--on-accent))",
-                }}
-              >
-                <Check size={12} />
+        <ul className="mt-7 grid gap-3 sm:grid-cols-2" aria-label="What partners get">
+          {track.points.map((b) => (
+            <li key={b.title} className="rounded-[20px] bg-canvas p-5 ring-1 ring-ink/6">
+              <span style={{ color: "var(--app-main)" }}>
+                <Icon name={b.icon} size={22} />
               </span>
-              {b}
+              <p className="font-display mt-3 text-[16.5px] font-semibold tracking-[-0.01em] text-ink">
+                {b.title}
+              </p>
+              <p className="mt-1 text-pretty text-[13.5px] leading-snug text-muted">
+                {b.text}
+              </p>
             </li>
           ))}
         </ul>
@@ -196,18 +203,13 @@ export default function PartnersPage() {
                 <Link href="/partners/consultants" className="btn btn-primary">
                   Join as a Consultant
                 </Link>
-                <a
+                <Link
                   href={CONSULTANT_GUIDE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-[15px] font-medium text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
                 >
                   Read our Food Safety Consultant guide{" "}
-                  <ArrowUpRight size={14} />
-                  <span className="sr-only">
-                    (opens shopcube.co.uk in a new tab)
-                  </span>
-                </a>
+                  <ArrowRight size={14} />
+                </Link>
               </>
             }
           />
@@ -236,6 +238,41 @@ export default function PartnersPage() {
         </div>
       </section>
 
+      {/* the third track, kept to what is agreed: no terms or rates yet */}
+      <section className="bg-white pb-20 lg:pb-28">
+        <div className="container-x">
+          <Reveal>
+            <Link
+              href={RESELLER_TRACK.href}
+              id="resellers"
+              className="group grid scroll-mt-28 overflow-hidden rounded-[32px] bg-ink text-white md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+            >
+              <div className="relative min-h-[260px] overflow-hidden md:min-h-[340px]">
+                <Image
+                  src={RESELLER_TRACK.img}
+                  alt="A ShopCube representative showing a till to a café owner at the counter"
+                  fill
+                  sizes="(min-width: 768px) 520px, 92vw"
+                  className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-14">
+                <p className="text-[14px] font-medium text-white/55">Resellers</p>
+                <h2 className="font-display heading-tight mt-2 text-balance text-[30px] font-semibold sm:text-[38px]">
+                  {RESELLER_TRACK.title}
+                </h2>
+                <p className="mt-4 max-w-[460px] text-pretty text-[16px] leading-relaxed text-white/65">
+                  {RESELLER_TRACK.text}
+                </p>
+                <span className="btn btn-white mt-8 w-fit">
+                  {RESELLER_TRACK.cta} <ArrowRight size={15} />
+                </span>
+              </div>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
       {/* the platform partners plug into */}
       <section className="bg-ink py-20 text-white lg:py-28">
         <div className="container-x">
@@ -245,25 +282,31 @@ export default function PartnersPage() {
             muted="into daily restaurant operations."
             lede="ShopCube replaces fragmented till, web ordering, and compliance binders with one shared database across every branch."
           />
-          <Reveal
-            group
-            as="ul"
-            className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4"
-          >
-            {PARTNER_PLATFORM.map((p, i) => (
-              <li key={p.title} className="rounded-[28px] bg-white/[.06] p-7">
-                <IconTile
-                  name={PLATFORM_ICONS[i]}
-                  tone={i % 2 ? "accent" : "main"}
-                />
-                <h3 className="font-display mt-6 text-[20px] font-semibold tracking-[-0.02em]">
-                  {p.title}
-                </h3>
-                <p className="mt-2 text-pretty text-[14.5px] leading-relaxed text-white/60">
-                  {p.text}
-                </p>
-              </li>
+          {/* the four parts of the platform around the one database they share */}
+          <Reveal className="mt-12 grid items-center gap-4 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-0">
+            {[0, 1].map((side) => (
+              <ul key={side} className={`grid gap-4 ${side ? "lg:order-3" : ""}`}>
+                {PARTNER_PLATFORM.slice(side * 2, side * 2 + 2).map((p, i) => (
+                  <li key={p.title} className="flex items-center">
+                    {side === 1 && <Spoke />}
+                    <div className="flex flex-1 gap-5 rounded-[28px] bg-white/[.06] p-6">
+                      <IconTile name={PLATFORM_ICONS[side * 2 + i]} tone={(side + i) % 2 ? "accent" : "main"} />
+                      <div>
+                        <h3 className="font-display text-[19px] font-semibold tracking-[-0.02em]">{p.title}</h3>
+                        <p className="mt-1.5 text-pretty text-[14px] leading-relaxed text-white/60">{p.text}</p>
+                      </div>
+                    </div>
+                    {side === 0 && <Spoke />}
+                  </li>
+                ))}
+              </ul>
             ))}
+            <div className="relative mx-auto grid h-[132px] w-[132px] place-items-center lg:order-2">
+              <span className="soft-pulse absolute inset-0 rounded-full border border-orange" aria-hidden />
+              <span className="grid h-[112px] w-[112px] place-items-center rounded-full bg-white">
+                <Image src="/images/shopcube-mark.png" alt="ShopCube" width={128} height={128} className="h-16 w-16" />
+              </span>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -275,7 +318,7 @@ export default function PartnersPage() {
             muted="in three steps."
           />
           <div className="mt-12 lg:mt-14">
-            <Steps items={PARTNER_STEPS} />
+            <Journey items={PARTNER_STEPS} />
           </div>
         </div>
       </section>

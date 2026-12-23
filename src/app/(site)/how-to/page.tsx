@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/site/PageHero";
-import { CtaPanel, Heading } from "@/components/site/blocks";
+import { CtaPanel, IconTile } from "@/components/site/blocks";
+import { TONES } from "@/components/site/visuals";
 import { HOWTO, HOWTO_INTRO, type Tutorial } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,15 +11,41 @@ export const metadata: Metadata = {
   description: HOWTO_INTRO,
 };
 
+const CATEGORY_ICONS: Record<string, string> = {
+  "getting-started": "play",
+  "store-settings": "sliders",
+  "menu-management": "menu-setup",
+  "orders-service": "bag",
+  reporting: "admin",
+};
+
 /**
- * One walkthrough. shopcube.co.uk lists every one as "Coming soon", so a card only
- * gets a player when its `video` is set; until then it says so plainly, with no fake play button.
+ * One walkthrough as a row. shopcube.co.uk lists every one as "Coming soon", so a row
+ * only gets a player when its `video` is set; until then it says so plainly, with no fake play button.
  */
-function TutorialCard({ t }: { t: Tutorial }) {
+function TutorialRow({ t, n }: { t: Tutorial; n: number }) {
   return (
-    <article className="flex h-full flex-col rounded-[24px] border border-ink/8 bg-white p-6">
-      {t.video ? (
-        <div className="relative -mx-2 -mt-2 mb-5 aspect-video overflow-hidden rounded-[18px] bg-ink">
+    <li className="py-5 first:pt-0 last:pb-0">
+      <div className="flex items-start gap-4">
+        <span className="font-display mt-0.5 w-7 shrink-0 text-[14px] font-semibold tabular-nums text-ink/35">
+          {String(n).padStart(2, "0")}
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-display text-[17.5px] font-semibold leading-snug tracking-[-0.015em] text-ink">
+            {t.title}
+          </h3>
+          <p className="mt-1 text-pretty text-[14px] leading-relaxed text-muted">
+            {t.text}
+          </p>
+        </div>
+        {!t.video && (
+          <span className="mt-0.5 hidden shrink-0 rounded-full bg-surface px-3 py-1.5 text-[12.5px] font-medium text-ink/60 sm:block">
+            Coming soon
+          </span>
+        )}
+      </div>
+      {t.video && (
+        <div className="relative ml-11 mt-4 aspect-video overflow-hidden rounded-[18px] bg-ink">
           <iframe
             src={t.video}
             title={t.title}
@@ -27,19 +54,8 @@ function TutorialCard({ t }: { t: Tutorial }) {
             className="absolute inset-0 h-full w-full"
           />
         </div>
-      ) : (
-        <span className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-[12.5px] font-medium text-ink/65">
-          <span className="h-1.5 w-1.5 rounded-full bg-ink/35" aria-hidden />
-          Video coming soon
-        </span>
       )}
-      <h3 className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink">
-        {t.title}
-      </h3>
-      <p className="mt-2 text-pretty text-[14.5px] leading-relaxed text-muted">
-        {t.text}
-      </p>
-    </article>
+    </li>
   );
 }
 
@@ -100,25 +116,28 @@ export default function HowToPage() {
             </Link>
           </Reveal>
         </div>
-        {HOWTO.map((c) => (
+        {HOWTO.map((c, i) => (
           <section
             key={c.id}
             id={c.id}
             className="scroll-mt-[140px] border-b border-ink/6 py-14 last:border-b-0 lg:py-20"
           >
-            <div className="container-x">
-              <Heading title={`${c.name}.`} />
-              <Reveal
-                group
-                stagger="fast"
-                as="ul"
-                className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3"
-              >
-                {c.items.map((t) => (
-                  <li key={t.title}>
-                    <TutorialCard t={t} />
-                  </li>
-                ))}
+            <div className="container-x grid gap-8 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] lg:gap-16">
+              <Reveal className="lg:sticky lg:top-[156px] lg:self-start">
+                <IconTile name={CATEGORY_ICONS[c.id]} tone={TONES[i % 3]} size="lg" />
+                <h2 className="font-display heading-tight mt-6 text-[30px] font-semibold text-ink sm:text-[36px]">
+                  {c.name}
+                </h2>
+                <p className="mt-2 text-[15px] tabular-nums text-muted">
+                  {c.items.length} {c.items.length === 1 ? "walkthrough" : "walkthroughs"}
+                </p>
+              </Reveal>
+              <Reveal className="rounded-[32px] border border-ink/8 bg-white p-6 sm:p-8">
+                <ol className="divide-y divide-ink/8">
+                  {c.items.map((t, j) => (
+                    <TutorialRow key={t.title} t={t} n={j + 1} />
+                  ))}
+                </ol>
               </Reveal>
             </div>
           </section>

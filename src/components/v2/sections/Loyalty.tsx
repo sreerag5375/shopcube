@@ -30,6 +30,7 @@ export function Loyalty() {
                 <span className="text-white/45">into lasting relationships.</span>
               </>
             }
+            link={{ href: "/products/loyalty", label: "More on loyalty" }}
           />
           <Reveal className="mt-10 lg:mt-12">
             <ul>

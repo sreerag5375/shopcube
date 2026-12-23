@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { IMG } from "@/lib/images";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -197,9 +198,9 @@ export function FoodSafety({ label = true }: { label?: boolean }) {
               <div ref={ticksRef}>
                 <Checklist done={done} />
               </div>
-              <a href="https://www.shopcube.co.uk/tempcheck" data-magnetic className="btn btn-white btn-sm mt-10">
+              <Link href="/tempcheck" data-magnetic className="btn btn-white btn-sm mt-10">
                 Explore Food &amp; Safety
-              </a>
+              </Link>
             </Reveal>
           </div>
 

@@ -37,10 +37,7 @@ function DeviceCard({ d }: { d: Device }) {
         <h3 className="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink">
           {d.name}
         </h3>
-        <p className="mt-2 text-pretty text-[15px] leading-relaxed text-muted">
-          {d.text}
-        </p>
-        <ul className="mt-5 space-y-2 border-t border-ink/8 pt-5">
+        <ul className="mt-4 space-y-2">
           {d.specs.map((s) => (
             <li
               key={s}
@@ -119,6 +116,43 @@ export default function HardwarePage() {
           </Reveal>
         }
       />
+
+      {/* the range at a glance: one device from each family, with how many models it has */}
+      <section className="bg-canvas pb-16 lg:pb-20">
+        <div className="container-x">
+          <Reveal
+            group
+            stagger="fast"
+            as="ul"
+            className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7"
+          >
+            {HARDWARE.map((c) => (
+              <li key={c.id}>
+                <a
+                  href={`#${c.id}`}
+                  className="group flex h-full flex-col rounded-[24px] border border-ink/8 bg-white p-3 transition-colors hover:border-ink/25"
+                >
+                  <span className="relative block aspect-square">
+                    <Image
+                      src={c.devices[0].img}
+                      alt=""
+                      fill
+                      sizes="160px"
+                      className="object-contain p-1 transition-transform duration-700 group-hover:scale-[1.05]"
+                    />
+                  </span>
+                  <span className="font-display mt-2 px-1 text-[14.5px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+                    {c.name}
+                  </span>
+                  <span className="mt-1 px-1 pb-1 text-[12.5px] tabular-nums text-muted">
+                    {c.devices.length} {c.devices.length === 1 ? "model" : "models"}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      </section>
 
       {/* jump to a category; stays under the navbar while the list scrolls */}
       <nav

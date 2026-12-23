@@ -42,11 +42,10 @@ function Chevron({ open }: { open: boolean }) {
 }
 
 /** Whether a nav item belongs to the page being shown, so it can be marked current. */
-function isCurrent(path: string, href: string) {
+function isCurrent(path: string, href: string, match: string[] = []) {
   const base = href.split("#")[0];
   if (!base || base === "/") return false;
-  if (base === "/services") return path === "/services" || path.startsWith("/products/");
-  return path === base || path.startsWith(`${base}/`);
+  return [base, ...match].some((b) => path === b || path.startsWith(`${b}/`));
 }
 
 type Item = (typeof NAV)[number];
@@ -122,9 +121,9 @@ function DesktopLinks({ dark, path }: { dark: boolean; path: string }) {
     `${dark ? (on ? "text-white" : "text-white/85") : on ? "text-ink" : "text-ink/75"} hover:text-orange`;
 
   return (
-    <ul ref={root} className="hidden items-center gap-7 lg:flex xl:gap-9">
+    <ul ref={root} className="hidden items-center gap-6 lg:flex xl:gap-8">
       {NAV.map((item) => {
-        const current = isCurrent(path, item.href);
+        const current = isCurrent(path, item.href, item.match);
         if (!item.groups) {
           return (
             <li key={item.label}>

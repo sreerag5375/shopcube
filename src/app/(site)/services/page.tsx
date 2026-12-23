@@ -9,6 +9,7 @@ import {
   IconTile,
   Tablet,
 } from "@/components/site/blocks";
+import { TONES } from "@/components/site/visuals";
 import { TillScreen } from "@/components/v2/sections/ProductScreens";
 import { PRODUCTS, SERVICES, SERVICES_INTRO, SHOW_PRICING, productHref } from "@/lib/site";
 
@@ -17,7 +18,10 @@ export const metadata: Metadata = {
   description: SERVICES_INTRO,
 };
 
-const TONES = ["main", "accent", "dark"] as const;
+const PHASES = [
+  { id: "before", title: "Before you open" },
+  { id: "after", title: "After launch" },
+] as const;
 
 export default function ServicesPage() {
   return (
@@ -108,34 +112,57 @@ export default function ServicesPage() {
             title="Setup & support."
             muted="With you every step of the way."
           />
-          <Reveal
-            group
-            as="ul"
-            className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-14"
-          >
-            {SERVICES.map((s, i) => (
-              <li
-                key={s.id}
-                id={s.id}
-                className="scroll-mt-28 rounded-[28px] border border-ink/8 bg-white p-7 lg:p-9"
+          {/* the six services as a route: what happens before you open, and what carries on after */}
+          <div className="mt-12 grid gap-5 lg:mt-14 lg:grid-cols-2">
+            {PHASES.map((ph, pi) => (
+              <Reveal
+                key={ph.id}
+                className={`rounded-[32px] p-6 sm:p-8 ${pi ? "bg-ink text-white" : "border border-ink/8 bg-white"}`}
               >
-                <div className="flex items-start gap-5">
-                  <IconTile name={s.id} tone={TONES[i % 3]} size="lg" />
-                  <div>
-                    <p className="font-display text-[13px] font-semibold text-ink/40 tabular-nums">
-                      0{i + 1}
-                    </p>
-                    <h3 className="font-display mt-1 text-[22px] font-semibold tracking-[-0.02em] text-ink">
-                      {s.title}
-                    </h3>
-                    <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted">
-                      {s.text}
-                    </p>
-                  </div>
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="font-display text-[24px] font-semibold tracking-[-0.02em]">
+                    {ph.title}
+                  </h3>
+                  <span
+                    className="font-display grid h-10 w-10 place-items-center rounded-full text-[15px] font-semibold tabular-nums"
+                    style={{
+                      background: "var(--step, var(--orange))",
+                      color: "var(--on-step, var(--on-accent))",
+                    }}
+                  >
+                    {pi + 1}
+                  </span>
                 </div>
-              </li>
+                <ul className="mt-7">
+                  {SERVICES.filter((x) => x.when === ph.id).map((x, i, all) => (
+                    <li
+                      key={x.id}
+                      id={x.id}
+                      className="relative flex scroll-mt-28 gap-5 pb-7 last:pb-0"
+                    >
+                      {i < all.length - 1 && (
+                        <span
+                          className={`absolute bottom-0 left-7 top-14 w-px -translate-x-1/2 ${pi ? "bg-white/15" : "bg-ink/12"}`}
+                          aria-hidden
+                        />
+                      )}
+                      <IconTile name={x.id} tone={TONES[(i + pi) % 3]} size="lg" />
+                      <div className="pt-1">
+                        <p className="font-display text-[19px] font-semibold leading-snug tracking-[-0.015em]">
+                          {x.title}
+                        </p>
+                        <p
+                          className={`mt-1.5 text-pretty text-[14.5px] leading-relaxed ${pi ? "text-white/60" : "text-muted"}`}
+                        >
+                          {x.short}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 

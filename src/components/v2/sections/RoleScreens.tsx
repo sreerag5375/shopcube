@@ -98,6 +98,7 @@ export function RoleScreens() {
               <span className="text-ink/45">Customised for every role.</span>
             </>
           }
+          link={{ href: "/products/staff", label: "Staff logins and roles" }}
         />
 
         <div className="mt-14 grid items-center gap-14 lg:mt-16 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)] lg:gap-10">

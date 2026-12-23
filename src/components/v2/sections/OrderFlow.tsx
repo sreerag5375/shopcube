@@ -153,6 +153,7 @@ export function OrderFlow() {
               <span className="text-ink/45">Everything stays connected.</span>
             </>
           }
+          link={{ href: "/story", label: "Follow one order through" }}
         />
 
         {/* desktop rail */}

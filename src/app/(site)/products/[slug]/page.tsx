@@ -6,12 +6,17 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/site/PageHero";
 import {
   ArrowRight,
-  Check,
   CtaPanel,
   Heading,
+  Icon,
   IconTile,
   Tablet,
 } from "@/components/site/blocks";
+import { FlowColumn, Stage, TONES } from "@/components/site/visuals";
+import {
+  PRODUCT_VISUALS,
+  ProductPicture,
+} from "@/components/site/ProductDiagram";
 import {
   AdminScreen,
   TillScreen,
@@ -72,6 +77,7 @@ export default async function ProductPage({
   const p = PRODUCTS.find((x) => x.slug === slug);
   if (!p) notFound();
   const others = PRODUCTS.filter((x) => x.slug !== p.slug);
+  const visual = PRODUCT_VISUALS[p.slug];
 
   return (
     <>
@@ -99,34 +105,41 @@ export default async function ProductPage({
         }
       />
 
+      {/* how it works, as a picture: the drawn screen beside the steps */}
       <section className="bg-white py-20 lg:py-28">
-        <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <Reveal>
+            <Stage className="min-h-[380px] sm:min-h-[460px]">
+              <ProductPicture slug={p.slug} />
+            </Stage>
+          </Reveal>
           <div>
-            <IconTile name={p.slug} size="lg" />
-            <div className="mt-7">
-              <Heading
-                title={`${p.name} in ShopCube.`}
-                muted="What's included."
-              />
+            <Heading title="How it works." />
+            <div className="mt-10">
+              <FlowColumn steps={visual.steps} />
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-canvas py-20 lg:py-28">
+        <div className="container-x">
+          <Heading title={`${p.name} in ShopCube.`} muted="What's included." />
           <Reveal
             group
             stagger="fast"
             as="ul"
-            className="grid gap-4 sm:grid-cols-2"
+            className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
           >
-            {p.included.map((item) => (
+            {p.included.map((item, i) => (
               <li
                 key={item}
-                className="flex gap-4 rounded-[24px] border border-ink/8 bg-canvas p-6"
+                className="flex h-full flex-col rounded-[28px] border border-ink/8 bg-white p-6 lg:p-7"
               >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-orange text-on-accent">
-                  <Check size={15} />
-                </span>
-                <span className="text-pretty pt-1 text-[16px] font-medium leading-snug text-ink">
+                <IconTile name={visual.icons[i]} tone={TONES[i % 3]} size="lg" />
+                <p className="font-display mt-6 text-pretty text-[18px] font-semibold leading-snug tracking-[-0.015em] text-ink">
                   {item}
-                </span>
+                </p>
               </li>
             ))}
           </Reveal>
@@ -154,6 +167,9 @@ export default async function ProductPage({
                   href={productHref(o.slug)}
                   className="group inline-flex items-center gap-2.5 rounded-full border border-ink/12 bg-white py-2.5 pl-4 pr-5 text-[15px] font-medium text-ink transition-colors hover:border-ink/30"
                 >
+                  <span className="text-ink/55">
+                    <Icon name={o.slug} size={17} />
+                  </span>
                   {o.name}
                   <span className="text-ink/40 transition-colors group-hover:text-orange">
                     <ArrowRight size={14} />

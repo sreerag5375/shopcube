@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { useLineReveal } from "@/components/motion/useLineReveal";
 
@@ -15,6 +16,7 @@ export function SectionHeading({
   size = "md",
   className = "",
   tone = "light",
+  link,
 }: {
   eyebrow?: string;
   title: React.ReactNode;
@@ -23,6 +25,8 @@ export function SectionHeading({
   size?: "md" | "lg";
   className?: string;
   tone?: "light" | "dark";
+  /** a quiet link to the page that covers this section in full */
+  link?: { href: string; label: string };
 }) {
   const dark = tone === "dark";
   const heading = useRef<HTMLHeadingElement>(null);
@@ -53,6 +57,17 @@ export function SectionHeading({
           <p className={`mt-5 max-w-[560px] text-[16px] leading-relaxed lg:text-[17px] ${dark ? "text-white/65" : "text-muted"} ${align === "center" ? "mx-auto" : ""}`}>
             {lede}
           </p>
+        )}
+        {link && (
+          <Link
+            href={link.href}
+            className={`group mt-6 inline-flex items-center gap-2 text-[15px] font-medium transition-colors hover:text-orange ${dark ? "text-white" : "text-ink"} ${align === "center" ? "mx-auto" : ""}`}
+          >
+            {link.label}
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Link>
         )}
       </div>
     </div>
