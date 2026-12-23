@@ -5,15 +5,24 @@ import { useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import Link from "next/link";
+import { RESELLER_TRACK } from "@/lib/site";
 
-const PARTNERS = [
+const PARTNERS: {
+  title: string;
+  lead?: string;
+  text: string;
+  cta: string;
+  href: string;
+  img: string;
+  focus: string;
+}[] = [
   {
     title: "Consultants",
     text: "You advise operators on food safety, launches or day-to-day running. Bring ShopCube with you.",
     cta: "Join as a consultant",
     href: "/partners/consultants",
     img: "/images/partner-consultant.jpg",
-    focus: "62% 40%",
+    focus: "62% 45%",
   },
   {
     title: "Vendors & suppliers",
@@ -21,18 +30,28 @@ const PARTNERS = [
     cta: "Join as a vendor",
     href: "/partners/vendors",
     img: "/images/partner-vendor.jpg",
-    focus: "52% 35%",
+    // keeps the supplier and his crate in the narrow closed card, and both people once it opens
+    focus: "42% 50%",
+  },
+  {
+    title: "Resellers",
+    lead: RESELLER_TRACK.title,
+    text: RESELLER_TRACK.text,
+    cta: RESELLER_TRACK.cta,
+    href: RESELLER_TRACK.href,
+    img: RESELLER_TRACK.img,
+    focus: "50% 45%",
   },
 ];
 
-/** The two partner programmes as photo panels; the one you point at opens up. */
+/** The three partner programmes as photo panels; the one you point at opens up. */
 export function Partners() {
   const [active, setActive] = useState(0);
 
   return (
     <section id="partners" className="bg-ink py-28 text-white lg:py-36">
       <div className="container-x">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div>
           <SectionHeading
             tone="dark"
             title={
@@ -42,11 +61,6 @@ export function Partners() {
               </>
             }
           />
-          <Reveal className="shrink-0" delay={120}>
-            <Link href="/partners" data-magnetic className="btn btn-orange btn-white">
-              Become a partner
-            </Link>
-          </Reveal>
         </div>
 
         <Reveal className="mt-14 lg:mt-16">
@@ -61,28 +75,30 @@ export function Partners() {
                   onFocus={() => setActive(i)}
                   data-gsap="image parallax"
                   className={`group tile relative flex min-h-[400px] basis-0 flex-col justify-end transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none lg:min-h-0 ${
-                    on ? "lg:grow-[1.9]" : "lg:grow"
+                    on ? "lg:grow-[2.1]" : "lg:grow"
                   }`}
                 >
                   <Image src={p.img} alt="" fill sizes="(min-width:1024px) 780px, 100vw" className="object-cover" style={{ objectPosition: p.focus }} />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
-                  <div className="relative flex items-end justify-between gap-6 p-6 sm:p-8">
+                  <div className="relative p-6 sm:p-8 lg:p-6 xl:p-7">
                     <div className="min-w-0">
-                      <h3 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.02em] lg:whitespace-nowrap lg:text-[32px]">{p.title}</h3>
-                      {/* fixed width so the copy never re-wraps while the panel opens */}
+                      {/* fixed widths so neither the title nor the copy re-wraps while the panel opens */}
+                      <h3 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.02em] lg:w-[170px] lg:text-[28px] xl:w-[200px] xl:text-[30px]">{p.title}</h3>
                       <div className={`grid transition-[grid-template-rows,opacity] duration-500 ${on ? "lg:grid-rows-[1fr] lg:opacity-100" : "lg:grid-rows-[0fr] lg:opacity-0"}`}>
                         <div className="overflow-hidden">
-                          <p className="mt-3 text-[15px] leading-relaxed text-white/75 lg:w-[400px]">{p.text}</p>
-                          <p className="mt-4 text-[15px] font-medium">{p.cta}</p>
+                          {p.lead && <p className="mt-3 text-[16px] font-medium leading-snug text-white lg:w-[340px] xl:w-[400px]">{p.lead}</p>}
+                          <p className={`text-[15px] leading-relaxed text-white/75 lg:w-[340px] xl:w-[400px] ${p.lead ? "mt-1.5" : "mt-3"}`}>{p.text}</p>
+                          {/* the card's one call to action: a real button, so nothing else on the card looks pressable */}
+                          <span className="btn btn-white btn-sm mt-5">
+                            {p.cta}
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
+                              <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                          </span>
                         </div>
                       </div>
                     </div>
-                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full transition-colors duration-500 ${on ? "bg-orange text-on-accent" : "bg-orange text-on-accent lg:bg-white/20 lg:text-white"}`}>
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <path d="M7 17 17 7M8.500 7H17v8.500" />
-                      </svg>
-                    </span>
                   </div>
                 </Link>
               );
