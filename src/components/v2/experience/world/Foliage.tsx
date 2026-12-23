@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { mergePieces, tintMaterial, type Piece } from "./primitives";
 
 type V3 = [number, number, number];
 
@@ -83,14 +84,8 @@ function Leaves({ leaves }: { leaves: LeafInst[] }) {
   );
 }
 
-function Clump({ p, r, color, detail = 1 }: { p: V3; r: number; color: THREE.Color | string; detail?: number }) {
-  return (
-    <mesh position={p} castShadow receiveShadow>
-      <icosahedronGeometry args={[r, detail]} />
-      <meshStandardMaterial color={color} flatShading roughness={0.85} />
-    </mesh>
-  );
-}
+/** Flat-shaded, vertex-coloured solids: every tree, bush and pot in the world shares this one material. */
+const FLAT = () => tintMaterial({ flat: true, roughness: 0.9 });
 
 /* ---------- trees ---------- */
 
@@ -173,51 +168,25 @@ export function LeafyTree({ position, scale = 1 }: { position: V3; scale?: numbe
         if (i > 0 && i < tiers - 2 && r() < 0.07) cones.push([p.x + dir.x * len * 0.6, p.y + dir.y * len * 0.6 - 0.08, p.z + dir.z * len * 0.6]);
       }
     }
-    return { size, height, boughs, tips, cores, cones, lean: (r() - 0.5) * 0.06, spin: r() * Math.PI };
+    // Everything solid (trunk, whorl cores, spire, cones) merges into one geometry.
+    const pieces: Piece[] = [
+      { geometry: new THREE.CylinderGeometry(0.17, 0.3, 0.12, 8), color: BARK_DARK, position: [0, 0.06, 0] },
+      { geometry: new THREE.CylinderGeometry(0.03, 0.16, height, 8), color: BARK, position: [0, height / 2, 0] },
+      { geometry: new THREE.CylinderGeometry(0.158, 0.165, 0.03, 8), color: BARK_DARK, position: [0, 0.28, 0] },
+      { geometry: new THREE.CylinderGeometry(0.158, 0.165, 0.03, 8), color: BARK_DARK, position: [0, 0.5, 0] },
+      { geometry: new THREE.CylinderGeometry(0.015, 0.03, 0.22, 5), color: BARK_DARK, position: [0.16, 0.6, 0.02], rotation: [0, 0, -1.1] },
+      { geometry: new THREE.ConeGeometry(0.1, 0.6, 6, 1), color: PINE_GREENS[3], position: [0, height + 0.2, 0] },
+      ...cores.map((c) => ({ geometry: new THREE.ConeGeometry(c.rad, c.h, 8, 1), color: c.c, position: [0, c.y, 0] as V3 })),
+      ...cones.map((c) => ({ geometry: new THREE.CapsuleGeometry(0.04, 0.1, 3, 7), color: "#8a5a34", position: c })),
+    ];
+    return { size, solid: mergePieces(pieces), boughs, tips, lean: (r() - 0.5) * 0.06, spin: r() * Math.PI };
   }, [seed]);
 
   return (
     <group position={position} scale={scale * data.size} rotation={[0, data.spin, data.lean]}>
-      {/* root flare, trunk with bark rings */}
-      <mesh position={[0, 0.06, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.17, 0.3, 0.12, 8]} />
-        <meshStandardMaterial color={BARK_DARK} flatShading roughness={1} />
-      </mesh>
-      <mesh position={[0, data.height / 2, 0]} castShadow>
-        <cylinderGeometry args={[0.03, 0.16, data.height, 8]} />
-        <meshStandardMaterial color={BARK} flatShading roughness={0.95} />
-      </mesh>
-      {[0.28, 0.5].map((y) => (
-        <mesh key={y} position={[0, y, 0]}>
-          <cylinderGeometry args={[0.158, 0.165, 0.03, 8]} />
-          <meshStandardMaterial color={BARK_DARK} flatShading roughness={1} />
-        </mesh>
-      ))}
-      {/* a dead stub low on the trunk */}
-      <mesh position={[0.16, 0.6, 0.02]} rotation={[0, 0, -1.1]} castShadow>
-        <cylinderGeometry args={[0.015, 0.03, 0.22, 5]} />
-        <meshStandardMaterial color={BARK_DARK} flatShading />
-      </mesh>
-      {/* dense inner mass of each whorl */}
-      {data.cores.map((c, i) => (
-        <mesh key={i} position={[0, c.y, 0]} castShadow receiveShadow>
-          <coneGeometry args={[c.rad, c.h, 8, 1]} />
-          <meshStandardMaterial color={c.c} flatShading roughness={0.9} />
-        </mesh>
-      ))}
+      <mesh geometry={data.solid} material={FLAT()} castShadow receiveShadow />
       <Boughs items={data.boughs} />
       <Boughs items={data.tips} shadow={false} />
-      {/* leader spire */}
-      <mesh position={[0, data.height + 0.2, 0]} castShadow>
-        <coneGeometry args={[0.1, 0.6, 6, 1]} />
-        <meshStandardMaterial color={PINE_GREENS[3]} flatShading />
-      </mesh>
-      {data.cones.map((c, i) => (
-        <mesh key={i} position={c} castShadow>
-          <capsuleGeometry args={[0.04, 0.1, 3, 7]} />
-          <meshStandardMaterial color="#8a5a34" flatShading roughness={1} />
-        </mesh>
-      ))}
     </group>
   );
 }
@@ -244,22 +213,16 @@ export function LeafyPlant({ position, scale = 1, pot = "#c8684a", leaf = "#79a8
         faceUp: true,
       });
     }
-    return { leaves };
-  }, [position, leaf]);
+    const solid = mergePieces([
+      { geometry: new THREE.CylinderGeometry(0.24, 0.18, 0.34, 18), color: pot, position: [0, 0.17, 0] },
+      { geometry: new THREE.CylinderGeometry(0.27, 0.27, 0.05, 18), color: shade(pot, -0.06), position: [0, 0.345, 0] },
+      { geometry: new THREE.CylinderGeometry(0.23, 0.23, 0.02, 16), color: "#4a3426", position: [0, 0.36, 0] },
+    ]);
+    return { leaves, solid };
+  }, [position, leaf, pot]);
   return (
     <group position={position} scale={scale}>
-      <mesh position={[0, 0.17, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.24, 0.18, 0.34, 18]} />
-        <meshStandardMaterial color={pot} roughness={0.8} />
-      </mesh>
-      <mesh position={[0, 0.345, 0]} castShadow>
-        <cylinderGeometry args={[0.27, 0.27, 0.05, 18]} />
-        <meshStandardMaterial color={shade(pot, -0.06)} roughness={0.8} />
-      </mesh>
-      <mesh position={[0, 0.36, 0]}>
-        <cylinderGeometry args={[0.23, 0.23, 0.02, 16]} />
-        <meshStandardMaterial color="#4a3426" roughness={1} />
-      </mesh>
+      <mesh geometry={data.solid} material={tintMaterial({ roughness: 0.8 })} castShadow receiveShadow />
       <Leaves leaves={data.leaves} />
     </group>
   );
@@ -288,13 +251,12 @@ export function Bush({ position, r = 0.3, color = "#79a85b" }: { position: V3; r
         color: palette[Math.floor(rnd() * 3)],
       });
     }
-    return { clumps, leaves };
+    const solid = mergePieces(clumps.map((c) => ({ geometry: new THREE.IcosahedronGeometry(c.r, 1), color: c.c, position: c.p })));
+    return { solid, leaves };
   }, [position, r, color]);
   return (
     <group position={position}>
-      {data.clumps.map((c, i) => (
-        <Clump key={i} p={c.p} r={c.r} color={c.c} />
-      ))}
+      <mesh geometry={data.solid} material={FLAT()} castShadow receiveShadow />
       <Leaves leaves={data.leaves} />
     </group>
   );
