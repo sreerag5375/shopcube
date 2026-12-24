@@ -8,6 +8,7 @@ import { progressStore, clamp01, smoothstep, useDerivedProgress } from "./progre
 import { useReducedMotion } from "./useReducedMotion";
 import { StageCard } from "./StageCard";
 import Link from "next/link";
+import { glideTo } from "@/lib/smooth";
 
 const Scene = dynamic(() => import("./world/SceneEntry"), { ssr: false });
 
@@ -39,7 +40,7 @@ export function Experience() {
     const top = el.getBoundingClientRect().top + window.scrollY;
     const travel = el.offsetHeight - window.innerHeight;
     const p = (HERO_SCROLL + 0.25) / SCROLL_UNITS;
-    window.scrollTo({ top: top + travel * p, behavior: reduced ? "auto" : "smooth" });
+    glideTo(top + travel * p, reduced);
   };
 
   useEffect(() => {

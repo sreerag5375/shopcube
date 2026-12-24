@@ -1,5 +1,6 @@
 import { DesktopOnly } from "@/components/review/DesktopOnly";
 import { MotionRoot } from "@/components/ui/MotionRoot";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { MotionEffects } from "@/components/motion/MotionEffects";
 import { SiteV2 } from "@/components/v2/SiteV2";
 
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <DesktopOnly preview="/images/preview-variant-2.jpg">
       <MotionRoot />
+      <SmoothScroll />
       <MotionEffects />
       <SiteV2 />
     </DesktopOnly>

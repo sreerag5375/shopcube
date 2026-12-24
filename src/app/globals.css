@@ -903,3 +903,20 @@ html[data-theme="2"] .btn-secondary:hover {
 .ph-still .ph-only-motion {
   display: none;
 }
+
+/* ───────── Smooth scrolling (Lenis) ─────────
+   While the smooth scroller runs it owns the easing, so the browser's own
+   smooth scrolling is switched off to stop the two fighting. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
