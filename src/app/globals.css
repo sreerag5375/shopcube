@@ -904,6 +904,15 @@ html[data-theme="2"] .btn-secondary:hover {
   display: none;
 }
 
+
+/* ───────── Custom cursors (preview) ─────────
+   While one of the CursorLab cursors is on, the system pointer is hidden everywhere
+   except text fields, which keep their caret. */
+html[data-cursor],
+html[data-cursor] *:not(input, textarea, select) {
+  cursor: none !important;
+}
+
 /* ───────── Smooth scrolling (Lenis) ─────────
    While the smooth scroller runs it owns the easing, so the browser's own
    smooth scrolling is switched off to stop the two fighting. */

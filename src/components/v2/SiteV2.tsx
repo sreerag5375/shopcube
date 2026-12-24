@@ -1,4 +1,5 @@
 import { SectionVariants } from "@/components/shared/variants/SectionVariants";
+import { CursorLab } from "@/components/shared/variants/CursorLab";
 import { FinalCtaSplit } from "@/components/v2/sections/FinalCtaSplit";
 import { Navbar } from "@/components/v2/nav/Navbar";
 import { Experience } from "@/components/v2/experience/Experience";
@@ -39,6 +40,8 @@ export function SiteV2() {
         <SectionVariants id="enquiry" variants={[{ c: FinalCtaSplit }, { c: FinalCta }]} />
       </main>
       <Footer />
+      {/* preview only: two custom cursors to compare */}
+      <CursorLab />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { MotionRoot } from "@/components/ui/MotionRoot";
 import { Navbar } from "@/components/v2/nav/Navbar";
+import { CursorLab } from "@/components/shared/variants/CursorLab";
 import { Footer } from "@/components/v2/sections/Footer";
 
 /**
@@ -20,6 +21,8 @@ export default function SiteLayout({
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      {/* preview only: two custom cursors to compare */}
+      <CursorLab />
     </>
   );
 }
